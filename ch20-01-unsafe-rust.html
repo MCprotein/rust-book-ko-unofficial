@@ -1,0 +1,501 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>안전하지 않은 러스트 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="안전하지-않은-러스트"><a class="header" href="#안전하지-않은-러스트">안전하지 않은 러스트</a></h2>
+<p>지금까지 이 책에서 다뤄 온 모든 코드는 컴파일 시점에 러스트의 메모리 안전성 보장을
+받았습니다. 하지만 러스트 안에는 이런 메모리 안전성 보장을 강제하지 않는, 또 다른
+언어가 숨어 있습니다. 그것이 바로 <em>unsafe Rust</em> 입니다. unsafe Rust는 일반
+러스트와 똑같이 생겼지만, 몇 가지 “추가 능력”을 제공합니다.</p>
+<p>Unsafe Rust가 존재하는 이유는, 정적 분석이 본질적으로 보수적이기 때문입니다.
+컴파일러가 코드가 안전성 보장을 지키는지 판단하려 할 때, 어떤 <em>잘못된</em> 프로그램을
+받아들이는 것보다는 어떤 <em>올바른</em> 프로그램을 거부하는 편이 더 낫습니다. 코드가 실제로는
+괜찮을 수도 있지만, 컴파일러가 확신할 만큼 충분한 정보를 갖고 있지 않다면 거부합니다.
+이런 경우 unsafe 코드를 사용하면 컴파일러에게 “나를 믿어라, 내가 뭘 하는지 안다”라고
+말할 수 있습니다. 하지만 분명히 해두자면, unsafe Rust는 <em>여러분 책임</em> 하에 사용하는
+것입니다. 잘못 사용하면 null 포인터 역참조 같은 메모리 안전성 문제가 실제로 발생할
+수 있습니다.</p>
+<p>Unsafe Rust가 존재하는 또 다른 이유는, 컴퓨터 하드웨어 자체가 본질적으로 안전하지
+않기 때문입니다. 만약 러스트가 unsafe 작업을 전혀 허용하지 않았다면, 저수준 시스템
+프로그래밍, 예를 들어 운영체제와 직접 상호작용하거나 심지어 운영체제 자체를 작성하는
+일을 할 수 없었을 것입니다. 이런 저수준 시스템 프로그래밍은 러스트가 목표로 하는
+용도 중 하나입니다. 이제 unsafe Rust로 무엇을 할 수 있는지, 그리고 어떻게 하는지
+살펴봅시다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="unsafe-superpowers"></a></p>
+<h3 id="unsafe-초능력-사용하기"><a class="header" href="#unsafe-초능력-사용하기">unsafe 초능력 사용하기</a></h3>
+<p>Unsafe Rust로 전환하려면 <code>unsafe</code> 키워드를 쓴 뒤, 그 안에 unsafe 코드를 담은 새
+블록을 시작하면 됩니다. Unsafe Rust 안에서는 안전한 러스트에서는 할 수 없는 다섯
+가지 동작을 할 수 있는데, 우리는 이것을 <em>unsafe 초능력</em> 이라고 부르겠습니다.</p>
+<ol>
+<li>raw 포인터를 역참조하기</li>
+<li>unsafe 함수나 메서드 호출하기</li>
+<li>가변 static 변수에 접근하거나 수정하기</li>
+<li>unsafe 트레이트 구현하기</li>
+<li><code>union</code> 의 필드에 접근하기</li>
+</ol>
+<p>중요한 점은, <code>unsafe</code> 가 대여 검사기를 끄거나 러스트의 다른 안전성 검사를 전부
+비활성화하는 것이 아니라는 사실입니다. unsafe 코드 안에서 참조를 사용하면,
+그 참조는 여전히 정상적으로 검사됩니다. <code>unsafe</code> 키워드는 컴파일러가 메모리
+안전성까지 검사해 주지 않는 이 다섯 가지 기능에만 접근 권한을 주는 것입니다.
+즉 unsafe 블록 안에도 여전히 꽤 많은 안전성이 남아 있습니다.</p>
+<p>또한 <code>unsafe</code> 라고 해서 그 블록 안 코드가 반드시 위험하거나 메모리 안전성 문제가
+있다는 뜻도 아닙니다. 의미는 오히려 반대입니다. 그 블록 안의 코드가 메모리를 유효한
+방식으로 접근하도록 프로그래머가 <em>직접 책임지겠다</em> 는 것입니다.</p>
+<p>사람은 실수할 수 있고, 실제로 실수는 일어납니다. 하지만 이런 다섯 가지 unsafe 연산이
+반드시 <code>unsafe</code> 라고 표시된 블록 안에 들어가게 만들면, 메모리 안전성과 관련된 오류가
+발생했을 때 그 원인을 unsafe 블록 안에서 찾으면 된다는 큰 힌트를 얻게 됩니다. unsafe
+블록은 가능한 한 작게 유지하세요. 나중에 메모리 버그를 추적할 때 분명 고맙게 느끼게
+될 것입니다.</p>
+<p>unsafe 코드를 최대한 격리하기 위해, 보통은 unsafe 코드를 안전한 추상화 안에 감싸고
+안전한 API를 제공하는 것이 좋습니다. 이 장 뒤에서 unsafe 함수와 메서드를 다룰 때
+그 예를 보겠습니다. 표준 라이브러리의 일부도 이미 이런 방식으로 구현되어 있습니다.
+검증된 unsafe 코드를 안전한 추상화 안에 감싸 두면, 여러분이나 라이브러리 사용자가
+그 기능을 쓰는 코드 곳곳으로 <code>unsafe</code> 가 새어 나오지 않게 할 수 있습니다. 안전한
+추상화 자체는 그대로 안전하니까요.</p>
+<p>이제 다섯 가지 unsafe 초능력을 하나씩 살펴보겠습니다. 또한 unsafe 코드에 대해 안전한
+인터페이스를 제공하는 추상화도 함께 보겠습니다.</p>
+<h3 id="raw-포인터-역참조하기"><a class="header" href="#raw-포인터-역참조하기">raw 포인터 역참조하기</a></h3>
+<p>4장의 [“댕글링 참조”][dangling-references]<!-- ignore --> 절에서, 컴파일러가
+참조가 언제나 유효함을 보장한다고 했습니다. Unsafe Rust에는 참조와 비슷하지만
+새로운 타입 둘이 있습니다. 바로 <em>raw 포인터</em> 입니다. 참조와 마찬가지로 raw 포인터도
+불변과 가변이 있으며, 각각 <code>*const T</code>, <code>*mut T</code> 로 씁니다. 여기서 별표는 역참조
+연산자가 아니라 타입 이름의 일부입니다. raw 포인터에서 <em>불변</em> 이라는 것은 “포인터가
+가리키는 값을 직접 바꿀 수 없다”는 뜻입니다.</p>
+<p>일반 참조나 스마트 포인터와 달리, raw 포인터는 다음과 같은 특징을 가집니다.</p>
+<ul>
+<li>같은 위치에 대해 불변 포인터와 가변 포인터를 동시에 두거나, 가변 포인터 여러 개를
+둘 수 있어 대여 규칙을 무시할 수 있다</li>
+<li>유효한 메모리를 가리킨다는 보장이 없다</li>
+<li>null 일 수 있다</li>
+<li>자동 정리 같은 기능을 전혀 제공하지 않는다</li>
+</ul>
+<p>이런 보장을 포기하는 대신, 여러분은 더 높은 성능이나 외부 언어/하드웨어와의 상호작용
+능력을 얻습니다. 그런 영역에서는 러스트의 일반 보장이 그대로 적용되지 않기 때문입니다.</p>
+<p>목록 20-1은 raw borrow 연산자를 사용해 불변 raw 포인터와 가변 raw 포인터를 만드는
+예를 보여 줍니다.</p>
+<figure class="listing" id="listing-20-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut num = 5;
+
+    let r1 = &amp;raw const num;
+    let r2 = &amp;raw mut num;
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-1">Listing 20-1</a>: raw borrow 연산자로 raw 포인터 만들기</figcaption>
+</figure>
+<p>이 코드 자체에는 <code>unsafe</code> 키워드가 없다는 점에 주목하세요. raw 포인터를 <em>만드는 것</em>
+자체는 안전한 코드에서도 할 수 있고, 진짜 위험한 일은 그것을 역참조해 값을 읽는
+것입니다. 그때는 곧 보게 될 것처럼 unsafe 블록이 필요합니다.</p>
+<p>또한 raw borrow 연산자 대신 <code>as</code> 캐스팅을 사용해, 유효할지 확신할 수 없는 raw
+포인터도 만들 수 있습니다. 목록 20-2는 임의의 메모리 위치를 가리키는 raw 포인터를
+만드는 예입니다. 이런 임의 메모리 사용은 정의되지 않은 동작이며, 그 주소에 데이터가
+있을 수도, 없을 수도 있고, 컴파일러가 아예 메모리 접근을 최적화로 없애 버릴 수도
+있으며, 프로그램이 segmentation fault 로 끝날 수도 있습니다. 대개 raw borrow
+연산자로 충분하므로 이런 코드를 직접 작성할 좋은 이유는 거의 없지만, 기술적으로는
+가능합니다.</p>
+<figure class="listing" id="listing-20-2">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let address = 0x012345usize;
+    let r = address as *const i32;
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-2">Listing 20-2</a>: 임의 메모리 주소를 가리키는 raw 포인터 만들기</figcaption>
+</figure>
+<p>앞서 말했듯 raw 포인터를 <em>만드는 것</em> 은 안전한 코드에서도 가능합니다. 하지만
+그 포인터를 역참조해 가리키는 데이터를 읽는 것은 unsafe 입니다. 목록 20-3에서는
+raw 포인터에 <code>*</code> 역참조 연산자를 적용하는 코드가 반드시 <code>unsafe</code> 블록 안에 있어야
+함을 보여 줍니다.</p>
+<figure class="listing" id="listing-20-3">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut num = 5;
+
+    let r1 = &amp;raw const num;
+    let r2 = &amp;raw mut num;
+
+    unsafe {
+        println!("r1 is: {}", *r1);
+        println!("r2 is: {}", *r2);
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-3">Listing 20-3</a>: unsafe 블록 안에서 raw 포인터 역참조하기</figcaption>
+</figure>
+<p>포인터를 만드는 것 자체는 아무 해도 끼치지 않습니다. 위험은 그 포인터가 가리키는 값을
+읽거나 쓸 때, 그 값이 유효한지 아닌지를 우리가 보장해야 한다는 데 있습니다.</p>
+<p>또한 목록 20-1과 20-3에서는 <code>*const i32</code>, <code>*mut i32</code> raw 포인터를 둘 다 같은
+메모리 위치 <code>num</code> 에 대해 만들었다는 점도 주목하세요. 만약 이것을 불변 참조와 가변
+참조로 만들려 했다면, 러스트의 소유권 규칙 때문에 컴파일되지 않았을 것입니다.
+러스트는 가변 참조가 있는 동안 불변 참조를 허용하지 않기 때문입니다. 하지만 raw
+포인터는 같은 위치에 대해 불변과 가변 포인터를 동시에 만들 수도 있고, 가변 포인터를
+통해 데이터를 바꿀 수도 있습니다. 따라서 데이터 경쟁을 직접 만들어 낼 가능성도
+생깁니다. 조심해야 합니다!</p>
+<p>그렇다면 왜 이런 위험한 raw 포인터를 굳이 쓰고 싶을까요? 대표적인 이유는 외부 언어와
+상호작용할 때입니다. 다음 절에서 C 코드와 연동하는 예를 보겠습니다. 또 다른 이유는
+대여 검사기가 이해하지 못하는 안전한 추상화를 직접 만들어야 할 때입니다. 이제 unsafe
+함수와 메서드를 소개하고, unsafe 코드를 감싼 안전한 추상화의 예도 함께 보겠습니다.</p>
+<h3 id="unsafe-함수-또는-메서드-호출하기"><a class="header" href="#unsafe-함수-또는-메서드-호출하기">unsafe 함수 또는 메서드 호출하기</a></h3>
+<p>unsafe 블록 안에서 할 수 있는 두 번째 일은 unsafe 함수 호출입니다. unsafe 함수와
+메서드는 겉보기에는 일반 함수와 똑같지만, 정의 앞에 <code>unsafe</code> 키워드가 하나 더 붙어
+있습니다. 이 문맥에서 <code>unsafe</code> 키워드는, 이 함수를 호출할 때 지켜야 할 어떤 전제
+조건이 있고, 러스트는 우리가 그 조건을 지켰는지 보장할 수 없다는 뜻입니다. 따라서
+unsafe 함수를 <code>unsafe</code> 블록 안에서 호출한다는 것은, “이 함수 문서를 읽었고,
+올바른 사용법을 이해했으며, 그 계약을 우리가 직접 만족시킨다”고 선언하는 것입니다.</p>
+<p>본문이 텅 비어 있는 <code>dangerous</code> 라는 unsafe 함수를 예로 들어 봅시다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    unsafe fn dangerous() {}
+
+    unsafe {
+        dangerous();
+    }
+<span class="boring">}</span></code></pre>
+<p>우리는 이 <code>dangerous</code> 함수를 반드시 별도의 <code>unsafe</code> 블록 안에서 호출해야 합니다.
+그렇지 않으면 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling unsafe-example v0.1.0 (file:///projects/unsafe-example)
+error[E0133]: call to unsafe function `dangerous` is unsafe and requires unsafe block
+ --&gt; src/main.rs:4:5
+  |
+4 |     dangerous();
+  |     ^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `unsafe-example` (bin "unsafe-example") due to 1 previous error
+</code></pre>
+<p><code>unsafe</code> 블록을 씀으로써 우리는 “이 함수 문서를 읽었고, 안전하게 사용하는 방법을
+이해했으며, 함수가 요구하는 계약을 직접 지키고 있다”고 러스트에게 알려 주는 것입니다.</p>
+<p>중요한 점은, unsafe 함수 본문 안에서 unsafe 연산을 하려 해도 여전히 <code>unsafe</code> 블록이
+또 필요하다는 것입니다. 일반 함수 안에서와 마찬가지입니다. 따라서 컴파일러는 함수
+전체에 무분별하게 <code>unsafe</code> 가 퍼지지 않도록 도와 줍니다.</p>
+<h4 id="unsafe-코드에-대한-안전한-추상화-만들기"><a class="header" href="#unsafe-코드에-대한-안전한-추상화-만들기">unsafe 코드에 대한 안전한 추상화 만들기</a></h4>
+<p>함수 안에 unsafe 코드가 들어 있다고 해서, 함수 <em>전체</em> 를 unsafe 로 만들 필요는
+없습니다. 실제로 unsafe 코드를 안전한 함수 안에 감싸는 것은 매우 흔한 추상화
+기법입니다. 예시로, 표준 라이브러리의 <code>split_at_mut</code> 함수를 직접 어떻게 구현할 수
+있을지 살펴보겠습니다. 이 메서드는 일부 unsafe 코드가 필요하지만, 외부에는 안전한
+함수로 노출됩니다. <code>split_at_mut</code> 은 가변 슬라이스 위에 정의된 안전한 메서드로,
+슬라이스와 인덱스 하나를 받아 슬라이스를 두 개로 나눕니다. 목록 20-4는 이 안전한
+메서드를 사용하는 예입니다.</p>
+<figure class="listing" id="listing-20-4">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = vec![1, 2, 3, 4, 5, 6];
+
+    let r = &amp;mut v[..];
+
+    let (a, b) = r.split_at_mut(3);
+
+    assert_eq!(a, &amp;mut [1, 2, 3]);
+    assert_eq!(b, &amp;mut [4, 5, 6]);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-4">Listing 20-4</a>: 안전한 <code>split_at_mut</code> 함수 사용하기</figcaption>
+</figure>
+<p>이 함수를 오직 안전한 러스트만으로 구현하려 하면, 목록 20-5처럼 되겠지만 컴파일되지
+않습니다. 단순화를 위해 이 예제에서는 <code>split_at_mut</code> 을 메서드가 아니라 함수로 구현하고,
+제네릭 <code>T</code> 대신 <code>i32</code> 슬라이스에만 적용하겠습니다.</p>
+<figure class="listing" id="listing-20-5">
+<pre><code class="language-rust ignore does_not_compile">fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = values.len();
+
+    assert!(mid &lt;= len);
+
+    (&amp;mut values[..mid], &amp;mut values[mid..])
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let mut vector = vec![1, 2, 3, 4, 5, 6];
+</span><span class="boring">    let (left, right) = split_at_mut(&amp;mut vector, 3);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-5">Listing 20-5</a>: 오직 안전한 러스트만으로 <code>split_at_mut</code> 을 구현하려는 시도</figcaption>
+</figure>
+<p>이 함수는 먼저 슬라이스 전체 길이를 구합니다. 그런 뒤 <code>mid</code> 인덱스가 슬라이스 길이
+이하인지 <code>assert!</code> 로 검사합니다. 따라서 너무 큰 인덱스를 넘기면 잘못된 슬라이스를
+만들기 전에 바로 패닉하게 됩니다.</p>
+<p>그다음 하나는 원래 슬라이스 시작부터 <code>mid</code> 까지, 다른 하나는 <code>mid</code> 부터 끝까지인
+두 개의 가변 슬라이스를 튜플로 반환하려 합니다.</p>
+<p>하지만 이 코드를 컴파일하면 다음과 같은 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling unsafe-example v0.1.0 (file:///projects/unsafe-example)
+error[E0499]: cannot borrow `*values` as mutable more than once at a time
+ --&gt; src/main.rs:6:31
+  |
+1 | fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+  |                         - let's call the lifetime of this reference `'1`
+...
+6 |     (&amp;mut values[..mid], &amp;mut values[mid..])
+  |     --------------------------^^^^^^--------
+  |     |     |                   |
+  |     |     |                   second mutable borrow occurs here
+  |     |     first mutable borrow occurs here
+  |     returning this value requires that `*values` is borrowed for `'1`
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+For more information about this error, try `rustc --explain E0499`.
+error: could not compile `unsafe-example` (bin "unsafe-example") due to 1 previous error
+</code></pre>
+<p>러스트의 대여 검사기는 우리가 “슬라이스의 서로 다른 두 부분”을 빌리려는 것임을
+이해하지 못합니다. 그저 하나의 같은 슬라이스를 두 번 가변으로 빌린 것으로만 보기
+때문입니다. 실제로는 두 슬라이스가 겹치지 않으므로 이런 빌림은 안전하지만, 컴파일러는
+그 정도까지 똑똑하지는 않습니다. 이럴 때가 바로 unsafe 코드를 사용할 시점입니다.</p>
+<p>목록 20-6은 unsafe 블록, raw 포인터, 그리고 몇몇 unsafe 함수 호출을 사용해
+<code>split_at_mut</code> 을 실제로 동작하게 만드는 방법을 보여 줍니다.</p>
+<figure class="listing" id="listing-20-6">
+<pre class="playground"><code class="language-rust edition2024">use std::slice;
+
+fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = values.len();
+    let ptr = values.as_mut_ptr();
+
+    assert!(mid &lt;= len);
+
+    unsafe {
+        (
+            slice::from_raw_parts_mut(ptr, mid),
+            slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let mut vector = vec![1, 2, 3, 4, 5, 6];
+</span><span class="boring">    let (left, right) = split_at_mut(&amp;mut vector, 3);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-6">Listing 20-6</a>: <code>split_at_mut</code> 구현 안에서 unsafe 코드 사용하기</figcaption>
+</figure>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-00-advanced-features.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-02-advanced-traits.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-00-advanced-features.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-02-advanced-traits.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

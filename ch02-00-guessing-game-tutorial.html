@@ -1,0 +1,1278 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>숫자 맞히기 게임 프로그래밍하기 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="숫자-맞히기-게임-프로그래밍하기"><a class="header" href="#숫자-맞히기-게임-프로그래밍하기">숫자 맞히기 게임 프로그래밍하기</a></h1>
+<p>직접 손을 움직여 보는 프로젝트를 함께 진행하면서 러스트를 시작해 봅시다! 이 장에서는
+실제 프로그램 안에서 몇 가지 흔한 러스트 개념을 사용하는 방법을 보여 주며, 여러분을
+러스트에 입문시킵니다. <code>let</code>, <code>match</code>, 메서드, 연관 함수, 외부 크레이트 등 여러
+가지를 배우게 됩니다! 이어지는 장들에서는 이 아이디어들을 더 자세히 살펴볼 것입니다.
+이 장에서는 우선 기초를 직접 연습해 보겠습니다.</p>
+<p>우리는 초보자용 고전 프로그래밍 문제인 숫자 맞히기 게임을 구현할 것입니다. 동작 방식은
+이렇습니다. 프로그램은 1부터 100 사이의 임의의 정수를 하나 생성합니다. 그런 다음
+플레이어에게 추측값을 입력하라고 요청합니다. 추측값이 입력되면, 프로그램은 그 값이 너무
+작은지 너무 큰지 알려 줍니다. 정답을 맞히면 게임은 축하 메시지를 출력하고 종료합니다.</p>
+<h2 id="새-프로젝트-준비하기"><a class="header" href="#새-프로젝트-준비하기">새 프로젝트 준비하기</a></h2>
+<p>새 프로젝트를 만들려면 1장에서 만든 <em>projects</em> 디렉터리로 가서, 다음과 같이 Cargo를
+사용해 새 프로젝트를 만드세요.</p>
+<pre><code class="language-console">$ cargo new guessing_game
+$ cd guessing_game
+</code></pre>
+<p>첫 번째 명령인 <code>cargo new</code> 는 프로젝트 이름(<code>guessing_game</code>)을 첫 번째 인수로
+받습니다. 두 번째 명령은 새 프로젝트 디렉터리로 이동합니다.</p>
+<p>생성된 <em>Cargo.toml</em> 파일을 살펴보세요.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial
+rm -rf no-listing-01-cargo-new
+cargo new no-listing-01-cargo-new --name guessing_game
+cd no-listing-01-cargo-new
+cargo run > output.txt 2>&1
+cd ../../..
+-->
+<p><span class="filename">파일명: Cargo.toml</span></p>
+<pre><code class="language-toml">[package]
+name = "guessing_game"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+</code></pre>
+<p>1장에서 보았듯이 <code>cargo new</code> 는 “Hello, world!” 프로그램도 함께 생성합니다.
+<em>src/main.rs</em> 파일도 확인해 봅시다.</p>
+<p><span class="filename">파일명: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    println!("Hello, world!");
+}</code></pre>
+<p>이제 <code>cargo run</code> 명령을 사용해 이 “Hello, world!” 프로그램을 컴파일하고 같은 단계에서
+실행해 봅시다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/guessing_game`
+Hello, world!
+</code></pre>
+<p><code>run</code> 명령은 이 게임에서처럼 프로젝트를 빠르게 반복 개발할 때 유용합니다. 매
+반복마다 다음 단계로 넘어가기 전에 바로 테스트할 수 있기 때문입니다.</p>
+<p><em>src/main.rs</em> 파일을 다시 여세요. 앞으로 작성할 코드는 전부 이 파일 안에 넣게 됩니다.</p>
+<h2 id="추측값-처리하기"><a class="header" href="#추측값-처리하기">추측값 처리하기</a></h2>
+<p>숫자 맞히기 게임 프로그램의 첫 번째 부분은 사용자 입력을 요청하고, 그 입력을
+처리하며, 입력이 우리가 기대한 형식인지 확인하는 것입니다. 우선은 플레이어가 추측값을
+입력할 수 있게만 해 봅시다. 목록 2-1의 코드를 <em>src/main.rs</em> 에 입력하세요.</p>
+<figure class="listing" id="listing-2-1">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::io;
+
+fn main() {
+    println!("Guess the number!");
+
+    println!("Please input your guess.");
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    println!("You guessed: {guess}");
+}</code></pre>
+<figcaption><a href="#listing-2-1">Listing 2-1</a>: 사용자에게 추측값을 받아 출력하는 코드</figcaption>
+</figure>
+<p>이 코드에는 많은 정보가 들어 있으니 한 줄씩 살펴봅시다. 사용자 입력을 받고 그 결과를
+출력하려면, <code>io</code> 입출력 라이브러리를 스코프로 가져와야 합니다. <code>io</code> 라이브러리는
+<code>std</code> 라고 부르는 표준 라이브러리에서 제공합니다.</p>
+<pre><code class="language-rust ignore">use std::io;
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>기본적으로 러스트는 표준 라이브러리 안의 몇몇 항목을 모든 프로그램의 스코프로
+가져옵니다. 이 집합을 <em>prelude</em> 라고 하며, 그 전체 내용은 <a href="../std/prelude/index.html">표준 라이브러리
+문서</a>에서 볼 수 있습니다.</p>
+<p>사용하고 싶은 타입이 prelude 안에 없다면 <code>use</code> 문으로 그 타입을 명시적으로 스코프로
+가져와야 합니다. <code>std::io</code> 라이브러리를 사용하면 사용자 입력을 받을 수 있는 기능을
+포함해 여러 유용한 기능을 쓸 수 있습니다.</p>
+<p>1장에서 본 것처럼 <code>main</code> 함수는 프로그램의 진입점입니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span>fn main() {
+<span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p><code>fn</code> 문법은 새 함수를 선언하고, 괄호 <code>()</code> 는 매개변수가 없음을 뜻하며, 중괄호 <code>{</code> 는
+함수 본문의 시작을 나타냅니다.</p>
+<p>1장에서 배운 것처럼 <code>println!</code> 은 문자열을 화면에 출력하는 매크로입니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    println!("Guess the number!");
+
+    println!("Please input your guess.");
+<span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>이 코드는 게임 이름을 출력하고 사용자에게 입력을 요청하는 프롬프트를 보여 줍니다.</p>
+<h3 id="변수로-값-저장하기"><a class="header" href="#변수로-값-저장하기">변수로 값 저장하기</a></h3>
+<p>다음으로 사용자 입력을 저장할 <em>변수</em> 를 하나 만듭니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span>    let mut guess = String::new();
+<span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>이제 프로그램이 꽤 흥미로워지기 시작합니다! 이 짧은 한 줄 안에도 많은 일이 일어납니다.
+우리는 <code>let</code> 문을 사용해 변수를 만듭니다. 예를 들면 다음과 같습니다.</p>
+<pre><code class="language-rust ignore">let apples = 5;</code></pre>
+<p>이 줄은 <code>apples</code> 라는 새 변수를 만들고 값 <code>5</code> 에 바인딩합니다. 러스트에서 변수는
+기본적으로 불변입니다. 즉 한 번 값을 넣으면 그 값은 바뀌지 않습니다. 이 개념은
+3장의 <a href="ch03-01-variables-and-mutability.html#variables-and-mutability">“변수와 가변성”</a><!-- ignore --> 절에서 자세히
+다룹니다. 변수를 가변으로 만들려면 변수 이름 앞에 <code>mut</code> 를 붙입니다.</p>
+<pre><code class="language-rust ignore">let apples = 5; // 불변
+let mut bananas = 5; // 가변</code></pre>
+<section class="note" aria-role="note">
+<p>Note: <code>//</code> 문법은 해당 줄 끝까지 이어지는 주석을 시작합니다. 러스트는 주석 안의
+모든 내용을 무시합니다. 주석은 <a href="ch03-04-comments.html">3장</a><!-- ignore -->에서 더 자세히
+설명합니다.</p>
+</section>
+<p>숫자 맞히기 게임 프로그램으로 돌아오면, 이제 <code>let mut guess</code> 가 <code>guess</code> 라는 이름의
+가변 변수를 도입한다는 것을 알 수 있습니다. 등호(<code>=</code>)는 지금 어떤 값을 변수에
+바인딩하겠다는 뜻입니다. 등호 오른쪽에 있는 값은 <code>String::new</code> 호출 결과이며, 이
+함수는 새로운 <code>String</code> 인스턴스를 반환합니다. <a href="../std/string/struct.String.html"><code>String</code></a><!-- ignore -->
+은 표준 라이브러리가 제공하는 문자열 타입으로, 크기를 늘릴 수 있는 UTF-8 인코딩
+텍스트입니다.</p>
+<p><code>::new</code> 에서 <code>::</code> 문법은 <code>new</code> 가 <code>String</code> 타입의 연관 함수라는 뜻입니다. <em>연관
+함수(associated function)</em> 는 어떤 타입에 구현된 함수입니다. 여기서는 <code>String</code>
+타입에 구현된 함수이지요. 이 <code>new</code> 함수는 새로운 빈 문자열을 만듭니다. <code>new</code> 는
+어떤 종류의 새 값을 만드는 함수의 이름으로 매우 흔하게 쓰이기 때문에 많은 타입에서
+볼 수 있습니다.</p>
+<p>정리하면, <code>let mut guess = String::new();</code> 라는 줄은 현재 새롭고 빈 <code>String</code>
+인스턴스에 바인딩된 가변 변수를 만든 것입니다. 후우!</p>
+<h3 id="사용자-입력-받기"><a class="header" href="#사용자-입력-받기">사용자 입력 받기</a></h3>
+<p>프로그램 첫 줄에서 <code>use std::io;</code> 로 표준 라이브러리의 입출력 기능을 포함시켰다는
+것을 떠올려 봅시다. 이제 <code>io</code> 모듈의 <code>stdin</code> 함수를 호출해 사용자 입력을 처리해
+보겠습니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span>    io::stdin()
+        .read_line(&amp;mut guess)
+<span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>만약 프로그램 처음에 <code>use std::io;</code> 로 <code>io</code> 모듈을 가져오지 않았다면, 이 함수를
+<code>std::io::stdin</code> 처럼 전체 경로로 써서 여전히 사용할 수 있습니다. <code>stdin</code> 함수는
+<a href="../std/io/struct.Stdin.html"><code>std::io::Stdin</code></a><!-- ignore --> 인스턴스를 반환하는데, 이 타입은
+터미널의 표준 입력을 가리키는 핸들을 나타냅니다.</p>
+<p>다음 줄의 <code>.read_line(&amp;mut guess)</code> 는 표준 입력 핸들에서 <a href="../std/io/struct.Stdin.html#method.read_line"><code>read_line</code></a><!--
+ignore --> 메서드를 호출해 사용자 입력을 받습니다. 그리고 <code>read_line</code> 에
+<code>&amp;mut guess</code> 를 인수로 넘겨, 사용자 입력을 어떤 문자열에 저장할지 알려 줍니다.
+<code>read_line</code> 의 전체 역할은 사용자가 표준 입력에 입력한 내용을 우리가 넘긴 문자열의
+끝에 덧붙이는 것(기존 내용을 덮어쓰지 않음)이므로, 그 문자열을 인수로 전달합니다.
+또한 메서드가 문자열 내용을 바꿔야 하므로 문자열 인수는 가변이어야 합니다.</p>
+<p><code>&amp;</code> 는 이 인수가 <em>참조(reference)</em> 임을 나타냅니다. 참조는 데이터를 메모리에 여러
+번 복사하지 않고도 코드의 여러 부분이 하나의 데이터를 접근하게 해 주는 방법입니다.
+참조는 복잡한 기능이지만, 러스트의 큰 장점 중 하나는 참조를 안전하고 쉽게 사용할 수
+있다는 점입니다. 이 프로그램을 완성하는 데 지금 당장 그 세부를 많이 알 필요는
+없습니다. 지금은 변수와 마찬가지로 참조도 기본적으로 불변이라는 점만 알면 충분합니다.
+그래서 가변으로 만들기 위해 <code>&amp;guess</code> 가 아니라 <code>&amp;mut guess</code> 라고 써야 합니다.
+(4장에서 참조를 더 자세히 설명합니다.)</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="handling-potential-failure-with-the-result-type"></a></p>
+<h3 id="result-타입으로-발생-가능한-실패-처리하기"><a class="header" href="#result-타입으로-발생-가능한-실패-처리하기"><code>Result</code> 타입으로 발생 가능한 실패 처리하기</a></h3>
+<p>아직도 우리는 같은 코드 줄을 다루고 있습니다. 이제 세 번째 줄의 텍스트를 설명하려는
+것이지만, 이 역시 하나의 논리적 코드 줄의 일부라는 점에 주목하세요. 다음 부분은
+다음 메서드입니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span>        .expect("Failed to read line");
+<span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>이 코드는 다음처럼 한 줄로도 쓸 수 있었습니다.</p>
+<pre><code class="language-rust ignore">io::stdin().read_line(&amp;mut guess).expect("Failed to read line");</code></pre>
+<p>하지만 이렇게 한 줄로 길게 쓰면 읽기 어렵기 때문에 나누어 쓰는 편이 좋습니다.
+<code>.method_name()</code> 문법으로 메서드를 호출할 때는 줄바꿈과 공백을 적절히 넣어 긴 줄을
+나누는 것이 보통 현명합니다. 이제 이 줄이 실제로 무엇을 하는지 살펴봅시다.</p>
+<p>앞에서 설명했듯 <code>read_line</code> 은 사용자가 입력한 내용을 우리가 전달한 문자열에 넣는
+동시에 <code>Result</code> 값을 반환합니다. <a href="../std/result/enum.Result.html"><code>Result</code></a><!-- ignore --> 는 <a href="ch06-00-enums.html"><em>열거형
+enumeration</em></a><!-- ignore -->, 흔히 <em>enum</em> 이라고 부르는 타입입니다. enum은
+여러 가능한 상태 중 하나가 될 수 있는 타입입니다. 우리는 각 가능한 상태를
+<em>variant</em> 라고 부릅니다.</p>
+<p><a href="ch06-00-enums.html">6장</a><!-- ignore -->에서 enum을 더 자세히 다루겠습니다. 이런 <code>Result</code>
+타입의 목적은 에러 처리 정보를 표현하는 것입니다.</p>
+<p><code>Result</code> 의 variant는 <code>Ok</code> 와 <code>Err</code> 입니다. <code>Ok</code> variant는 작업이 성공했음을 뜻하고
+성공적으로 만들어진 값을 담고 있습니다. <code>Err</code> variant는 작업이 실패했음을 뜻하고,
+어떻게 혹은 왜 실패했는지에 대한 정보를 담습니다.</p>
+<p>다른 모든 타입의 값처럼 <code>Result</code> 타입의 값에도 메서드가 정의되어 있습니다.
+<code>Result</code> 인스턴스는 <a href="../std/result/enum.Result.html#method.expect"><code>expect</code> 메서드</a><!-- ignore -->를 가집니다. 이
+<code>Result</code> 인스턴스가 <code>Err</code> 값이라면, <code>expect</code> 는 프로그램을 중단시키고 <code>expect</code> 에
+전달한 메시지를 출력합니다. <code>read_line</code> 메서드가 <code>Err</code> 를 반환한다면, 그것은 대개
+기저 운영체제에서 올라온 오류 때문일 것입니다. 반대로 이 <code>Result</code> 인스턴스가 <code>Ok</code>
+값이라면, <code>expect</code> 는 <code>Ok</code> 가 들고 있는 반환값만 꺼내어 돌려줍니다. 이 경우 그
+값은 사용자 입력의 바이트 수입니다.</p>
+<p><code>expect</code> 를 호출하지 않으면 프로그램은 컴파일되지만, 경고를 받게 됩니다.</p>
+<pre><code class="language-console">$ cargo build
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+warning: unused `Result` that must be used
+  --&gt; src/main.rs:10:5
+   |
+10 |     io::stdin().read_line(&amp;mut guess);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+10 |     let _ = io::stdin().read_line(&amp;mut guess);
+   |     +++++++
+
+warning: `guessing_game` (bin "guessing_game") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+</code></pre>
+<p>러스트는 <code>read_line</code> 이 반환한 <code>Result</code> 값을 사용하지 않았다고 경고하며, 그 말은
+프로그램이 발생 가능한 오류를 처리하지 않았다는 뜻입니다.</p>
+<p>경고를 없애는 올바른 방법은 실제로 에러 처리 코드를 작성하는 것이지만, 여기서는
+문제가 생기면 그냥 프로그램을 중단시키고 싶을 뿐이므로 <code>expect</code> 를 사용할 수
+있습니다. 에러로부터 복구하는 방법은 <a href="ch09-02-recoverable-errors-with-result.html">9장</a><!-- ignore -->에서 배우게
+됩니다.</p>
+<h3 id="println-플레이스홀더로-값-출력하기"><a class="header" href="#println-플레이스홀더로-값-출력하기"><code>println!</code> 플레이스홀더로 값 출력하기</a></h3>
+<p>지금까지의 코드에서, 닫는 중괄호를 빼면 이제 설명하지 않은 줄은 하나만 남았습니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span>    println!("You guessed: {guess}");
+<span class="boring">}</span></code></pre>
+<p>이 줄은 이제 사용자 입력을 담고 있는 문자열을 출력합니다. <code>{}</code> 라는 중괄호 쌍은
+플레이스홀더입니다. <code>{}</code> 를 값을 제자리에 고정해 두는 작은 게 집게발이라고 생각해도
+좋습니다. 변수 값을 출력할 때는 중괄호 안에 변수 이름을 넣을 수 있습니다. 식의 계산
+결과를 출력할 때는 포맷 문자열 안에 빈 중괄호를 두고, 그 뒤에 각 빈 플레이스홀더에
+출력할 식을 쉼표로 구분해 같은 순서로 나열합니다. 변수와 식 결과를 한 번의
+<code>println!</code> 호출로 출력하면 다음처럼 됩니다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let x = 5;
+let y = 10;
+
+println!("x = {x} and y + 2 = {}", y + 2);
+<span class="boring">}</span></code></pre>
+<p>이 코드는 <code>x = 5 and y + 2 = 12</code> 를 출력합니다.</p>
+<h3 id="첫-번째-부분-테스트하기"><a class="header" href="#첫-번째-부분-테스트하기">첫 번째 부분 테스트하기</a></h3>
+<p>숫자 맞히기 게임의 첫 번째 부분을 테스트해 봅시다. <code>cargo run</code> 으로 실행합니다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-01/
+cargo clean
+cargo run
+input 6 -->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.44s
+     Running `target/debug/guessing_game`
+Guess the number!
+Please input your guess.
+6
+You guessed: 6
+</code></pre>
+<p>이 시점에서 게임의 첫 번째 부분은 끝났습니다. 키보드에서 입력을 받고, 그 값을
+출력하고 있습니다.</p>
+<h2 id="비밀-숫자-생성하기"><a class="header" href="#비밀-숫자-생성하기">비밀 숫자 생성하기</a></h2>
+<p>다음으로는 사용자가 맞혀야 할 비밀 숫자를 생성해야 합니다. 게임을 여러 번 플레이해도
+재미있으려면 비밀 숫자는 매번 달라야 합니다. 또한 게임이 너무 어렵지 않도록 1부터
+100 사이의 임의의 수를 사용하겠습니다. 러스트는 아직 표준 라이브러리에 난수 생성
+기능을 포함하고 있지 않습니다. 하지만 러스트 팀은 그 기능을 제공하는 <a href="https://crates.io/crates/rand"><code>rand</code>
+crate</a>를 제공합니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-a-crate-to-get-more-functionality"></a></p>
+<h3 id="크레이트로-기능-늘리기"><a class="header" href="#크레이트로-기능-늘리기">크레이트로 기능 늘리기</a></h3>
+<p>crate는 러스트 소스 코드 파일들의 모음이라는 점을 기억하세요. 지금까지 우리가 만들고
+있던 프로젝트는 실행 가능한 <em>바이너리 크레이트(binary crate)</em> 입니다. 반면 <code>rand</code>
+crate는 <em>라이브러리 크레이트(library crate)</em> 로, 다른 프로그램에서 사용하도록 만든
+코드를 담고 있으며 그 자체로 실행되지는 않습니다.</p>
+<p>외부 크레이트를 다룰 때야말로 Cargo의 진가가 드러납니다. <code>rand</code> 를 사용하는 코드를
+쓰기 전에, <em>Cargo.toml</em> 파일을 수정해 <code>rand</code> crate를 의존성으로 추가해야 합니다.
+지금 파일을 열고, Cargo가 만들어 둔 <code>[dependencies]</code> 섹션 헤더 아래 맨 아래에 다음
+줄을 추가하세요. 여기 적힌 것처럼 <code>rand</code> 와 이 버전 번호를 정확히 사용해야 합니다.
+그렇지 않으면 이 튜토리얼의 코드 예제가 동작하지 않을 수 있습니다.</p>
+<!-- When updating the version of `rand` used, also update the version of
+`rand` used in these files so they all match:
+* ch07-04-bringing-paths-into-scope-with-the-use-keyword.md
+* ch14-03-cargo-workspaces.md
+-->
+<p><span class="filename">파일명: Cargo.toml</span></p>
+<pre><code class="language-toml">[dependencies]
+rand = "0.8.5"
+</code></pre>
+<p><em>Cargo.toml</em> 파일에서 어떤 헤더 뒤에 나오는 내용은 다음 섹션이 시작될 때까지 모두
+그 섹션에 속합니다. <code>[dependencies]</code> 에서는 프로젝트가 어떤 외부 크레이트에
+의존하는지, 그리고 그 크레이트의 어떤 버전을 요구하는지를 Cargo에게 알려 줍니다.
+여기서는 <code>rand</code> crate를 시맨틱 버전 지정자 <code>0.8.5</code> 로 지정합니다. Cargo는
+<a href="http://semver.org">시맨틱 버저닝</a><!-- ignore -->(줄여서 <em>SemVer</em> 라고도 부름)을 이해하는데,
+이것은 버전 번호를 표기하는 표준입니다. <code>0.8.5</code> 라는 지정자는 사실 <code>^0.8.5</code> 의
+축약형이며, 이는 0.8.5 이상이면서 0.9.0 미만인 모든 버전을 뜻합니다.</p>
+<p>Cargo는 이런 버전들이 0.8.5와 공개 API 호환성을 가진다고 간주합니다. 이 지정은 이
+장의 코드와 여전히 컴파일되는 최신 패치 릴리스를 받게 해 줍니다. 반면 0.9.0 이상
+버전은 아래 예제와 같은 API를 유지한다고 보장되지 않습니다.</p>
+<p>이제 코드는 바꾸지 말고, 목록 2-2처럼 프로젝트를 빌드해 봅시다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+rm Cargo.lock
+cargo clean
+cargo build -->
+<figure class="listing" id="listing-2-2">
+<pre><code class="language-console">$ cargo build
+  Updating crates.io index
+   Locking 15 packages to latest Rust 1.85.0 compatible versions
+    Adding rand v0.8.5 (available: v0.9.0)
+ Compiling proc-macro2 v1.0.93
+ Compiling unicode-ident v1.0.17
+ Compiling libc v0.2.170
+ Compiling cfg-if v1.0.0
+ Compiling byteorder v1.5.0
+ Compiling getrandom v0.2.15
+ Compiling rand_core v0.6.4
+ Compiling quote v1.0.38
+ Compiling syn v2.0.98
+ Compiling zerocopy-derive v0.7.35
+ Compiling zerocopy v0.7.35
+ Compiling ppv-lite86 v0.2.20
+ Compiling rand_chacha v0.3.1
+ Compiling rand v0.8.5
+ Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.48s
+</code></pre>
+<figcaption><a href="#listing-2-2">Listing 2-2</a>: <code>rand</code> crate를 의존성으로 추가한 뒤 <code>cargo build</code> 를 실행했을 때의 출력</figcaption>
+</figure>
+<p>여러분의 화면에는 다른 버전 번호가 보일 수도 있습니다(하지만 SemVer 덕분에 모두
+이 코드와 호환됩니다). 또 운영체제에 따라 줄 구성이 조금 다를 수 있고, 줄 순서도
+달라질 수 있습니다.</p>
+<p>외부 의존성을 포함하면 Cargo는 그 의존성이 필요로 하는 것들의 최신 버전을
+<em>registry</em> 에서 가져옵니다. registry는 <a href="https://crates.io/">Crates.io</a>의 데이터 사본입니다.
+Crates.io는 러스트 생태계 사람들이 자신의 오픈 소스 러스트 프로젝트를 올려 다른
+사람이 사용할 수 있게 하는 곳입니다.</p>
+<p>registry를 갱신한 뒤 Cargo는 <code>[dependencies]</code> 섹션을 검사하고 아직 다운로드되지 않은
+크레이트를 내려받습니다. 여기서는 우리가 직접 명시한 의존성은 <code>rand</code> 하나뿐이지만,
+Cargo는 <code>rand</code> 가 동작하는 데 필요한 다른 크레이트도 함께 가져옵니다. 크레이트를
+다운로드한 뒤 러스트는 그것들을 컴파일하고, 그런 다음 의존성을 사용할 수 있는 상태로
+프로젝트 자체를 컴파일합니다.</p>
+<p>아무 것도 바꾸지 않은 상태에서 곧바로 <code>cargo build</code> 를 다시 실행하면, <code>Finished</code>
+줄 외에는 아무 출력도 보이지 않을 것입니다. Cargo는 의존성을 이미 다운로드하고
+컴파일했으며, <em>Cargo.toml</em> 에서 그 의존성과 관련한 내용이 바뀌지 않았다는 사실을
+알고 있습니다. 또한 여러분의 코드도 바뀌지 않았다는 것을 알기 때문에 그것도 다시
+컴파일하지 않습니다. 할 일이 없으니 그냥 종료하는 것입니다.</p>
+<p>반대로 <em>src/main.rs</em> 파일을 열어 사소한 변경을 하고 저장한 다음 다시 빌드하면,
+다음처럼 두 줄 정도만 보게 됩니다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+touch src/main.rs
+cargo build -->
+<pre><code class="language-console">$ cargo build
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+</code></pre>
+<p>이 줄들은 Cargo가 <em>src/main.rs</em> 에 대한 아주 작은 변경만 반영해 빌드를 갱신했다는
+것을 보여 줍니다. 의존성은 바뀌지 않았으므로 Cargo는 이미 내려받고 컴파일해 둔
+결과를 그대로 재사용할 수 있다는 것을 압니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ensuring-reproducible-builds-with-the-cargo-lock-file"></a></p>
+<h4 id="재현-가능한-빌드-보장하기"><a class="header" href="#재현-가능한-빌드-보장하기">재현 가능한 빌드 보장하기</a></h4>
+<p>Cargo에는 여러분이나 다른 사람이 코드를 빌드할 때마다 같은 결과물을 다시 만들 수
+있도록 보장하는 메커니즘이 있습니다. Cargo는 여러분이 달리 지시하지 않는 한, 현재
+지정된 의존성 버전만 사용합니다. 예를 들어 다음 주에 <code>rand</code> crate의 0.8.6 버전이
+나왔다고 해 봅시다. 그 버전에는 중요한 버그 수정이 들어 있지만, 동시에 여러분의
+코드를 깨뜨리는 회귀도 포함되어 있다고 합시다. 이런 상황을 다루기 위해 러스트는
+여러분이 처음 <code>cargo build</code> 를 실행할 때 <em>Cargo.lock</em> 파일을 생성합니다. 그래서
+이제 <em>guessing_game</em> 디렉터리 안에 그 파일이 있게 됩니다.</p>
+<p>프로젝트를 처음 빌드할 때 Cargo는 조건에 맞는 의존성 버전을 모두 계산해
+<em>Cargo.lock</em> 파일에 기록합니다. 이후에 프로젝트를 빌드하면 Cargo는
+<em>Cargo.lock</em> 파일이 존재한다는 것을 보고, 버전을 다시 계산하는 대신 그 안에 적힌
+버전을 사용합니다. 이렇게 해서 자동으로 재현 가능한 빌드를 얻게 됩니다. 다시 말해
+명시적으로 업그레이드하지 않는 한, 여러분의 프로젝트는 <em>Cargo.lock</em> 파일 덕분에
+0.8.5에 그대로 머무릅니다. <em>Cargo.lock</em> 파일은 재현 가능한 빌드에 중요하기 때문에,
+대개 프로젝트의 다른 코드와 함께 버전 관리에 포함됩니다.</p>
+<h4 id="새-버전을-사용하기-위해-크레이트-업데이트하기"><a class="header" href="#새-버전을-사용하기-위해-크레이트-업데이트하기">새 버전을 사용하기 위해 크레이트 업데이트하기</a></h4>
+<p>실제로 크레이트를 업데이트하고 싶을 때를 위해 Cargo는 <code>update</code> 명령을 제공합니다.
+이 명령은 <em>Cargo.lock</em> 파일을 무시하고, <em>Cargo.toml</em> 의 지정 조건을 만족하는 최신
+버전을 다시 계산합니다. 그리고 그 결과를 <em>Cargo.lock</em> 파일에 기록합니다. 기본적으로
+Cargo는 0.8.5보다 크고 0.9.0보다 작은 버전만 찾습니다. 만약 <code>rand</code> crate가 0.8.6과
+0.999.0이라는 두 개의 새 버전을 릴리스했다면, <code>cargo update</code> 를 실행했을 때 다음과
+같은 출력을 보게 됩니다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+cargo update
+assuming there is a new 0.8.x version of rand; otherwise use another update
+as a guide to creating the hypothetical output shown here -->
+<pre><code class="language-console">$ cargo update
+    Updating crates.io index
+     Locking 1 package to latest Rust 1.85.0 compatible version
+    Updating rand v0.8.5 -&gt; v0.8.6 (available: v0.999.0)
+</code></pre>
+<p>Cargo는 0.999.0 릴리스를 무시합니다. 이 시점에서는 여러분의 <em>Cargo.lock</em> 파일도
+바뀌어, 현재 사용 중인 <code>rand</code> crate 버전이 0.8.6이라는 내용이 기록될 것입니다.
+만약 <code>rand</code> 0.999.0이나 0.999.<em>x</em> 계열을 쓰고 싶다면, <em>Cargo.toml</em> 파일을 다음과
+같이 바꿔야 합니다(하지만 아래 예제는 <code>rand</code> 0.8을 전제로 하므로 실제로는 바꾸지
+마세요).</p>
+<pre><code class="language-toml">[dependencies]
+rand = "0.999.0"
+</code></pre>
+<p>그다음 <code>cargo build</code> 를 실행하면 Cargo는 사용 가능한 크레이트 registry를 갱신하고,
+새로 지정한 버전에 따라 <code>rand</code> 요구 사항을 다시 계산합니다.</p>
+<p><a href="https://doc.rust-lang.org/cargo/">Cargo</a><!-- ignore -->와 <a href="https://doc.rust-lang.org/cargo/reference/publishing.html">그 생태계</a><!-- ignore -->에
+관해서는 할 말이 훨씬 더 많고, 14장에서 다시 다룰 것입니다. 하지만 지금은 이 정도면
+충분합니다. Cargo 덕분에 라이브러리 재사용이 매우 쉬워지므로, Rustacean은 여러
+패키지를 조합해 더 작은 프로젝트들을 만들어 낼 수 있습니다.</p>
+<h3 id="임의의-숫자-생성하기"><a class="header" href="#임의의-숫자-생성하기">임의의 숫자 생성하기</a></h3>
+<p>이제 <code>rand</code> 를 사용해 맞혀야 할 숫자를 생성해 봅시다. 다음 단계는 목록 2-3처럼
+<em>src/main.rs</em> 를 수정하는 것입니다.</p>
+<figure class="listing" id="listing-2-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::io;
+
+use rand::Rng;
+
+fn main() {
+    println!("Guess the number!");
+
+    let secret_number = rand::thread_rng().gen_range(1..=100);
+
+    println!("The secret number is: {secret_number}");
+
+    println!("Please input your guess.");
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    println!("You guessed: {guess}");
+}</code></pre>
+<figcaption><a href="#listing-2-3">Listing 2-3</a>: 임의의 숫자를 생성하는 코드 추가하기</figcaption>
+</figure>
+<p>먼저 <code>use rand::Rng;</code> 줄을 추가합니다. <code>Rng</code> 트레이트는 난수 생성기가 구현하는
+메서드를 정의하며, 우리가 그 메서드를 사용하려면 이 트레이트가 스코프에 있어야
+합니다. 트레이트는 10장에서 자세히 다룹니다.</p>
+<p>다음으로 중간에 두 줄을 더 추가합니다. 첫 번째 줄에서는 <code>rand::thread_rng</code>
+함수를 호출해 우리가 사용할 특정 난수 생성기를 가져옵니다. 현재 실행 중인
+스레드에 지역적인 난수 생성기이며, 운영체제가 시드를 제공합니다. 그런 다음 그
+난수 생성기에 대해 <code>gen_range</code> 메서드를 호출합니다. 이 메서드는 앞에서
+<code>use rand::Rng;</code> 문으로 스코프에 가져온 <code>Rng</code> 트레이트에 정의되어 있습니다.
+<code>gen_range</code> 메서드는 범위 식을 인수로 받아, 그 범위 안의 임의의 숫자를 생성합니다.
+여기서 사용하는 범위 식은 <code>start..=end</code> 형태이며, 하한과 상한을 모두 포함합니다.
+따라서 1부터 100 사이 숫자를 요청하려면 <code>1..=100</code> 을 써야 합니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 어떤 트레이트를 사용해야 하고, 어떤 메서드와 함수를 호출해야 하는지를
+그냥 저절로 알게 되는 것은 아닙니다. 그래서 각 크레이트는 사용 방법을 설명하는
+문서를 제공합니다. Cargo의 또 다른 멋진 기능은 <code>cargo doc --open</code> 명령을
+실행하면 모든 의존성이 제공하는 문서를 로컬에서 빌드해 브라우저로 열어 준다는
+점입니다. 예를 들어 <code>rand</code> crate의 다른 기능도 궁금하다면 <code>cargo doc --open</code>
+을 실행하고 왼쪽 사이드바에서 <code>rand</code> 를 클릭해 보세요.</p>
+</section>
+<p>두 번째 새 줄은 비밀 숫자를 출력합니다. 프로그램을 개발하는 동안 테스트하기엔
+유용하지만, 최종 버전에서는 삭제할 것입니다. 프로그램이 시작하자마자 정답을
+출력해 버리면 게임이라고 하기 어렵겠지요!</p>
+<p>프로그램을 몇 번 실행해 보세요.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-03/
+cargo run
+4
+cargo run
+5
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 7
+Please input your guess.
+4
+You guessed: 4
+
+$ cargo run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 83
+Please input your guess.
+5
+You guessed: 5
+</code></pre>
+<p>매번 다른 임의의 숫자가 생성될 것이고, 모두 1과 100 사이 숫자여야 합니다. 아주
+좋습니다!</p>
+<h2 id="추측값을-비밀-숫자와-비교하기"><a class="header" href="#추측값을-비밀-숫자와-비교하기">추측값을 비밀 숫자와 비교하기</a></h2>
+<p>이제 사용자 입력과 임의의 숫자가 있으니 둘을 비교할 수 있습니다. 그 단계는 목록
+2-4에 나와 있습니다. 참고로 이 코드는 아직은 컴파일되지 않으며, 곧 그 이유를
+설명하겠습니다.</p>
+<figure class="listing" id="listing-2-4">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use std::cmp::Ordering;
+use std::io;
+
+use rand::Rng;
+
+fn main() {
+    // --snip--
+<span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span>
+    println!("You guessed: {guess}");
+
+    match guess.cmp(&amp;secret_number) {
+        Ordering::Less =&gt; println!("Too small!"),
+        Ordering::Greater =&gt; println!("Too big!"),
+        Ordering::Equal =&gt; println!("You win!"),
+    }
+}</code></pre>
+<figcaption><a href="#listing-2-4">Listing 2-4</a>: 두 숫자를 비교한 결과로 가능한 반환값 처리하기</figcaption>
+</figure>
+<p>먼저 표준 라이브러리에서 <code>std::cmp::Ordering</code> 이라는 타입을 스코프로 가져오는
+<code>use</code> 문을 하나 더 추가합니다. <code>Ordering</code> 타입 역시 enum이며, <code>Less</code>, <code>Greater</code>,
+<code>Equal</code> variant를 가집니다. 이 셋은 두 값을 비교했을 때 가능한 세 가지 결과입니다.</p>
+<p>그다음 아래쪽에 <code>Ordering</code> 타입을 사용하는 다섯 줄을 추가합니다. <code>cmp</code> 메서드는
+두 값을 비교하며, 비교 가능한 어떤 것에도 호출할 수 있습니다. 비교 대상에 대한
+참조를 인수로 받는데, 여기서는 <code>guess</code> 와 <code>secret_number</code> 를 비교합니다. 그리고
+<code>use</code> 문으로 스코프에 가져온 <code>Ordering</code> enum의 variant 중 하나를 반환합니다.
+우리는 <a href="ch06-02-match.html"><code>match</code></a><!-- ignore --> 식을 사용해, <code>guess</code> 와 <code>secret_number</code>
+를 <code>cmp</code> 로 비교한 결과 어떤 <code>Ordering</code> variant가 반환되었는지에 따라 다음에
+무엇을 할지 결정합니다.</p>
+<p><code>match</code> 식은 여러 <em>arm</em> 으로 이루어집니다. 각 arm은 맞춰 볼 <em>패턴</em> 과, 그 값이 그
+패턴에 맞을 때 실행할 코드로 구성됩니다. 러스트는 <code>match</code> 에 주어진 값을 가져와
+각 arm의 패턴과 차례대로 비교합니다. 패턴과 <code>match</code> 구문은 아주 강력한 러스트
+기능입니다. 코드가 마주칠 수 있는 다양한 상황을 표현할 수 있고, 그 모든 상황을
+처리하도록 보장해 주기 때문입니다. 이 기능은 각각 6장과 19장에서 자세히 다룹니다.</p>
+<p>여기서 사용한 <code>match</code> 식을 예로 들어봅시다. 사용자가 50을 추측했고, 이번에
+무작위로 생성된 비밀 숫자가 38이라고 해 봅시다.</p>
+<p>코드가 50과 38을 비교하면, 50이 38보다 크기 때문에 <code>cmp</code> 메서드는
+<code>Ordering::Greater</code> 를 반환합니다. <code>match</code> 식은 <code>Ordering::Greater</code> 값을 받고,
+각 arm의 패턴을 검사하기 시작합니다. 첫 번째 arm의 패턴인 <code>Ordering::Less</code> 를
+보면 <code>Ordering::Greater</code> 와 맞지 않기 때문에 그 arm의 코드는 무시하고 다음
+arm으로 이동합니다. 다음 arm의 패턴은 <code>Ordering::Greater</code> 이고, 이것은
+<code>Ordering::Greater</code> 와 정확히 일치합니다! 따라서 이 arm에 연결된 코드가 실행되어
+화면에 <code>Too big!</code> 를 출력합니다. <code>match</code> 식은 첫 번째로 성공한 매치 이후에
+끝나므로, 이 경우 마지막 arm은 검사하지 않습니다.</p>
+<p>하지만 목록 2-4의 코드는 아직 컴파일되지 않습니다. 실제로 실행해 봅시다.</p>
+<!--
+The error numbers in this output should be that of the code **WITHOUT** the
+anchor or snip comments
+-->
+<pre><code class="language-console">$ cargo build
+   Compiling libc v0.2.86
+   Compiling getrandom v0.2.2
+   Compiling cfg-if v1.0.0
+   Compiling ppv-lite86 v0.2.10
+   Compiling rand_core v0.6.2
+   Compiling rand_chacha v0.3.0
+   Compiling rand v0.8.5
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+error[E0308]: mismatched types
+  --&gt; src/main.rs:23:21
+   |
+23 |     match guess.cmp(&amp;secret_number) {
+   |                 --- ^^^^^^^^^^^^^^ expected `&amp;String`, found `&amp;{integer}`
+   |                 |
+   |                 arguments to this method are incorrect
+   |
+   = note: expected reference `&amp;String`
+              found reference `&amp;{integer}`
+note: method defined here
+  --&gt; /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/cmp.rs:979:8
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `guessing_game` (bin "guessing_game") due to 1 previous error
+</code></pre>
+<p>오류의 핵심은 <em>타입이 맞지 않는다(mismatched types)</em> 는 것입니다. 러스트는 강력한
+정적 타입 시스템을 가집니다. 하지만 타입 추론도 지원합니다. 예를 들어 우리가
+<code>let mut guess = String::new()</code> 라고 썼을 때, 러스트는 <code>guess</code> 가 <code>String</code>
+이어야 한다는 것을 추론했고 타입을 직접 적으라고 요구하지 않았습니다. 반면
+<code>secret_number</code> 는 숫자 타입입니다. 1부터 100 사이 값을 가질 수 있는 러스트의
+숫자 타입은 여럿 있습니다. 32비트 정수 <code>i32</code>, 부호 없는 32비트 정수 <code>u32</code>,
+64비트 정수 <code>i64</code> 등입니다. 별도의 정보가 없으면 러스트는 기본적으로 <code>i32</code> 를
+사용하며, 다른 곳의 타입 정보가 영향을 주지 않는 한 <code>secret_number</code> 의 타입도
+<code>i32</code> 입니다. 오류가 나는 이유는 러스트가 문자열과 숫자 타입을 서로 비교할 수
+없기 때문입니다.</p>
+<p>결국 우리가 원하는 것은 프로그램이 입력으로 읽어들인 <code>String</code> 을 숫자 타입으로
+바꾸어, 그 값을 비밀 숫자와 수치적으로 비교하는 것입니다. 이를 위해 <code>main</code> 함수
+본문에 다음 줄을 추가합니다.</p>
+<p><span class="filename">파일명: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::Rng;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span>    // --snip--
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    let guess: u32 = guess.trim().parse().expect("Please type a number!");
+
+    println!("You guessed: {guess}");
+
+    match guess.cmp(&amp;secret_number) {
+        Ordering::Less =&gt; println!("Too small!"),
+        Ordering::Greater =&gt; println!("Too big!"),
+        Ordering::Equal =&gt; println!("You win!"),
+    }
+<span class="boring">}</span></code></pre>
+<p>그 줄은 다음과 같습니다.</p>
+<pre><code class="language-rust ignore">let guess: u32 = guess.trim().parse().expect("Please type a number!");</code></pre>
+<p>여기서는 <code>guess</code> 라는 새 변수를 만듭니다. 잠깐, 프로그램에 이미 <code>guess</code> 라는 변수가
+있지 않았나요? 그렇습니다. 하지만 다행히 러스트는 이전 <code>guess</code> 값을 새로운 값으로
+가릴 수 있게 해 줍니다. 이것을 <em>shadowing</em> 이라고 하며, 예를 들어 <code>guess_str</code> 와
+<code>guess</code> 처럼 서로 다른 이름의 두 변수를 억지로 만들지 않고도 <code>guess</code> 라는 이름을
+재사용할 수 있게 합니다. 이것은 <a href="ch03-01-variables-and-mutability.html#shadowing">3장</a><!-- ignore -->에서 더 자세히
+다루겠지만, 지금은 한 타입의 값을 다른 타입으로 바꾸고 싶을 때 자주 쓰는 기능이라는
+점만 기억하면 됩니다.</p>
+<p>이 새 변수는 <code>guess.trim().parse()</code> 식의 결과에 바인딩됩니다. 여기서 식 안의
+<code>guess</code> 는 문자열 입력을 담고 있던 원래의 <code>guess</code> 변수를 가리킵니다. <code>String</code>
+인스턴스의 <code>trim</code> 메서드는 앞뒤 공백을 제거합니다. 문자열을 <code>u32</code> 로 변환하기
+전에 이 작업이 꼭 필요합니다. <code>u32</code> 는 숫자 데이터만 담을 수 있기 때문입니다.
+사용자는 <code>read_line</code> 을 만족시키기 위해 추측값을 입력한 뒤 <kbd>enter</kbd> 를
+눌러야 하고, 그러면 문자열 끝에 줄바꿈 문자가 추가됩니다. 예를 들어 사용자가
+<kbd>5</kbd> 를 입력하고 <kbd>enter</kbd> 를 누르면, <code>guess</code> 는 <code>5\n</code> 처럼
+보입니다. <code>\n</code> 은 줄바꿈을 뜻합니다. (Windows에서는 <kbd>enter</kbd> 를 누르면
+캐리지 리턴과 줄바꿈 <code>\r\n</code> 이 함께 들어갑니다.) <code>trim</code> 메서드는 이런 <code>\n</code> 또는
+<code>\r\n</code> 을 제거해서 순수하게 <code>5</code> 만 남깁니다.</p>
+<p><a href="../std/primitive.str.html#method.parse">문자열의 <code>parse</code> 메서드</a><!-- ignore -->는 문자열을 다른 타입으로
+변환합니다. 여기서는 문자열을 숫자로 바꾸기 위해 사용합니다. 원하는 숫자 타입을
+러스트에게 정확히 알려 주기 위해 <code>let guess: u32</code> 라고 씁니다. <code>guess</code> 뒤의
+콜론(<code>:</code>)은 변수의 타입을 명시하겠다는 뜻입니다. 러스트에는 여러 기본 숫자 타입이
+있는데, 여기 나오는 <code>u32</code> 는 부호 없는 32비트 정수입니다. 작은 양의 정수를 다룰 때
+좋은 기본 선택입니다. 다른 숫자 타입은 <a href="ch03-02-data-types.html#integer-types">3장</a><!-- ignore -->에서
+배웁니다.</p>
+<p>또한 이 예제 프로그램에서는 <code>u32</code> 타입 주석과 <code>secret_number</code> 와의 비교가 함께
+있기 때문에, 러스트는 <code>secret_number</code> 역시 <code>u32</code> 여야 한다고 추론합니다. 이렇게
+하면 비교가 같은 타입 두 값 사이에서 이루어집니다.</p>
+<p><code>parse</code> 메서드는 논리적으로 숫자로 바꿀 수 있는 문자에 대해서만 동작하므로 쉽게
+오류가 날 수 있습니다. 예를 들어 문자열이 <code>A👍%</code> 라면 이를 숫자로 바꿀 방법이
+없습니다. 실패할 가능성이 있으므로 <code>parse</code> 역시 <code>read_line</code> 과 마찬가지로
+<code>Result</code> 타입을 반환합니다([앞의 “<code>Result</code> 타입으로 발생 가능한 실패 처리하기”]
+(#handling-potential-failure-with-result)<!-- ignore --> 참조). 따라서 여기서도
+같은 방식으로 다시 <code>expect</code> 메서드를 사용합니다. <code>parse</code> 가 문자열에서 숫자를
+만들지 못해 <code>Err</code> variant를 반환하면, <code>expect</code> 호출은 게임을 중단시키고 우리가 준
+메시지를 출력합니다. 반대로 <code>parse</code> 가 문자열을 숫자로 성공적으로 변환하면
+<code>Result</code> 의 <code>Ok</code> variant를 반환하고, <code>expect</code> 는 우리가 원하는 숫자를 그 <code>Ok</code>
+값에서 꺼내 반환합니다.</p>
+<p>이제 프로그램을 실행해 봅시다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/no-listing-03-convert-string-to-number/
+touch src/main.rs
+cargo run
+  76
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 58
+Please input your guess.
+  76
+You guessed: 76
+Too big!
+</code></pre>
+<p>좋습니다! 추측값 앞에 공백이 들어 있었는데도 프로그램은 사용자가 76을 추측했다는
+것을 올바르게 알아냈습니다. 프로그램을 여러 번 실행해 다양한 입력에서 어떻게
+동작하는지 확인해 보세요. 정답을 맞혀 보고, 너무 큰 숫자도 넣어 보고, 너무 작은
+숫자도 넣어 보세요.</p>
+<p>이제 게임의 대부분은 동작하지만, 사용자는 한 번만 추측할 수 있습니다. 루프를 추가해
+이를 바꿔 봅시다!</p>
+<h2 id="루프로-여러-번-추측하기-허용하기"><a class="header" href="#루프로-여러-번-추측하기-허용하기">루프로 여러 번 추측하기 허용하기</a></h2>
+<p><code>loop</code> 키워드는 무한 루프를 만듭니다. 사용자에게 더 많은 기회를 주기 위해 루프를
+추가해 봅시다.</p>
+<p><span class="filename">파일명: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::Rng;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span>    // --snip--
+
+    println!("The secret number is: {secret_number}");
+
+    loop {
+        println!("Please input your guess.");
+
+        // --snip--
+
+<span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">        io::stdin()
+</span><span class="boring">            .read_line(&amp;mut guess)
+</span><span class="boring">            .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">        let guess: u32 = guess.trim().parse().expect("Please type a number!");
+</span><span class="boring">
+</span><span class="boring">        println!("You guessed: {guess}");
+</span><span class="boring">
+</span>        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; println!("You win!"),
+        }
+    }
+}</code></pre>
+<p>보시다시피 추측 입력 프롬프트부터 그 뒤의 모든 코드를 루프 안으로 옮겼습니다. 루프
+안의 줄들은 각각 공백 네 칸씩 더 들여쓰는 것을 잊지 말고, 프로그램을 다시 실행해
+보세요. 이제 프로그램은 영원히 다음 추측을 계속 요청합니다. 그런데 이로 인해 새로운
+문제가 생깁니다. 사용자가 게임을 끝낼 수 없게 보입니다!</p>
+<p>물론 사용자는 키보드 단축키 <kbd>ctrl</kbd>-<kbd>C</kbd> 로 프로그램을 강제 종료할
+수 있습니다. 하지만 <a href="#comparing-the-guess-to-the-secret-number">“추측값을 비밀 숫자와 비교하기”</a><!-- ignore -->
+에서 <code>parse</code> 를 설명할 때 언급했듯이, 다른 탈출 방법도 있습니다. 사용자가 숫자가
+아닌 값을 입력하면 프로그램이 크래시 나는 것이지요. 이를 활용하면 사용자가 게임을
+종료할 수 있습니다. 아래를 보세요.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/no-listing-04-looping/
+touch src/main.rs
+cargo run
+(too small guess)
+(too big guess)
+(correct guess)
+quit
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 59
+Please input your guess.
+45
+You guessed: 45
+Too small!
+Please input your guess.
+60
+You guessed: 60
+Too big!
+Please input your guess.
+59
+You guessed: 59
+You win!
+Please input your guess.
+quit
+
+thread 'main' panicked at src/main.rs:28:47:
+Please type a number!: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p><code>quit</code> 을 입력하면 게임이 종료되긴 하지만, 다른 어떤 숫자가 아닌 입력을 넣어도
+마찬가지로 종료됩니다. 말할 것도 없이 그다지 좋은 방식은 아닙니다. 또한 정답을
+맞혔을 때도 게임이 멈추게 만들고 싶습니다.</p>
+<h3 id="정답을-맞히면-종료하기"><a class="header" href="#정답을-맞히면-종료하기">정답을 맞히면 종료하기</a></h3>
+<p>사용자가 이겼을 때 게임이 끝나도록 <code>break</code> 문을 추가해 봅시다.</p>
+<p><span class="filename">파일명: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::Rng;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    loop {
+</span><span class="boring">        println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">        io::stdin()
+</span><span class="boring">            .read_line(&amp;mut guess)
+</span><span class="boring">            .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">        let guess: u32 = guess.trim().parse().expect("Please type a number!");
+</span><span class="boring">
+</span><span class="boring">        println!("You guessed: {guess}");
+</span><span class="boring">
+</span>        // --snip--
+
+        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; {
+                println!("You win!");
+                break;
+            }
+        }
+    }
+}</code></pre>
+<p><code>You win!</code> 뒤에 <code>break</code> 줄을 추가하면, 사용자가 비밀 숫자를 맞혔을 때 프로그램이
+루프를 빠져나오게 됩니다. 루프를 빠져나온다는 것은 프로그램도 종료된다는 뜻입니다.
+루프가 <code>main</code> 의 마지막 부분이기 때문입니다.</p>
+<h3 id="잘못된-입력-처리하기"><a class="header" href="#잘못된-입력-처리하기">잘못된 입력 처리하기</a></h3>
+<p>이제 게임 동작을 한 단계 더 다듬어 봅시다. 사용자가 숫자가 아닌 값을 입력했을 때
+프로그램을 크래시시키는 대신, 그런 입력은 무시하고 계속 추측하게 만들겠습니다.
+이를 위해 <code>guess</code> 를 <code>String</code> 에서 <code>u32</code> 로 변환하는 줄을 목록 2-5처럼 바꿉니다.</p>
+<figure class="listing" id="listing-2-5">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::Rng;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    loop {
+</span><span class="boring">        println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span>        // --snip--
+
+        io::stdin()
+            .read_line(&amp;mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+
+        println!("You guessed: {guess}");
+
+        // --snip--
+<span class="boring">
+</span><span class="boring">        match guess.cmp(&amp;secret_number) {
+</span><span class="boring">            Ordering::Less =&gt; println!("Too small!"),
+</span><span class="boring">            Ordering::Greater =&gt; println!("Too big!"),
+</span><span class="boring">            Ordering::Equal =&gt; {
+</span><span class="boring">                println!("You win!");
+</span><span class="boring">                break;
+</span><span class="boring">            }
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-2-5">Listing 2-5</a>: 프로그램을 크래시시키는 대신, 숫자가 아닌 추측값은 무시하고 다음 추측을 받기</figcaption>
+</figure>
+<p>여기서는 <code>expect</code> 호출을 <code>match</code> 식으로 바꾸었습니다. 즉, 오류가 나면 크래시하는
+방식에서 오류를 직접 처리하는 방식으로 이동한 것입니다. <code>parse</code> 가 <code>Result</code> 타입을
+반환하고, <code>Result</code> 가 <code>Ok</code> 와 <code>Err</code> variant를 가진 enum이라는 점을 기억하세요.
+여기서는 <code>cmp</code> 메서드의 <code>Ordering</code> 결과를 다룰 때와 마찬가지로 <code>match</code> 식을
+사용하고 있습니다.</p>
+<p><code>parse</code> 가 문자열을 숫자로 성공적으로 변환하면, 결과 숫자를 담은 <code>Ok</code> 값을
+반환합니다. 그 <code>Ok</code> 값은 첫 번째 arm의 패턴과 일치하고, <code>match</code> 식은 <code>parse</code> 가
+만든 값을 <code>Ok</code> 안에서 꺼내 그 <code>num</code> 값 자체를 돌려줍니다. 이 숫자는 우리가 새로
+만드는 <code>guess</code> 변수에 바로 들어갑니다.</p>
+<p>반대로 <code>parse</code> 가 문자열을 숫자로 바꾸지 못하면, 에러에 대한 자세한 정보를 담은
+<code>Err</code> 값을 반환합니다. 이 <code>Err</code> 값은 첫 번째 arm의 <code>Ok(num)</code> 패턴과는 맞지 않지만,
+두 번째 arm의 <code>Err(_)</code> 패턴과는 맞습니다. 밑줄 <code>_</code> 은 모든 값을 받아들이는
+패턴입니다. 여기서는 안에 어떤 정보가 들어 있든 모든 <code>Err</code> 값을 다 받아들이겠다는
+뜻입니다. 따라서 프로그램은 두 번째 arm의 코드인 <code>continue</code> 를 실행합니다. 이것은
+프로그램에게 <code>loop</code> 의 다음 반복으로 가서 다시 추측값을 물어보라고 지시합니다.
+즉, 결과적으로 프로그램은 <code>parse</code> 가 만날 수 있는 모든 오류를 무시하게 됩니다.</p>
+<p>이제 프로그램의 모든 동작이 기대한 대로 되어야 합니다. 실행해 봅시다.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-05/
+cargo run
+(too small guess)
+(too big guess)
+foo
+(correct guess)
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 61
+Please input your guess.
+10
+You guessed: 10
+Too small!
+Please input your guess.
+99
+You guessed: 99
+Too big!
+Please input your guess.
+foo
+Please input your guess.
+61
+You guessed: 61
+You win!
+</code></pre>
+<p>아주 좋습니다! 이제 아주 작은 마지막 수정만 하면 숫자 맞히기 게임이 완성됩니다.
+프로그램이 아직도 비밀 숫자를 출력하고 있다는 점을 떠올려 보세요. 테스트할 때는
+유용했지만, 게임의 재미를 망칩니다. 비밀 숫자를 출력하는 <code>println!</code> 을 삭제합시다.
+최종 코드는 목록 2-6에 나와 있습니다.</p>
+<figure class="listing" id="listing-2-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::cmp::Ordering;
+use std::io;
+
+use rand::Rng;
+
+fn main() {
+    println!("Guess the number!");
+
+    let secret_number = rand::thread_rng().gen_range(1..=100);
+
+    loop {
+        println!("Please input your guess.");
+
+        let mut guess = String::new();
+
+        io::stdin()
+            .read_line(&amp;mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+
+        println!("You guessed: {guess}");
+
+        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; {
+                println!("You win!");
+                break;
+            }
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-2-6">Listing 2-6</a>: 완성된 숫자 맞히기 게임 코드</figcaption>
+</figure>
+<p>이제 여러분은 숫자 맞히기 게임을 성공적으로 만들었습니다. 축하합니다!</p>
+<h2 id="정리"><a class="header" href="#정리">정리</a></h2>
+<p>이 프로젝트는 많은 새로운 러스트 개념을 직접 손으로 익히는 방식으로 소개해 주었습니다.
+<code>let</code>, <code>match</code>, 함수, 외부 크레이트 사용법 등 여러 가지를 다뤘습니다. 다음 몇 장에서
+이 개념들을 더 자세히 배우게 됩니다. 3장에서는 대부분의 프로그래밍 언어에 공통으로
+있는 변수, 데이터 타입, 함수 같은 개념을 다루고, 그것들을 러스트에서 어떻게
+사용하는지 보여 줍니다. 4장에서는 러스트를 다른 언어와 구별해 주는 소유권을
+탐구합니다. 5장에서는 구조체와 메서드 문법을 다루고, 6장에서는 enum이 어떻게
+동작하는지 설명합니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch01-03-hello-cargo.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch03-00-common-programming-concepts.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch01-03-hello-cargo.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch03-00-common-programming-concepts.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>단일 스레드 서버를 멀티스레드 서버로 바꾸기 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="turning-our-single-threaded-server-into-a-multithreaded-server"></a>
+<a id="from-single-threaded-to-multithreaded-server"></a></p>
+<h2 id="단일-스레드-서버를-멀티스레드-서버로-바꾸기"><a class="header" href="#단일-스레드-서버를-멀티스레드-서버로-바꾸기">단일 스레드 서버를 멀티스레드 서버로 바꾸기</a></h2>
+<p>지금 서버는 각 요청을 차례대로 처리합니다. 즉, 첫 번째 연결 처리가 끝나기 전까지는
+두 번째 연결을 처리하지 않습니다. 요청이 점점 많아질수록 이런 직렬 실행 방식은 점점
+비효율적이 됩니다. 처리 시간이 오래 걸리는 요청이 하나 들어오면, 뒤따르는 요청이
+빠르게 처리할 수 있는 요청이라 해도 그 긴 요청이 끝날 때까지 기다려야 합니다. 이를
+고쳐야 합니다. 하지만 먼저, 이 문제가 실제로 어떻게 드러나는지 살펴보겠습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="simulating-a-slow-request-in-the-current-server-implementation"></a></p>
+<h3 id="느린-요청-시뮬레이션하기"><a class="header" href="#느린-요청-시뮬레이션하기">느린 요청 시뮬레이션하기</a></h3>
+<p>느리게 처리되는 요청이 현재 서버 구현에서 다른 요청들에 어떤 영향을 주는지
+살펴보겠습니다. 목록 21-10은 <em>/sleep</em> 요청을 처리하도록 구현한 코드로, 응답하기 전에
+서버가 5초 동안 잠들게 만들어 느린 응답을 흉내 냅니다.</p>
+<figure class="listing" id="listing-21-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024">use std::{
+    fs,
+    io::{BufReader, prelude::*},
+    net::{TcpListener, TcpStream},
+    thread,
+    time::Duration,
+};
+// --snip--
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span>
+fn handle_connection(mut stream: TcpStream) {
+    // --snip--
+
+<span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span><span class="boring">
+</span>    let (status_line, filename) = match &amp;request_line[..] {
+        "GET / HTTP/1.1" =&gt; ("HTTP/1.1 200 OK", "hello.html"),
+        "GET /sleep HTTP/1.1" =&gt; {
+            thread::sleep(Duration::from_secs(5));
+            ("HTTP/1.1 200 OK", "hello.html")
+        }
+        _ =&gt; ("HTTP/1.1 404 NOT FOUND", "404.html"),
+    };
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(filename).unwrap();
+</span><span class="boring">    let length = contents.len();
+</span><span class="boring">
+</span><span class="boring">    let response =
+</span><span class="boring">        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    stream.write_all(response.as_bytes()).unwrap();
+</span>}</code></pre>
+<figcaption><a href="#listing-21-10">Listing 21-10</a>: 5초 동안 잠들어 느린 요청을 시뮬레이션하기</figcaption>
+</figure>
+<p>이제 경우의 수가 세 가지가 되었기 때문에 <code>if</code> 대신 <code>match</code> 로 바꿨습니다.
+문자열 리터럴 값에 대해 패턴 매칭하려면 <code>request_line</code> 의 슬라이스에 대해 명시적으로
+매칭해야 합니다. <code>match</code> 는 동등성 비교 메서드와 달리 자동으로 참조/역참조를 해주지
+않기 때문입니다.</p>
+<p>첫 번째 팔은 목록 21-9의 <code>if</code> 블록과 같습니다. 두 번째 팔은 <em>/sleep</em> 요청과
+매칭됩니다. 이 요청을 받으면 서버는 성공 HTML 페이지를 렌더링하기 전에 5초 동안
+잠듭니다. 세 번째 팔은 목록 21-9의 <code>else</code> 블록과 같습니다.</p>
+<p>이 서버가 얼마나 원시적인지 알 수 있습니다. 실제 라이브러리라면 여러 요청을 훨씬 덜
+장황한 방식으로 구분할 것입니다.</p>
+<p><code>cargo run</code> 으로 서버를 시작하세요. 그런 다음 브라우저 창 두 개를 열고, 하나는
+<em>http://127.0.0.1:7878</em>, 다른 하나는 <em>http://127.0.0.1:7878/sleep</em> 를
+띄웁니다. 이전처럼 <em>/</em> URI를 몇 번 입력해 보면 빠르게 응답합니다. 하지만 <em>/sleep</em> 을
+입력한 뒤 <em>/</em> 를 다시 열어 보면, <em>/</em> 가 <code>sleep</code> 이 5초를 전부 자고 난 뒤에야
+로드되는 것을 볼 수 있습니다.</p>
+<p>느린 요청 뒤로 다른 요청이 밀리는 일을 막는 방법은 여러 가지가 있습니다. 17장에서
+사용했던 async 도 그중 하나입니다. 여기서는 스레드 풀을 구현해 보겠습니다.</p>
+<h3 id="스레드-풀로-처리량-개선하기"><a class="header" href="#스레드-풀로-처리량-개선하기">스레드 풀로 처리량 개선하기</a></h3>
+<p><em>스레드 풀</em> 은 작업을 처리할 준비를 마치고 대기 중인 스레드들의 집합입니다. 프로그램이
+새 작업을 받으면, 풀 안의 스레드 하나를 그 작업에 할당하고 그 스레드가 작업을
+처리합니다. 나머지 스레드들은 첫 번째 스레드가 작업을 처리하는 동안 들어오는 다른
+작업을 처리할 수 있습니다. 첫 번째 스레드가 작업을 끝내면, 다시 놀고 있는 스레드들의
+풀로 돌아가 새 작업을 맡을 준비를 합니다. 스레드 풀을 사용하면 연결을 동시에 처리할
+수 있으므로 서버의 처리량이 늘어납니다.</p>
+<p>풀 안의 스레드 수는 작게 제한해서 DoS 공격으로부터 보호하겠습니다. 요청이 올 때마다
+새 스레드를 만드는 프로그램이라면, 누군가 서버에 1천만 개의 요청을 보내기만 해도
+모든 서버 자원을 소모시켜 요청 처리를 사실상 멈춰 세울 수 있습니다.</p>
+<p>따라서 무제한으로 스레드를 생성하는 대신, 풀에서 대기 중인 고정 개수의 스레드를 둘
+것입니다. 들어온 요청은 풀로 보내져 처리됩니다. 풀은 들어오는 요청의 큐를 유지합니다.
+풀의 각 스레드는 큐에서 요청 하나를 꺼내 처리한 다음, 큐에 다음 요청을 요구합니다.
+이 설계에서는 <em><code>N</code></em> 이 스레드 수일 때 최대 <em><code>N</code></em> 개의 요청을 동시에 처리할 수
+있습니다. 각 스레드가 오래 걸리는 요청을 처리하는 중이라면 뒤따르는 요청은 여전히 큐에
+쌓일 수 있지만, 그런 지점에 도달하기 전까지 감당할 수 있는 장기 실행 요청 수는
+늘어납니다.</p>
+<p>이 기법은 웹 서버 처리량을 늘리는 방법 중 하나일 뿐입니다. fork/join 모델, 단일
+스레드 async I/O 모델, 멀티스레드 async I/O 모델 같은 다른 방법도 있습니다. 이
+주제가 흥미롭다면 다른 해법을 더 읽고 직접 구현해 볼 수 있습니다. 러스트처럼 저수준
+언어라면 이런 선택지가 모두 가능합니다.</p>
+<p>스레드 풀 구현을 시작하기 전에, 이 풀을 사용하는 모습이 어떠해야 하는지 먼저
+이야기해 봅시다. 코드를 설계할 때는 클라이언트 인터페이스를 먼저 써 보는 것이 설계를
+이끄는 데 도움이 됩니다. 즉, 코드를 어떤 방식으로 호출하고 싶은지에 맞춰 API를 먼저
+작성하고, 그 구조 안에 기능을 구현하는 편이 기능을 먼저 만든 뒤 공개 API를 설계하는
+것보다 낫습니다.</p>
+<p>12장의 프로젝트에서 테스트 주도 개발을 사용했던 것과 비슷하게, 여기서는 컴파일러 주도
+개발을 사용하겠습니다. 우리가 원하는 함수를 호출하는 코드를 먼저 쓰고, 그런 다음
+컴파일러 오류를 보면서 무엇을 바꿔야 코드가 동작하게 되는지 결정할 것입니다. 다만 그
+전에, 출발점으로 삼되 საბოლო적인 해법으로는 쓰지 않을 기법부터 살펴보겠습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="code-structure-if-we-could-spawn-a-thread-for-each-request"></a></p>
+<h4 id="요청마다-스레드-하나씩-생성하기"><a class="header" href="#요청마다-스레드-하나씩-생성하기">요청마다 스레드 하나씩 생성하기</a></h4>
+<p>먼저, 연결마다 새 스레드를 만든다면 코드가 어떤 모습일지 살펴보겠습니다. 앞에서
+말했듯, 무제한으로 스레드를 만들 가능성이 있다는 문제가 있으므로 이것은 최종 계획이
+아닙니다. 하지만 우선 동작하는 멀티스레드 서버를 만든 뒤, 그다음 개선책으로 스레드
+풀을 추가하면 두 해법을 비교하기 쉬워집니다.</p>
+<p>목록 21-11은 <code>for</code> 루프 안에서 각 스트림을 처리할 새 스레드를 생성하도록 <code>main</code> 을
+바꾸는 방법을 보여 줍니다.</p>
+<figure class="listing" id="listing-21-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024"><span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">    thread,
+</span><span class="boring">    time::Duration,
+</span><span class="boring">};
+</span><span class="boring">
+</span>fn main() {
+    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+
+    for stream in listener.incoming() {
+        let stream = stream.unwrap();
+
+        thread::spawn(|| {
+            handle_connection(stream);
+        });
+    }
+}
+<span class="boring">
+</span><span class="boring">fn handle_connection(mut stream: TcpStream) {
+</span><span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span><span class="boring">
+</span><span class="boring">    let (status_line, filename) = match &amp;request_line[..] {
+</span><span class="boring">        "GET / HTTP/1.1" =&gt; ("HTTP/1.1 200 OK", "hello.html"),
+</span><span class="boring">        "GET /sleep HTTP/1.1" =&gt; {
+</span><span class="boring">            thread::sleep(Duration::from_secs(5));
+</span><span class="boring">            ("HTTP/1.1 200 OK", "hello.html")
+</span><span class="boring">        }
+</span><span class="boring">        _ =&gt; ("HTTP/1.1 404 NOT FOUND", "404.html"),
+</span><span class="boring">    };
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(filename).unwrap();
+</span><span class="boring">    let length = contents.len();
+</span><span class="boring">
+</span><span class="boring">    let response =
+</span><span class="boring">        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    stream.write_all(response.as_bytes()).unwrap();
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-21-11">Listing 21-11</a>: 각 스트림마다 새 스레드 생성하기</figcaption>
+</figure>
+<p>16장에서 배웠듯 <code>thread::spawn</code> 은 새 스레드를 만든 뒤, 클로저 안의 코드를 그 새
+스레드에서 실행합니다. 이 코드를 실행하고 브라우저에서 <em>/sleep</em> 을 연 다음, 다른
+브라우저 탭 두 개에서 <em>/</em> 를 열어 보면 <em>/</em> 요청이 <em>/sleep</em> 이 끝날 때까지 기다리지
+않는다는 것을 확인할 수 있습니다. 하지만 앞에서 말했듯, 이렇게 하면 새 스레드를
+제한 없이 만들게 되어 결국 시스템이 감당하지 못하게 됩니다.</p>
+<p>17장에서 배운 async/await가 სწორედ 이런 상황에서 강력하다는 사실도 떠올릴 수 있을
+것입니다. 스레드 풀을 만들면서 async 로 하면 무엇이 달라지고 무엇이 같을지도 함께
+생각해 두세요.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-a-similar-interface-for-a-finite-number-of-threads"></a></p>
+<h4 id="유한한-수의-스레드-만들기"><a class="header" href="#유한한-수의-스레드-만들기">유한한 수의 스레드 만들기</a></h4>
+<p>스레드 풀도 비슷하고 익숙한 방식으로 동작하길 바랍니다. 그래야 스레드에서 스레드
+풀로 바꿔도 우리 API를 사용하는 코드가 크게 바뀌지 않습니다. 목록 21-12는
+<code>thread::spawn</code> 대신 사용하고 싶은 <code>ThreadPool</code> 구조체의 이상적인 인터페이스를
+보여 줍니다.</p>
+<figure class="listing" id="listing-21-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">    thread,
+</span><span class="boring">    time::Duration,
+</span><span class="boring">};
+</span><span class="boring">
+</span>fn main() {
+    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+    let pool = ThreadPool::new(4);
+
+    for stream in listener.incoming() {
+        let stream = stream.unwrap();
+
+        pool.execute(|| {
+            handle_connection(stream);
+        });
+    }
+}
+<span class="boring">
+</span><span class="boring">fn handle_connection(mut stream: TcpStream) {
+</span><span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span><span class="boring">
+</span><span class="boring">    let (status_line, filename) = match &amp;request_line[..] {
+</span><span class="boring">        "GET / HTTP/1.1" =&gt; ("HTTP/1.1 200 OK", "hello.html"),
+</span><span class="boring">        "GET /sleep HTTP/1.1" =&gt; {
+</span><span class="boring">            thread::sleep(Duration::from_secs(5));
+</span><span class="boring">            ("HTTP/1.1 200 OK", "hello.html")
+</span><span class="boring">        }
+</span><span class="boring">        _ =&gt; ("HTTP/1.1 404 NOT FOUND", "404.html"),
+</span><span class="boring">    };
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(filename).unwrap();
+</span><span class="boring">    let length = contents.len();
+</span><span class="boring">
+</span><span class="boring">    let response =
+</span><span class="boring">        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    stream.write_all(response.as_bytes()).unwrap();
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-21-12">Listing 21-12</a>: 우리가 원하는 <code>ThreadPool</code> 인터페이스</figcaption>
+</figure>
+<p><code>ThreadPool::new</code> 를 사용해 새 스레드 풀을 만듭니다. 이 예제에서는 스레드 수를 네
+개로 설정합니다. 그런 다음 <code>for</code> 루프 안에서 <code>pool.execute</code> 는 각 스트림마다 풀에서
+실행해야 할 클로저를 받는다는 점에서 <code>thread::spawn</code> 과 비슷한 인터페이스를 가집니다.
+이제 <code>pool.execute</code> 가 그 클로저를 받아 풀 안의 스레드 하나에 전달해 실행하게
+구현해야 합니다. 아직은 이 코드가 컴파일되지 않지만, 컴파일러가 고치는 방향을
+안내해 주도록 일단 시도해 보겠습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="building-the-threadpool-struct-using-compiler-driven-development"></a></p>
+<h4 id="컴파일러-주도-개발로-threadpool-만들기"><a class="header" href="#컴파일러-주도-개발로-threadpool-만들기">컴파일러 주도 개발로 <code>ThreadPool</code> 만들기</a></h4>
+<p>목록 21-12의 변경을 <em>src/main.rs</em> 에 반영한 다음, <code>cargo check</code> 의 컴파일러
+오류를 바탕으로 개발을 진행해 봅시다. 우리가 처음 받는 오류는 다음과 같습니다.</p>
+<pre><code class="language-console">$ cargo check
+    Checking hello v0.1.0 (file:///projects/hello)
+error[E0433]: failed to resolve: use of undeclared type `ThreadPool`
+  --&gt; src/main.rs:11:16
+   |
+11 |     let pool = ThreadPool::new(4);
+   |                ^^^^^^^^^^ use of undeclared type `ThreadPool`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `hello` (bin "hello") due to 1 previous error
+</code></pre>
+<p>좋습니다. 이 오류는 <code>ThreadPool</code> 타입 또는 모듈이 필요하다고 말해 줍니다. 그래서
+이제 그것을 만들겠습니다. <code>ThreadPool</code> 구현은 웹 서버가 무슨 작업을 하는지와는
+독립적일 것입니다. 따라서 <code>hello</code> 크레이트를 바이너리 크레이트에서 라이브러리
+크레이트로 바꾸어 <code>ThreadPool</code> 구현을 담아 보겠습니다. 라이브러리 크레이트로 바꾸면,
+웹 요청 처리뿐 아니라 스레드 풀을 이용하고 싶은 다른 작업에도 이 별도 라이브러리를
+사용할 수 있습니다.</p>
+<p>우선 <em>src/lib.rs</em> 파일을 만들고, 지금 당장 가질 수 있는 가장 단순한 <code>ThreadPool</code>
+구조체 정의를 다음과 같이 넣습니다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct ThreadPool;</code></pre>
+</figure>
+<p>그다음 <em>main.rs</em> 파일을 수정해 라이브러리 크레이트의 <code>ThreadPool</code> 을 스코프로
+가져옵니다. <em>src/main.rs</em> 맨 위에 다음 코드를 추가하세요.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use hello::ThreadPool;
+<span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">    thread,
+</span><span class="boring">    time::Duration,
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">    let pool = ThreadPool::new(4);
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        pool.execute(|| {
+</span><span class="boring">            handle_connection(stream);
+</span><span class="boring">        });
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn handle_connection(mut stream: TcpStream) {
+</span><span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span><span class="boring">
+</span><span class="boring">    let (status_line, filename) = match &amp;request_line[..] {
+</span><span class="boring">        "GET / HTTP/1.1" =&gt; ("HTTP/1.1 200 OK", "hello.html"),
+</span><span class="boring">        "GET /sleep HTTP/1.1" =&gt; {
+</span><span class="boring">            thread::sleep(Duration::from_secs(5));
+</span><span class="boring">            ("HTTP/1.1 200 OK", "hello.html")
+</span><span class="boring">        }
+</span><span class="boring">        _ =&gt; ("HTTP/1.1 404 NOT FOUND", "404.html"),
+</span><span class="boring">    };
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(filename).unwrap();
+</span><span class="boring">    let length = contents.len();
+</span><span class="boring">
+</span><span class="boring">    let response =
+</span><span class="boring">        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    stream.write_all(response.as_bytes()).unwrap();
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>이 코드는 아직 동작하지 않지만, 다음에 해결해야 할 오류를 보려면 다시 확인해 봅시다.</p>
+<pre><code class="language-console">$ cargo check
+    Checking hello v0.1.0 (file:///projects/hello)
+error[E0599]: no function or associated item named `new` found for struct `ThreadPool` in the current scope
+  --&gt; src/main.rs:12:28
+   |
+12 |     let pool = ThreadPool::new(4);
+   |                            ^^^ function or associated item not found in `ThreadPool`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `hello` (bin "hello") due to 1 previous error
+</code></pre>
+<p>이 오류는 다음 단계로 <code>ThreadPool</code> 에 <code>new</code> 라는 연관 함수를 만들어야 한다는 뜻입니다.
+또한 <code>new</code> 는 인수로 <code>4</code> 를 받을 수 있는 매개변수 하나를 가져야 하고,
+<code>ThreadPool</code> 인스턴스를 반환해야 한다는 것도 알 수 있습니다. 그런 성질을 만족하는
+가장 단순한 <code>new</code> 함수를 구현해 봅시다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct ThreadPool;
+
+impl ThreadPool {
+    pub fn new(size: usize) -&gt; ThreadPool {
+        ThreadPool
+    }
+}</code></pre>
+</figure>
+<p><code>size</code> 매개변수 타입으로 <code>usize</code> 를 고른 이유는, 음수 개수의 스레드는 말이 되지
+않기 때문입니다. 또한 이 <code>4</code> 를 스레드 컬렉션의 원소 개수로 쓸 것이라는 점도 알고
+있습니다. 이는 3장의 <a href="ch03-02-data-types.html#integer-types">“정수 타입”</a><!-- ignore --> 절에서 논의했듯
+<code>usize</code> 가 적합한 용도입니다.</p>
+<p>코드를 다시 확인해 봅시다.</p>
+<pre><code class="language-console">$ cargo check
+    Checking hello v0.1.0 (file:///projects/hello)
+error[E0599]: no method named `execute` found for struct `ThreadPool` in the current scope
+  --&gt; src/main.rs:17:14
+   |
+17 |         pool.execute(|| {
+   |         -----^^^^^^^ method not found in `ThreadPool`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `hello` (bin "hello") due to 1 previous error
+</code></pre>
+<p>이제는 <code>ThreadPool</code> 에 <code>execute</code> 메서드가 없기 때문에 오류가 납니다.
+<a href="#creating-a-finite-number-of-threads">“유한한 수의 스레드 만들기”</a><!-- ignore -->
+절에서 스레드 풀이 <code>thread::spawn</code> 과 비슷한 인터페이스를 가져야 한다고 정했던 것을
+기억하세요. 따라서 <code>execute</code> 함수도 전달받은 클로저를 받아, 풀 안의 놀고 있는
+스레드에게 넘겨 실행하게 구현할 것입니다.</p>
+<p><code>ThreadPool</code> 의 <code>execute</code> 메서드는 클로저를 매개변수로 받도록 정의할 것입니다.
+13장의 <a href="ch13-01-closures.html#moving-captured-values-out-of-closures">“캡처된 값을 클로저 밖으로 이동시키기”</a><!-- ignore -->
+절에서 보았듯, 클로저를 매개변수로 받을 때는 <code>Fn</code>, <code>FnMut</code>, <code>FnOnce</code> 라는 세 가지
+트레이트 중 하나를 사용할 수 있습니다. 여기서는 어떤 종류의 클로저를 써야 할지
+결정해야 합니다. 결국 표준 라이브러리 <code>thread::spawn</code> 구현과 비슷한 일을 하게 될
+것이므로, <code>thread::spawn</code> 시그니처가 매개변수에 어떤 제약을 두는지 살펴볼 수
+있습니다. 문서에는 다음과 같이 나와 있습니다.</p>
+<pre><code class="language-rust ignore">pub fn spawn&lt;F, T&gt;(f: F) -&gt; JoinHandle&lt;T&gt;
+    where
+        F: FnOnce() -&gt; T,
+        F: Send + 'static,
+        T: Send + 'static,</code></pre>
+<p>여기서 우리가 관심 있는 것은 <code>F</code> 타입 매개변수입니다. <code>T</code> 타입 매개변수는 반환값과
+관련 있으므로 지금은 중요하지 않습니다. <code>spawn</code> 이 <code>F</code> 의 트레이트 경계로
+<code>FnOnce</code> 를 사용한다는 것을 볼 수 있습니다. 이것이 우리에게도 아마 적절할 것입니다.
+결국 <code>execute</code> 가 받은 인수를 <code>spawn</code> 에 넘길 것이기 때문입니다. 또한 요청을 처리할
+스레드는 그 요청의 클로저를 딱 한 번만 실행하므로, <code>FnOnce</code> 의 <code>Once</code> 와도 잘
+맞습니다.</p>
+<p><code>F</code> 타입 매개변수에는 <code>Send</code> 트레이트 경계와 <code>'static</code> 라이프타임 경계도 붙어
+있습니다. 이것도 우리 상황에 유용합니다. 클로저를 한 스레드에서 다른 스레드로
+옮기려면 <code>Send</code> 가 필요하고, 스레드가 얼마나 오래 실행될지 모르므로 <code>'static</code> 이
+필요합니다. 이제 이런 제약을 가진 제네릭 타입 <code>F</code> 를 받는 <code>ThreadPool</code> 의 <code>execute</code>
+메서드를 만들어 봅시다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct ThreadPool;
+</span><span class="boring">
+</span>impl ThreadPool {
+    // --snip--
+<span class="boring">    pub fn new(size: usize) -&gt; ThreadPool {
+</span><span class="boring">        ThreadPool
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn execute&lt;F&gt;(&amp;self, f: F)
+    where
+        F: FnOnce() + Send + 'static,
+    {
+    }
+}</code></pre>
+</figure>
+<p>여기서도 <code>FnOnce</code> 뒤에 <code>()</code> 를 쓰는 이유는, 이 <code>FnOnce</code> 가 매개변수를 받지 않고
+단위 타입 <code>()</code> 를 반환하는 클로저를 뜻하기 때문입니다. 함수 정의와 마찬가지로 반환
+타입은 시그니처에서 생략할 수 있지만, 매개변수가 없더라도 괄호는 여전히 필요합니다.</p>
+<p>다시 말해 이것은 <code>execute</code> 메서드의 가장 단순한 구현입니다. 아무 일도 하지 않지만,
+지금은 일단 코드를 컴파일시키는 것이 목적입니다. 다시 확인해 봅시다.</p>
+<pre><code class="language-console">$ cargo check
+    Checking hello v0.1.0 (file:///projects/hello)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+</code></pre>
+<p>컴파일됩니다! 하지만 <code>cargo run</code> 을 실행하고 브라우저에서 요청을 보내 보면, 장
+초반에 봤던 것과 같은 오류가 브라우저에 나타납니다. 우리의 라이브러리가 아직
+<code>execute</code> 에 전달된 클로저를 실제로 호출하지는 않기 때문입니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 하스켈이나 러스트처럼 컴파일러가 엄격한 언어에 대해 “코드가 컴파일되면
+동작한다”는 말을 들을 수 있습니다. 하지만 이 말은 언제나 참은 아닙니다. 지금
+프로젝트는 컴파일되지만 아무 일도 하지 않습니다! 실제 완성형 프로젝트를 만들고
+있었다면, 지금쯤 코드를 컴파일할 뿐 아니라 원하는 동작도 하는지 확인하는 단위
+테스트를 쓰기 시작해야 할 좋은 시점입니다.</p>
+</section>
+<p>생각해 봅시다. 여기서 클로저 대신 future 를 실행하려 했다면 무엇이 달라졌을까요?</p>
+<h4 id="new-에서-스레드-수-검증하기"><a class="header" href="#new-에서-스레드-수-검증하기"><code>new</code> 에서 스레드 수 검증하기</a></h4>
+<p>아직 <code>new</code> 와 <code>execute</code> 의 매개변수로 아무것도 하고 있지 않습니다. 이제 우리가 원하는
+동작을 하도록 이 함수들의 본문을 구현해 봅시다. 먼저 <code>new</code> 를 생각해 보면, 앞에서는
+음수 개수의 스레드 풀이 말이 되지 않기 때문에 <code>size</code> 에 부호 없는 타입을 선택했습니다.
+하지만 스레드가 0개인 풀도 역시 말이 되지 않는데, 0은 <code>usize</code> 로서는 완전히 유효한
+값입니다. 그래서 <code>ThreadPool</code> 인스턴스를 반환하기 전에 <code>size</code> 가 0보다 큰지
+확인하는 코드를 추가하고, 0이 들어오면 <code>assert!</code> 매크로를 사용해 프로그램이 패닉하게
+만들겠습니다. 목록 21-13이 그 예입니다.</p>
+<figure class="listing" id="listing-21-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct ThreadPool;
+</span><span class="boring">
+</span>impl ThreadPool {
+    /// Create a new ThreadPool.
+    ///
+    /// The size is the number of threads in the pool.
+    ///
+    /// # Panics
+    ///
+    /// The `new` function will panic if the size is zero.
+    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        ThreadPool
+    }
+
+    // --snip--
+<span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}</code></pre>
+<figcaption><a href="#listing-21-13">Listing 21-13</a>: <code>size</code> 가 0일 때 패닉하도록 <code>ThreadPool::new</code> 구현하기</figcaption>
+</figure>
+<p><code>ThreadPool</code> 에 대한 문서 주석도 몇 개 추가했습니다. 14장에서 이야기했던 것처럼,
+함수가 어떤 상황에서 패닉할 수 있는지 명시하는 절을 넣어 좋은 문서화 관행을 따르고
+있다는 점에 주목하세요. <code>cargo doc --open</code> 을 실행한 뒤 <code>ThreadPool</code> 구조체를
+클릭해서 <code>new</code> 에 대해 생성된 문서가 어떻게 보이는지 확인해 보세요.</p>
+<p>여기처럼 <code>assert!</code> 매크로를 추가하는 대신, <code>new</code> 를 <code>build</code> 로 바꾸고 12-9의
+I/O 프로젝트에서 <code>Config::build</code> 에 했던 것처럼 <code>Result</code> 를 반환할 수도 있습니다.
+하지만 이 경우에는 스레드가 전혀 없는 스레드 풀을 만들려는 시도를 복구 불가능한
+오류로 보기로 했습니다. 여력이 있다면 다음 시그니처를 가진 <code>build</code> 함수를 직접 써
+보며 <code>new</code> 함수와 비교해 보세요.</p>
+<pre><code class="language-rust ignore">pub fn build(size: usize) -&gt; Result&lt;ThreadPool, PoolCreationError&gt; {</code></pre>
+<h4 id="스레드를-저장할-공간-만들기"><a class="header" href="#스레드를-저장할-공간-만들기">스레드를 저장할 공간 만들기</a></h4>
+<p>이제 풀에 저장할 스레드 수가 유효한지 확인할 수 있게 되었으니, 구조체를 반환하기 전에
+그 스레드들을 만들어 <code>ThreadPool</code> 구조체 안에 저장할 수 있습니다. 그런데 스레드를
+“저장한다”는 것은 정확히 무엇일까요? <code>thread::spawn</code> 의 시그니처를 다시 봅시다.</p>
+<pre><code class="language-rust ignore">pub fn spawn&lt;F, T&gt;(f: F) -&gt; JoinHandle&lt;T&gt;
+    where
+        F: FnOnce() -&gt; T,
+        F: Send + 'static,
+        T: Send + 'static,</code></pre>
+<p><code>spawn</code> 함수는 <code>JoinHandle&lt;T&gt;</code> 를 반환합니다. 여기서 <code>T</code> 는 클로저의 반환 타입입니다.
+우리도 <code>JoinHandle</code> 을 써 보고 어떤 일이 일어나는지 보겠습니다. 이 경우 스레드 풀에
+전달하는 클로저는 연결을 처리하고 아무것도 반환하지 않으므로 <code>T</code> 는 단위 타입 <code>()</code>
+가 됩니다.</p>
+<p>목록 21-14의 코드는 컴파일되지만, 아직 실제 스레드는 만들지 않습니다. <code>ThreadPool</code>
+정의를 <code>thread::JoinHandle&lt;()&gt;</code> 인스턴스들의 벡터를 들고 있게 바꾸고, 벡터를 <code>size</code>
+용량으로 초기화했으며, 스레드를 만드는 코드를 실행할 <code>for</code> 루프를 마련하고, 그것들을
+담은 <code>ThreadPool</code> 인스턴스를 반환합니다.</p>
+<figure class="listing" id="listing-21-14">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore not_desired_behavior">use std::thread;
+
+pub struct ThreadPool {
+    threads: Vec&lt;thread::JoinHandle&lt;()&gt;&gt;,
+}
+
+impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span>    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        let mut threads = Vec::with_capacity(size);
+
+        for _ in 0..size {
+            // create some threads and store them in the vector
+        }
+
+        ThreadPool { threads }
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}</code></pre>
+<figcaption><a href="#listing-21-14">Listing 21-14</a>: 스레드를 담을 <code>ThreadPool</code> 벡터 만들기</figcaption>
+</figure>
+<p>라이브러리 크레이트 안에서 <code>std::thread</code> 를 스코프로 가져온 이유는, <code>ThreadPool</code>
+안의 벡터 원소 타입으로 <code>thread::JoinHandle</code> 을 사용하기 때문입니다.</p>
+<p>유효한 크기를 받으면 <code>ThreadPool</code> 은 <code>size</code> 개의 항목을 담을 수 있는 새 벡터를
+만듭니다. <code>with_capacity</code> 함수는 <code>Vec::new</code> 와 같은 일을 하지만 중요한 차이가
+하나 있습니다. 벡터 안의 공간을 미리 할당한다는 점입니다. 우리는 벡터에 <code>size</code>
+개의 원소를 저장할 것을 알고 있으므로, 원소가 들어올 때마다 크기를 늘리는 <code>Vec::new</code>
+보다 미리 할당하는 편이 약간 더 효율적입니다.</p>
+<p>이제 <code>cargo check</code> 를 다시 실행하면 성공할 것입니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-worker-struct-responsible-for-sending-code-from-the-threadpool-to-a-thread"></a></p>
+<h4 id="sending-code-from-the-threadpool-to-a-thread"><a class="header" href="#sending-code-from-the-threadpool-to-a-thread">Sending Code from the <code>ThreadPool</code> to a Thread</a></h4>
+<p>목록 21-14의 <code>for</code> 루프에는 스레드 생성과 관련된 주석을 남겨 두었습니다. 이제 실제로
+스레드를 어떻게 만드는지 살펴보겠습니다. 표준 라이브러리는 스레드를 만드는 방법으로
+<code>thread::spawn</code> 을 제공하며, <code>thread::spawn</code> 은 스레드가 생성되자마자 실행할 코드를
+받기를 기대합니다. 하지만 우리 경우에는 스레드를 먼저 만들고, 나중에 보낼 코드를
+<em>기다리게</em> 하고 싶습니다. 표준 라이브러리의 스레드 구현은 그런 기능을 제공하지 않기
+때문에, 우리가 직접 구현해야 합니다.</p>
+<p>이 동작을 구현하기 위해 <code>ThreadPool</code> 과 스레드 사이에 새 데이터 구조를 하나 두고,
+그 구조가 이 새로운 동작을 관리하게 하겠습니다. 이 데이터 구조를 <em>Worker</em> 라고
+부르겠습니다. 풀 구현에서 흔히 쓰는 용어입니다. <code>Worker</code> 는 실행해야 할 코드를
+가져와 자신의 스레드에서 실행합니다.</p>
+<p>식당 주방에서 일하는 사람들을 떠올려 보세요. 일꾼들은 손님 주문이 들어올 때까지
+기다렸다가, 주문을 받아 처리하는 책임을 집니다.</p>
+<p>이제 스레드 풀 안에 <code>JoinHandle&lt;()&gt;</code> 벡터를 저장하는 대신 <code>Worker</code> 구조체
+인스턴스들을 저장하겠습니다. 각 <code>Worker</code> 는 <code>JoinHandle&lt;()&gt;</code> 인스턴스 하나를
+보관합니다. 그리고 <code>Worker</code> 에 메서드를 구현해서, 실행할 코드 클로저를 받아 이미
+돌고 있는 스레드로 보내 실행하게 할 것입니다. 또한 로깅이나 디버깅 시 풀 안의
+서로 다른 <code>Worker</code> 인스턴스를 구분할 수 있도록 각 <code>Worker</code> 에 <code>id</code> 를 부여하겠습니다.</p>
+<p><code>ThreadPool</code> 을 만들 때 새로 일어날 과정은 다음과 같습니다. 먼저 이런 구조로
+<code>Worker</code> 를 설정하고, 그 다음에 클로저를 스레드로 보내는 코드를 구현하겠습니다.</p>
+<ol>
+<li>Define a <code>Worker</code> struct that holds an <code>id</code> and a <code>JoinHandle&lt;()&gt;</code>.</li>
+<li>Change <code>ThreadPool</code> to hold a vector of <code>Worker</code> instances.</li>
+<li>Define a <code>Worker::new</code> function that takes an <code>id</code> number and returns a
+<code>Worker</code> instance that holds the <code>id</code> and a thread spawned with an empty
+closure.</li>
+<li>In <code>ThreadPool::new</code>, use the <code>for</code> loop counter to generate an <code>id</code>, create
+a new <code>Worker</code> with that <code>id</code>, and store the <code>Worker</code> in the vector.</li>
+</ol>
+<p>도전해 보고 싶다면 목록 21-15의 코드를 보기 전에 이 변경을 직접 구현해 보세요.</p>
+<p>준비됐나요? 앞의 수정 사항을 반영하는 한 가지 방법을 목록 21-15에 보여 줍니다.</p>
+<figure class="listing" id="listing-21-15">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::thread;
+
+pub struct ThreadPool {
+    workers: Vec&lt;Worker&gt;,
+}
+
+impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span>    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        let mut workers = Vec::with_capacity(size);
+
+        for id in 0..size {
+            workers.push(Worker::new(id));
+        }
+
+        ThreadPool { workers }
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}
+
+struct Worker {
+    id: usize,
+    thread: thread::JoinHandle&lt;()&gt;,
+}
+
+impl Worker {
+    fn new(id: usize) -&gt; Worker {
+        let thread = thread::spawn(|| {});
+
+        Worker { id, thread }
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-15">Listing 21-15</a>: 스레드를 직접 들고 있는 대신 <code>Worker</code> 인스턴스를 들도록 <code>ThreadPool</code> 수정하기</figcaption>
+</figure>
+<p><code>ThreadPool</code> 의 필드 이름을 <code>threads</code> 에서 <code>workers</code> 로 바꿨습니다. 이제는
+<code>JoinHandle&lt;()&gt;</code> 인스턴스가 아니라 <code>Worker</code> 인스턴스를 들고 있기 때문입니다.
+<code>for</code> 루프의 카운터를 <code>Worker::new</code> 의 인수로 사용하고, 새로 만든 <code>Worker</code> 를
+<code>workers</code> 라는 벡터에 저장합니다.</p>
+<p>외부 코드(예를 들어 <em>src/main.rs</em> 의 서버)는 <code>ThreadPool</code> 안에서 <code>Worker</code> 구조체를
+사용한다는 구현 세부사항을 알 필요가 없습니다. 그래서 <code>Worker</code> 구조체와 그 <code>new</code>
+함수는 비공개로 둡니다. <code>Worker::new</code> 함수는 우리가 넘긴 <code>id</code> 를 사용하고, 빈
+클로저로 새 스레드를 생성해 얻은 <code>JoinHandle&lt;()&gt;</code> 인스턴스를 저장합니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 운영체제가 시스템 자원이 부족해 스레드를 만들 수 없으면 <code>thread::spawn</code> 은
+패닉합니다. 그러면 일부 스레드 생성은 성공했더라도 서버 전체가 패닉하게 됩니다.
+단순한 예제로서는 이 동작도 괜찮지만, 실제 서비스용 스레드 풀 구현이라면 아마
+<a href="../std/thread/struct.Builder.html"><code>std::thread::Builder</code></a><!-- ignore --> 와 <code>Result</code> 를 반환하는
+<a href="../std/thread/struct.Builder.html#method.spawn"><code>spawn</code></a><!-- ignore --> 메서드를 쓰고 싶을 것입니다.</p>
+</section>
+<p>이 코드는 컴파일되고, <code>ThreadPool::new</code> 에 인수로 지정한 수만큼의 <code>Worker</code>
+인스턴스를 저장합니다. 하지만 여전히 <code>execute</code> 에서 받은 클로저를 처리하지는
+않습니다. 이제 그 방법을 살펴보겠습니다.</p>
+<h4 id="채널을-통해-스레드로-요청-보내기"><a class="header" href="#채널을-통해-스레드로-요청-보내기">채널을 통해 스레드로 요청 보내기</a></h4>
+<p>다음으로 해결할 문제는 <code>thread::spawn</code> 에 넘긴 클로저들이 지금은 아무 일도 하지
+않는다는 점입니다. 현재는 실행하고 싶은 클로저를 <code>execute</code> 메서드에서 받고 있지만,
+<code>ThreadPool</code> 생성 중 각 <code>Worker</code> 를 만들 때 <code>thread::spawn</code> 에도 실행할 클로저를
+줘야 합니다.</p>
+<p>우리는 방금 만든 <code>Worker</code> 구조체들이 <code>ThreadPool</code> 이 들고 있는 큐에서 실행할 코드를
+가져와, 자신의 스레드로 보내 실행하게 만들고 싶습니다.</p>
+<p>16장에서 배운 채널은 두 스레드 사이를 통신하는 단순한 방법으로, 이 용도에 딱 맞습니다.
+채널을 작업 큐처럼 사용하고, <code>execute</code> 는 <code>ThreadPool</code> 에서 <code>Worker</code> 인스턴스로
+작업을 보내며, <code>Worker</code> 는 그 작업을 자신의 스레드로 넘기게 할 것입니다. 계획은
+다음과 같습니다.</p>
+<ol>
+<li>The <code>ThreadPool</code> will create a channel and hold on to the sender.</li>
+<li>Each <code>Worker</code> will hold on to the receiver.</li>
+<li>We’ll create a new <code>Job</code> struct that will hold the closures we want to send
+down the channel.</li>
+<li>The <code>execute</code> method will send the job it wants to execute through the
+sender.</li>
+<li>In its thread, the <code>Worker</code> will loop over its receiver and execute the
+closures of any jobs it receives.</li>
+</ol>
+<p>먼저 목록 21-16처럼 <code>ThreadPool::new</code> 안에서 채널을 만들고, <code>ThreadPool</code>
+인스턴스가 송신자를 들고 있도록 합시다. <code>Job</code> 구조체는 지금은 아무것도 담지 않지만,
+앞으로 채널로 보낼 항목의 타입이 됩니다.</p>
+<figure class="listing" id="listing-21-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::{sync::mpsc, thread};
+
+pub struct ThreadPool {
+    workers: Vec&lt;Worker&gt;,
+    sender: mpsc::Sender&lt;Job&gt;,
+}
+
+struct Job;
+
+impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span>    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        let (sender, receiver) = mpsc::channel();
+
+        let mut workers = Vec::with_capacity(size);
+
+        for id in 0..size {
+            workers.push(Worker::new(id));
+        }
+
+        ThreadPool { workers, sender }
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}
+<span class="boring">
+</span><span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Worker {
+</span><span class="boring">    fn new(id: usize) -&gt; Worker {
+</span><span class="boring">        let thread = thread::spawn(|| {});
+</span><span class="boring">
+</span><span class="boring">        Worker { id, thread }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-21-16">Listing 21-16</a>: <code>Job</code> 인스턴스를 전송하는 채널의 송신자를 저장하도록 <code>ThreadPool</code> 수정하기</figcaption>
+</figure>
+<p><code>ThreadPool::new</code> 안에서 새 채널을 만들고, 풀이 송신자를 들도록 했습니다. 이 코드는
+성공적으로 컴파일됩니다.</p>
+<p>이제 스레드 풀이 채널을 만들 때, 각 <code>Worker</code> 에 채널의 수신자를 넘겨 보겠습니다.
+우리는 <code>Worker</code> 인스턴스가 생성하는 스레드 안에서 수신자를 사용하고 싶으므로,
+클로저 안에서 <code>receiver</code> 매개변수를 참조할 것입니다. 목록 21-17의 코드는 아직은
+완전히 컴파일되지는 않습니다.</p>
+<figure class="listing" id="listing-21-17">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::{sync::mpsc, thread};
+</span><span class="boring">
+</span><span class="boring">pub struct ThreadPool {
+</span><span class="boring">    workers: Vec&lt;Worker&gt;,
+</span><span class="boring">    sender: mpsc::Sender&lt;Job&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Job;
+</span><span class="boring">
+</span>impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span>    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        let (sender, receiver) = mpsc::channel();
+
+        let mut workers = Vec::with_capacity(size);
+
+        for id in 0..size {
+            workers.push(Worker::new(id, receiver));
+        }
+
+        ThreadPool { workers, sender }
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}
+
+// --snip--
+
+<span class="boring">
+</span><span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Worker {
+    fn new(id: usize, receiver: mpsc::Receiver&lt;Job&gt;) -&gt; Worker {
+        let thread = thread::spawn(|| {
+            receiver;
+        });
+
+        Worker { id, thread }
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-17">Listing 21-17</a>: 각 <code>Worker</code> 에 수신자 전달하기</figcaption>
+</figure>
+<p>작고 단순한 변경 몇 개를 했습니다. <code>Worker::new</code> 에 수신자를 넘기고, 그다음 클로저
+안에서 그 수신자를 사용합니다.</p>
+<p>이 코드를 확인해 보면 다음 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo check
+    Checking hello v0.1.0 (file:///projects/hello)
+error[E0382]: use of moved value: `receiver`
+  --&gt; src/lib.rs:26:42
+   |
+21 |         let (sender, receiver) = mpsc::channel();
+   |                      -------- move occurs because `receiver` has type `std::sync::mpsc::Receiver&lt;Job&gt;`, which does not implement the `Copy` trait
+...
+25 |         for id in 0..size {
+   |         ----------------- inside of this loop
+26 |             workers.push(Worker::new(id, receiver));
+   |                                          ^^^^^^^^ value moved here, in previous iteration of loop
+   |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+  --&gt; src/lib.rs:47:33
+   |
+47 |     fn new(id: usize, receiver: mpsc::Receiver&lt;Job&gt;) -&gt; Worker {
+   |        --- in this method       ^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+help: consider moving the expression out of the loop so it is only moved once
+   |
+25 ~         let mut value = Worker::new(id, receiver);
+26 ~         for id in 0..size {
+27 ~             workers.push(value);
+   |
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `hello` (lib) due to 1 previous error
+</code></pre>
+<p>이 코드는 <code>receiver</code> 를 여러 <code>Worker</code> 인스턴스에 전달하려 하고 있습니다. 16장에서
+기억하겠지만, 러스트가 제공하는 채널 구현은 다중 <em>생산자</em>, 단일 <em>소비자</em> 입니다.
+즉, 이 코드를 고치기 위해 채널의 소비 쪽 끝을 단순히 복제할 수는 없습니다. 또한
+우리는 여러 소비자에게 메시지를 여러 번 보내고 싶은 것도 아닙니다. 여러 <code>Worker</code>
+인스턴스가 하나의 메시지 목록을 공유하되, 각 메시지는 한 번만 처리되길 원합니다.</p>
+<p>추가로, 채널 큐에서 작업을 꺼내는 과정은 <code>receiver</code> 를 변경하는 일이므로 스레드들은
+<code>receiver</code> 를 안전하게 공유하고 수정할 수 있는 방법이 필요합니다. 그렇지 않으면
+데이터 경쟁이 생길 수 있습니다(16장에서 다뤘습니다).</p>
+<p>16장에서 본 스레드 안전 스마트 포인터를 떠올려 보세요. 여러 스레드가 소유권을 공유하고
+값을 수정할 수 있게 하려면 <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> 를 사용해야 합니다. <code>Arc</code> 타입은 여러
+<code>Worker</code> 인스턴스가 수신자를 소유하게 해주고, <code>Mutex</code> 는 한 번에 단 하나의 <code>Worker</code>
+만 수신자에게서 작업을 가져가도록 보장합니다. 목록 21-18은 필요한 변경을 보여 줍니다.</p>
+<figure class="listing" id="listing-21-18">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::{
+    sync::{Arc, Mutex, mpsc},
+    thread,
+};
+// --snip--
+
+<span class="boring">pub struct ThreadPool {
+</span><span class="boring">    workers: Vec&lt;Worker&gt;,
+</span><span class="boring">    sender: mpsc::Sender&lt;Job&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Job;
+</span><span class="boring">
+</span>impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span>    pub fn new(size: usize) -&gt; ThreadPool {
+        assert!(size &gt; 0);
+
+        let (sender, receiver) = mpsc::channel();
+
+        let receiver = Arc::new(Mutex::new(receiver));
+
+        let mut workers = Vec::with_capacity(size);
+
+        for id in 0..size {
+            workers.push(Worker::new(id, Arc::clone(&amp;receiver)));
+        }
+
+        ThreadPool { workers, sender }
+    }
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">    }
+</span>}
+
+// --snip--
+
+<span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Worker {
+    fn new(id: usize, receiver: Arc&lt;Mutex&lt;mpsc::Receiver&lt;Job&gt;&gt;&gt;) -&gt; Worker {
+        // --snip--
+<span class="boring">        let thread = thread::spawn(|| {
+</span><span class="boring">            receiver;
+</span><span class="boring">        });
+</span><span class="boring">
+</span><span class="boring">        Worker { id, thread }
+</span>    }
+}</code></pre>
+<figcaption><a href="#listing-21-18">Listing 21-18</a>: <code>Arc</code> 와 <code>Mutex</code> 를 사용해 <code>Worker</code> 인스턴스들이 수신자를 공유하게 만들기</figcaption>
+</figure>
+<p><code>ThreadPool::new</code> 에서 수신자를 <code>Arc</code> 와 <code>Mutex</code> 안에 넣습니다. 새 <code>Worker</code> 를
+만들 때마다 <code>Arc</code> 를 복제해서 참조 횟수를 늘리고, 그 결과 <code>Worker</code> 인스턴스들이
+수신자의 소유권을 공유할 수 있게 됩니다.</p>
+<p>이렇게 바꾸면 코드가 컴파일됩니다! 거의 다 왔습니다.</p>
+<h4 id="execute-메서드-구현하기"><a class="header" href="#execute-메서드-구현하기"><code>execute</code> 메서드 구현하기</a></h4>
+<p>이제 <code>ThreadPool</code> 의 <code>execute</code> 메서드를 드디어 구현해 봅시다. <code>Job</code> 도 구조체에서,
+<code>execute</code> 가 받는 클로저 타입을 담는 트레이트 객체용 타입 별칭으로 바꿀 것입니다.
+20장의 <a href="ch20-03-advanced-types.html#type-synonyms-and-type-aliases">“타입 동의어와 타입 별칭”</a><!-- ignore --> 절에서 논의했듯,
+타입 별칭은 긴 타입을 짧게 줄여 쓰기 쉽게 만들어 줍니다. 목록 21-19를 보세요.</p>
+<figure class="listing" id="listing-21-19">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">use std::{
+</span><span class="boring">    sync::{Arc, Mutex, mpsc},
+</span><span class="boring">    thread,
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">pub struct ThreadPool {
+</span><span class="boring">    workers: Vec&lt;Worker&gt;,
+</span><span class="boring">    sender: mpsc::Sender&lt;Job&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+
+type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;
+
+impl ThreadPool {
+    // --snip--
+<span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span><span class="boring">    pub fn new(size: usize) -&gt; ThreadPool {
+</span><span class="boring">        assert!(size &gt; 0);
+</span><span class="boring">
+</span><span class="boring">        let (sender, receiver) = mpsc::channel();
+</span><span class="boring">
+</span><span class="boring">        let receiver = Arc::new(Mutex::new(receiver));
+</span><span class="boring">
+</span><span class="boring">        let mut workers = Vec::with_capacity(size);
+</span><span class="boring">
+</span><span class="boring">        for id in 0..size {
+</span><span class="boring">            workers.push(Worker::new(id, Arc::clone(&amp;receiver)));
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        ThreadPool { workers, sender }
+</span><span class="boring">    }
+</span>
+    pub fn execute&lt;F&gt;(&amp;self, f: F)
+    where
+        F: FnOnce() + Send + 'static,
+    {
+        let job = Box::new(f);
+
+        self.sender.send(job).unwrap();
+    }
+}
+
+// --snip--
+<span class="boring">
+</span><span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Worker {
+</span><span class="boring">    fn new(id: usize, receiver: Arc&lt;Mutex&lt;mpsc::Receiver&lt;Job&gt;&gt;&gt;) -&gt; Worker {
+</span><span class="boring">        let thread = thread::spawn(|| {
+</span><span class="boring">            receiver;
+</span><span class="boring">        });
+</span><span class="boring">
+</span><span class="boring">        Worker { id, thread }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-21-19">Listing 21-19</a>: 각 클로저를 담는 <code>Box</code> 에 대한 <code>Job</code> 타입 별칭을 만들고, 그 작업을 채널로 보내기</figcaption>
+</figure>
+<p><code>execute</code> 에서 받은 클로저로 새 <code>Job</code> 인스턴스를 만든 뒤, 그 작업을 채널의 송신
+쪽으로 보냅니다. <code>send</code> 가 실패할 경우를 대비해 <code>unwrap</code> 을 호출하고 있습니다. 예를
+들어 모든 스레드 실행을 멈춰서 수신 쪽이 새 메시지를 더 이상 받지 않는다면 이런 일이
+일어날 수 있습니다. 지금은 스레드를 멈출 수 없기 때문에, 풀이 존재하는 한 스레드는
+계속 실행됩니다. <code>unwrap</code> 을 쓰는 이유는 실패 사례가 발생하지 않는다는 것을 우리는
+알지만 컴파일러는 모르기 때문입니다.</p>
+<p>하지만 아직 끝난 것은 아닙니다! <code>Worker</code> 안에서 <code>thread::spawn</code> 에 전달하는 클로저는
+여전히 채널의 수신 끝을 단지 <em>참조만</em> 하고 있습니다. 실제로는 그 클로저가 무한히
+반복하면서 채널 수신 끝에 작업을 요청하고, 작업을 받으면 실행해야 합니다. 목록 21-20
+처럼 <code>Worker::new</code> 를 바꿔 봅시다.</p>
+<figure class="listing" id="listing-21-20">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">use std::{
+</span><span class="boring">    sync::{Arc, Mutex, mpsc},
+</span><span class="boring">    thread,
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">pub struct ThreadPool {
+</span><span class="boring">    workers: Vec&lt;Worker&gt;,
+</span><span class="boring">    sender: mpsc::Sender&lt;Job&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;
+</span><span class="boring">
+</span><span class="boring">impl ThreadPool {
+</span><span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span><span class="boring">    pub fn new(size: usize) -&gt; ThreadPool {
+</span><span class="boring">        assert!(size &gt; 0);
+</span><span class="boring">
+</span><span class="boring">        let (sender, receiver) = mpsc::channel();
+</span><span class="boring">
+</span><span class="boring">        let receiver = Arc::new(Mutex::new(receiver));
+</span><span class="boring">
+</span><span class="boring">        let mut workers = Vec::with_capacity(size);
+</span><span class="boring">
+</span><span class="boring">        for id in 0..size {
+</span><span class="boring">            workers.push(Worker::new(id, Arc::clone(&amp;receiver)));
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        ThreadPool { workers, sender }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">        let job = Box::new(f);
+</span><span class="boring">
+</span><span class="boring">        self.sender.send(job).unwrap();
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+
+impl Worker {
+    fn new(id: usize, receiver: Arc&lt;Mutex&lt;mpsc::Receiver&lt;Job&gt;&gt;&gt;) -&gt; Worker {
+        let thread = thread::spawn(move || {
+            loop {
+                let job = receiver.lock().unwrap().recv().unwrap();
+
+                println!("Worker {id} got a job; executing.");
+
+                job();
+            }
+        });
+
+        Worker { id, thread }
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-20">Listing 21-20</a>: <code>Worker</code> 인스턴스의 스레드에서 작업을 받아 실행하기</figcaption>
+</figure>
+<p>여기서는 먼저 <code>receiver</code> 에 대해 <code>lock</code> 을 호출해 뮤텍스를 획득하고, 오류가 있으면
+패닉하도록 <code>unwrap</code> 을 호출합니다. 락 획득은 뮤텍스가 <em>poisoned</em> 상태라면 실패할 수
+있는데, 이는 다른 스레드가 락을 잡은 채 풀지 못하고 패닉했을 때 발생할 수 있습니다.
+이 상황에서는 <code>unwrap</code> 으로 현재 스레드도 패닉하게 두는 것이 올바른 선택입니다.
+원한다면 이 <code>unwrap</code> 을 의미 있는 오류 메시지를 담은 <code>expect</code> 로 바꿔도 됩니다.</p>
+<p>뮤텍스 락을 얻으면 <code>recv</code> 를 호출해 채널에서 <code>Job</code> 을 받습니다. 마지막 <code>unwrap</code> 도
+여기서 발생할 수 있는 오류를 넘기기 위한 것인데, 이는 수신자가 종료되면 <code>send</code> 가
+<code>Err</code> 를 반환하듯, 송신자를 들고 있던 스레드가 종료되면 일어날 수 있습니다.</p>
+<p><code>recv</code> 호출은 블로킹되므로 아직 작업이 없다면 현재 스레드는 작업이 들어올 때까지
+기다립니다. <code>Mutex&lt;T&gt;</code> 덕분에 한 번에 하나의 <code>Worker</code> 스레드만 작업을 요청할 수
+있습니다.</p>
+<p>이제 스레드 풀이 실제로 동작합니다! <code>cargo run</code> 을 실행하고 요청을 몇 개 보내 보세요.</p>
+<!-- manual-regeneration
+cd listings/ch21-web-server/listing-21-20
+cargo run
+make some requests to 127.0.0.1:7878
+Can't automate because the output depends on making requests
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling hello v0.1.0 (file:///projects/hello)
+warning: field `workers` is never read
+ --&gt; src/lib.rs:7:5
+  |
+6 | pub struct ThreadPool {
+  |            ---------- field in this struct
+7 |     workers: Vec&lt;Worker&gt;,
+  |     ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
+
+warning: fields `id` and `thread` are never read
+  --&gt; src/lib.rs:48:5
+   |
+47 | struct Worker {
+   |        ------ fields in this struct
+48 |     id: usize,
+   |     ^^
+49 |     thread: thread::JoinHandle&lt;()&gt;,
+   |     ^^^^^^
+
+warning: `hello` (lib) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.91s
+     Running `target/debug/hello`
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+</code></pre>
+<p>성공입니다! 이제 연결을 비동기적으로 실행하는 스레드 풀이 생겼습니다. 최대 네 개의
+스레드만 생성되므로, 서버가 많은 요청을 받아도 시스템이 과부하에 빠지지 않습니다.
+<em>/sleep</em> 요청이 들어와도 다른 스레드가 나머지 요청을 처리할 수 있습니다.</p>
+<section class="note" aria-role="note">
+<p>Note: <em>/sleep</em> 을 여러 브라우저 창에서 동시에 열면 5초 간격으로 하나씩 로드될
+수도 있습니다. 일부 브라우저는 캐싱 때문에 같은 요청을 여러 번 보낼 때 순차적으로
+실행하기도 합니다. 이 제한은 우리의 웹 서버 때문이 아닙니다.</p>
+</section>
+<p>여기서 잠시 멈추고, 21-18, 21-19, 21-20의 코드가 해야 할 일을 클로저가 아니라
+future 로 표현했다면 어떻게 달라졌을지 생각해 보기 좋습니다. 어떤 타입이 바뀔까요?
+메서드 시그니처는 달라질까요, 아니면 그대로일까요? 코드의 어떤 부분은 그대로 남을까요?</p>
+<p>17장과 19장에서 <code>while let</code> 루프를 배운 뒤라면, 왜 <code>Worker</code> 스레드 코드를 목록
+21-21처럼 쓰지 않았는지 궁금할 수도 있습니다.</p>
+<figure class="listing" id="listing-21-21">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore not_desired_behavior"><span class="boring">use std::{
+</span><span class="boring">    sync::{Arc, Mutex, mpsc},
+</span><span class="boring">    thread,
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">pub struct ThreadPool {
+</span><span class="boring">    workers: Vec&lt;Worker&gt;,
+</span><span class="boring">    sender: mpsc::Sender&lt;Job&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;
+</span><span class="boring">
+</span><span class="boring">impl ThreadPool {
+</span><span class="boring">    /// Create a new ThreadPool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// The size is the number of threads in the pool.
+</span><span class="boring">    ///
+</span><span class="boring">    /// # Panics
+</span><span class="boring">    ///
+</span><span class="boring">    /// The `new` function will panic if the size is zero.
+</span><span class="boring">    pub fn new(size: usize) -&gt; ThreadPool {
+</span><span class="boring">        assert!(size &gt; 0);
+</span><span class="boring">
+</span><span class="boring">        let (sender, receiver) = mpsc::channel();
+</span><span class="boring">
+</span><span class="boring">        let receiver = Arc::new(Mutex::new(receiver));
+</span><span class="boring">
+</span><span class="boring">        let mut workers = Vec::with_capacity(size);
+</span><span class="boring">
+</span><span class="boring">        for id in 0..size {
+</span><span class="boring">            workers.push(Worker::new(id, Arc::clone(&amp;receiver)));
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        ThreadPool { workers, sender }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn execute&lt;F&gt;(&amp;self, f: F)
+</span><span class="boring">    where
+</span><span class="boring">        F: FnOnce() + Send + 'static,
+</span><span class="boring">    {
+</span><span class="boring">        let job = Box::new(f);
+</span><span class="boring">
+</span><span class="boring">        self.sender.send(job).unwrap();
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Worker {
+</span><span class="boring">    id: usize,
+</span><span class="boring">    thread: thread::JoinHandle&lt;()&gt;,
+</span><span class="boring">}
+</span>// --snip--
+
+impl Worker {
+    fn new(id: usize, receiver: Arc&lt;Mutex&lt;mpsc::Receiver&lt;Job&gt;&gt;&gt;) -&gt; Worker {
+        let thread = thread::spawn(move || {
+            while let Ok(job) = receiver.lock().unwrap().recv() {
+                println!("Worker {id} got a job; executing.");
+
+                job();
+            }
+        });
+
+        Worker { id, thread }
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-21">Listing 21-21</a>: <code>while let</code> 을 사용하는 <code>Worker::new</code> 의 대체 구현</figcaption>
+</figure>
+<p>이 코드는 컴파일되고 실행도 되지만, 우리가 원하는 스레딩 동작을 만들지는 못합니다.
+느린 요청이 여전히 다른 요청들을 기다리게 만들기 때문입니다. 이유는 다소 미묘합니다.
+<code>Mutex</code> 구조체에는 공개된 <code>unlock</code> 메서드가 없습니다. 락의 소유권은 <code>lock</code> 메서드가
+반환하는 <code>LockResult&lt;MutexGuard&lt;T&gt;&gt;</code> 안의 <code>MutexGuard&lt;T&gt;</code> 라이프타임에 기반하기
+때문입니다. 그러면 컴파일 시점에 대여 검사기가 “뮤텍스로 보호되는 자원은 락을
+쥐고 있지 않으면 접근할 수 없다”는 규칙을 강제할 수 있습니다. 하지만 우리가
+<code>MutexGuard&lt;T&gt;</code> 의 라이프타임을 주의하지 않으면, 이 구현은 의도보다 오래 락을 잡고
+있게 만들 수도 있습니다.</p>
+<p>목록 21-20의 <code>let job = receiver.lock().unwrap().recv().unwrap();</code> 코드는 동작합니다.
+<code>let</code> 을 사용할 때는 등호 오른쪽 표현식에서 쓰인 임시 값들이 <code>let</code> 문이 끝나는 즉시
+drop 되기 때문입니다. 하지만 <code>while let</code> 은(<code>if let</code>, <code>match</code> 도 마찬가지로)
+연관된 블록이 끝날 때까지 임시 값을 drop 하지 않습니다. 목록 21-21에서는 <code>job()</code>
+호출이 끝날 때까지 락이 계속 유지되므로, 다른 <code>Worker</code> 인스턴스들이 작업을 받을 수
+없게 됩니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch21-01-single-threaded.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch21-03-graceful-shutdown-and-cleanup.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch21-01-single-threaded.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch21-03-graceful-shutdown-and-cleanup.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

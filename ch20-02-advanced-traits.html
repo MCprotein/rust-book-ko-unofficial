@@ -1,0 +1,903 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>고급 트레이트 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="고급-트레이트"><a class="header" href="#고급-트레이트">고급 트레이트</a></h2>
+<p>우리는 10장의 <a href="ch10-02-traits.html">“트레이트로 공통 동작 정의하기”</a><!-- ignore --> 절에서
+트레이트를 처음 다뤘지만, 그때는 더 깊은 세부는 건드리지 않았습니다. 이제 여러분이
+러스트를 더 많이 알게 되었으니, 그 세부 사항까지 파고들 수 있습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="specifying-placeholder-types-in-trait-definitions-with-associated-types"></a>
+<a id="associated-types"></a></p>
+<h3 id="연관-타입을-사용해-트레이트-정의하기"><a class="header" href="#연관-타입을-사용해-트레이트-정의하기">연관 타입을 사용해 트레이트 정의하기</a></h3>
+<p><em>연관 타입(associated types)</em> 은 트레이트 안에 타입 자리표시자를 연결해 두고, 그
+트레이트 메서드 시그니처 안에서 그 자리표시자를 사용할 수 있게 합니다. 트레이트를
+구현하는 쪽은, 자기 구현에서 그 자리표시자에 들어갈 구체 타입을 지정합니다. 그 덕분에
+트레이트를 정의하는 시점에는 아직 정확히 어떤 타입이 들어올지 모르더라도, 그 타입을
+사용하는 트레이트를 정의할 수 있습니다.</p>
+<p>이 장에서 다루는 고급 기능들 가운데, 연관 타입은 가장 흔한 축에 속합니다. 이 책
+나머지의 기능들보다야 덜 자주 쓰이지만, 이 장의 다른 기능들보다는 훨씬 더 많이
+보게 됩니다.</p>
+<p>연관 타입을 가진 대표적인 예가 표준 라이브러리의 <code>Iterator</code> 트레이트입니다. 이
+트레이트의 연관 타입 이름은 <code>Item</code> 이고, <code>Iterator</code> 를 구현한 타입이 “무엇을
+순회하고 있는지”를 나타냅니다. <code>Iterator</code> 트레이트 정의는 목록 20-13과 같습니다.</p>
+<figure class="listing" id="listing-20-13">
+<pre><code class="language-rust noplayground">pub trait Iterator {
+    type Item;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+}</code></pre>
+<figcaption><a href="#listing-20-13">Listing 20-13</a>: 연관 타입 <code>Item</code> 을 가진 <code>Iterator</code> 트레이트 정의</figcaption>
+</figure>
+<p><code>Item</code> 타입은 자리표시자이고, <code>next</code> 메서드 정의는 그것이 <code>Option&lt;Self::Item&gt;</code>
+타입 값을 반환한다는 사실을 보여 줍니다. <code>Iterator</code> 를 구현하는 쪽은 <code>Item</code> 에
+들어갈 구체 타입을 지정하고, 그러면 <code>next</code> 메서드는 그 구체 타입 값을 담은
+<code>Option</code> 을 반환하게 됩니다.</p>
+<p>연관 타입은, 어떤 함수가 다룰 수 있는 타입을 아직 구체적으로 적지 않는다는 점에서
+제네릭과 비슷해 보일 수 있습니다. 이 둘의 차이를 보기 위해, <code>Counter</code> 라는 타입에
+<code>Iterator</code> 를 구현하면서 <code>Item</code> 을 <code>u32</code> 로 지정한 예를 생각해 봅시다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">struct Counter {
+</span><span class="boring">    count: u32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Counter {
+</span><span class="boring">    fn new() -&gt; Counter {
+</span><span class="boring">        Counter { count: 0 }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Iterator for Counter {
+    type Item = u32;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        // --snip--
+<span class="boring">        if self.count &lt; 5 {
+</span><span class="boring">            self.count += 1;
+</span><span class="boring">            Some(self.count)
+</span><span class="boring">        } else {
+</span><span class="boring">            None
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>이 문법은 제네릭과 꽤 비슷해 보입니다. 그렇다면 왜 <code>Iterator</code> 를 제네릭을 사용해
+목록 20-14처럼 정의하지 않을까요?</p>
+<figure class="listing" id="listing-20-14">
+<pre><code class="language-rust noplayground">pub trait Iterator&lt;T&gt; {
+    fn next(&amp;mut self) -&gt; Option&lt;T&gt;;
+}</code></pre>
+<figcaption><a href="#listing-20-14">Listing 20-14</a>: 제네릭을 사용한 <code>Iterator</code> 트레이트의 가상 정의</figcaption>
+</figure>
+<p>차이는, 목록 20-14 같은 제네릭 정의를 사용하면 구현할 때마다 타입을 다시 명시해야
+한다는 점입니다. 더 나아가 <code>Counter</code> 에 대해 <code>Iterator&lt;String&gt;</code> 을 구현할 수도
+있고, 또 다른 타입으로도 얼마든지 여러 번 구현할 수 있습니다. 즉, 어떤 트레이트가
+제네릭 매개변수를 가지면, 하나의 타입에 대해 그 트레이트를 여러 번 구현하면서
+제네릭 자리에 들어가는 구체 타입을 매번 바꿀 수 있습니다. 그러면 <code>Counter</code> 에 대해
+<code>next</code> 를 쓸 때마다 “지금은 어떤 <code>Iterator</code> 구현을 쓰는지” 타입 주석으로 다시
+알려 주어야 합니다.</p>
+<p>반면 연관 타입을 쓰면 그런 주석이 필요 없습니다. 연관 타입 방식에서는 하나의 타입에
+대해 같은 트레이트를 여러 번 구현할 수 없기 때문입니다. 목록 20-13의 정의에서는
+<code>Counter</code> 에 대해 <code>impl Iterator for Counter</code> 가 딱 하나뿐이므로, <code>Item</code> 타입도
+단 한 번만 정하면 됩니다. 그래서 <code>Counter</code> 의 <code>next</code> 를 쓸 때마다 “지금은 <code>u32</code>
+반복자를 원한다”는 식의 추가 타입 주석이 전혀 필요 없습니다.</p>
+<p>연관 타입은 트레이트 계약의 일부가 됩니다. 트레이트를 구현하는 쪽은 연관 타입
+자리표시자에 어떤 구체 타입을 넣을지 반드시 정해야 합니다. 그리고 그 연관 타입이
+어떻게 사용될 것인지를 설명하는 이름을 잘 붙이고, API 문서에도 설명해 두는 것이
+좋은 습관입니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="default-generic-type-parameters-and-operator-overloading"></a></p>
+<h3 id="기본-제네릭-타입-매개변수와-연산자-오버로딩"><a class="header" href="#기본-제네릭-타입-매개변수와-연산자-오버로딩">기본 제네릭 타입 매개변수와 연산자 오버로딩</a></h3>
+<p>제네릭 타입 매개변수를 사용할 때, 그 제네릭 타입에 대한 기본 구체 타입도 지정할 수
+있습니다. 이렇게 하면 기본 타입이 충분한 경우, 트레이트 구현자가 굳이 구체 타입을
+다시 지정할 필요가 없어집니다. 이 문법은 <code>&lt;PlaceholderType = ConcreteType&gt;</code> 형태로
+씁니다.</p>
+<p>이 기법이 특히 유용한 대표 사례가 <em>연산자 오버로딩(operator overloading)</em> 입니다.
+즉, <code>+</code> 같은 연산자가 특정 상황에서 어떻게 동작할지 사용자 정의하는 것입니다.</p>
+<p>러스트는 여러분이 완전히 새로운 연산자를 만들거나 임의의 연산자를 마음대로 오버로드
+하도록 허용하지는 않습니다. 하지만 <code>std::ops</code> 에 나열된 연산과 그에 대응하는
+트레이트에 대해서는, 관련 트레이트를 구현함으로써 동작을 바꿀 수 있습니다. 예를 들어
+목록 20-15에서는 <code>Point</code> 인스턴스 두 개를 더할 때 <code>+</code> 연산자가 작동하도록 <code>Add</code>
+트레이트를 구현합니다.</p>
+<figure class="listing" id="listing-20-15">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::ops::Add;
+
+#[derive(Debug, Copy, Clone, PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Add for Point {
+    type Output = Point;
+
+    fn add(self, other: Point) -&gt; Point {
+        Point {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}
+
+fn main() {
+    assert_eq!(
+        Point { x: 1, y: 0 } + Point { x: 2, y: 3 },
+        Point { x: 3, y: 3 }
+    );
+}</code></pre>
+<figcaption><a href="#listing-20-15">Listing 20-15</a>: <code>Point</code> 인스턴스에 대해 <code>+</code> 를 오버로드하기 위해 <code>Add</code> 트레이트 구현하기</figcaption>
+</figure>
+<p><code>add</code> 메서드는 두 <code>Point</code> 의 <code>x</code> 값을 더하고, <code>y</code> 값도 더해 새 <code>Point</code> 를
+만듭니다. <code>Add</code> 트레이트에는 <code>Output</code> 이라는 연관 타입이 있고, 이것이 <code>add</code>
+메서드가 반환하는 타입을 결정합니다.</p>
+<p>여기서 기본 제네릭 타입이 실제로 어떻게 등장하는지는 <code>Add</code> 트레이트 정의를 보면
+알 수 있습니다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>trait Add&lt;Rhs=Self&gt; {
+    type Output;
+
+    fn add(self, rhs: Rhs) -&gt; Self::Output;
+}
+<span class="boring">}</span></code></pre>
+<p>이 코드는 전반적으로 익숙할 것입니다. 메서드 하나와 연관 타입 하나를 가진 트레이트죠.
+새로운 부분은 <code>Rhs=Self</code> 입니다. 이것이 바로 <em>기본 타입 매개변수</em> 문법입니다.
+<code>Rhs</code> 제네릭 타입 매개변수(“right-hand side” 의 약자)는 <code>add</code> 메서드의 <code>rhs</code>
+매개변수 타입을 정의합니다. 만약 <code>Add</code> 트레이트를 구현할 때 <code>Rhs</code> 의 구체 타입을
+직접 지정하지 않으면, 기본값으로 <code>Self</code>, 즉 지금 <code>Add</code> 를 구현하고 있는 타입이
+들어갑니다.</p>
+<p>우리가 <code>Point</code> 에 대해 <code>Add</code> 를 구현할 때는 <code>Rhs</code> 기본값을 그대로 사용했습니다.
+왜냐하면 <code>Point</code> 두 개를 더하고 싶었기 때문입니다. 그렇다면 이번에는 <code>Rhs</code> 를
+기본값 대신 다른 타입으로 지정하는 구현을 보겠습니다.</p>
+<p>예를 들어 <code>Millimeters</code> 와 <code>Meters</code> 라는 두 구조체가 서로 다른 단위의 값을 담고
+있다고 합시다. 기존 타입을 새 구조체 하나로 감싸는 이런 얇은 포장 방식을 <em>newtype
+패턴</em> 이라고 부르는데, 이는 뒤의 [“외부 트레이트를 newtype 패턴으로 구현하기”]
+<a href="ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern">newtype</a><!-- ignore --> 절에서 더 자세히 설명합니다. 우리가 원하는 것은
+밀리미터 값과 미터 값을 더했을 때, <code>Add</code> 구현이 내부적으로 단위를 올바르게 변환해
+주는 것입니다. 이를 위해 목록 20-16처럼 <code>Millimeters</code> 에 대해 <code>Meters</code> 를 <code>Rhs</code>
+로 한 <code>Add</code> 구현을 만들 수 있습니다.</p>
+<figure class="listing" id="listing-20-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::ops::Add;
+
+struct Millimeters(u32);
+struct Meters(u32);
+
+impl Add&lt;Meters&gt; for Millimeters {
+    type Output = Millimeters;
+
+    fn add(self, other: Meters) -&gt; Millimeters {
+        Millimeters(self.0 + (other.0 * 1000))
+    }
+}</code></pre>
+<figcaption><a href="#listing-20-16">Listing 20-16</a>: <code>Millimeters</code> 에 <code>Meters</code> 를 더하기 위해 <code>Add</code> 트레이트 구현하기</figcaption>
+</figure>
+<p>여기서는 <code>Add&lt;Meters&gt;</code> 라고 적어 <code>Rhs</code> 타입 매개변수를 기본값 대신 <code>Meters</code> 로
+지정했습니다.</p>
+<p>기본 타입 매개변수는 주로 두 가지 방식으로 사용됩니다.</p>
+<ol>
+<li>기존 코드를 깨뜨리지 않고 타입을 확장할 때</li>
+<li>대부분의 사용자는 필요 없지만, 특정 경우에는 세밀한 커스터마이징을 허용하고 싶을 때</li>
+</ol>
+<p>표준 라이브러리의 <code>Add</code> 트레이트는 두 번째 목적의 좋은 예입니다. 보통은 같은 타입
+끼리 더하지만, <code>Add</code> 는 그보다 더 많은 경우를 표현할 수 있는 여지를 제공합니다.
+<code>Add</code> 정의에 기본 타입 매개변수를 두었기 때문에, 대부분의 경우 추가 타입 인수를
+매번 적을 필요가 없습니다. 즉, 약간의 구현 보일러플레이트를 없애면서 트레이트
+사용성을 높인 셈입니다.</p>
+<p>첫 번째 목적은 그 반대 방향에서 비슷합니다. 이미 존재하는 트레이트에 타입 매개변수를
+추가하고 싶다면, 기본값을 제공함으로써 기존 구현 코드를 깨지 않고도 기능을 확장할 수
+있습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"></a>
+<a id="disambiguating-between-methods-with-the-same-name"></a></p>
+<h3 id="이름이-같은-메서드-구분하기"><a class="header" href="#이름이-같은-메서드-구분하기">이름이 같은 메서드 구분하기</a></h3>
+<p>러스트는 어떤 트레이트 메서드 이름이 다른 트레이트의 메서드 이름과 같다고 해서
+막지 않습니다. 또한 하나의 타입에 두 트레이트를 모두 구현하는 것도 가능하고,
+심지어 그 타입 자체에 같은 이름의 메서드를 직접 구현하는 것도 가능합니다.</p>
+<p>이처럼 이름이 같은 메서드가 여러 개 있을 때는, 러스트에게 “정확히 어떤 메서드를
+원하는지”를 더 분명히 알려 줘야 합니다. 목록 20-17에는 <code>fly</code> 라는 메서드를 가진
+두 트레이트 <code>Pilot</code>, <code>Wizard</code> 와, <code>fly</code> 메서드를 직접 구현한 <code>Human</code> 타입이
+등장합니다. 각 <code>fly</code> 는 서로 다른 일을 합니다.</p>
+<figure class="listing" id="listing-20-17">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">trait Pilot {
+    fn fly(&amp;self);
+}
+
+trait Wizard {
+    fn fly(&amp;self);
+}
+
+struct Human;
+
+impl Pilot for Human {
+    fn fly(&amp;self) {
+        println!("This is your captain speaking.");
+    }
+}
+
+impl Wizard for Human {
+    fn fly(&amp;self) {
+        println!("Up!");
+    }
+}
+
+impl Human {
+    fn fly(&amp;self) {
+        println!("*waving arms furiously*");
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-20-17">Listing 20-17</a>: <code>fly</code> 메서드를 가진 두 트레이트를 <code>Human</code> 에 구현하고, <code>Human</code> 자체에도 <code>fly</code> 를 구현한 예</figcaption>
+</figure>
+<p><code>Human</code> 인스턴스에 대해 그냥 <code>fly</code> 를 호출하면, 러스트는 기본적으로 타입에 <em>직접</em>
+구현된 메서드를 호출합니다. 목록 20-18이 그 예입니다.</p>
+<figure class="listing" id="listing-20-18">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Pilot {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">trait Wizard {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Human;
+</span><span class="boring">
+</span><span class="boring">impl Pilot for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("This is your captain speaking.");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Wizard for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("Up!");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("*waving arms furiously*");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let person = Human;
+    person.fly();
+}</code></pre>
+<figcaption><a href="#listing-20-18">Listing 20-18</a>: <code>Human</code> 인스턴스에 대해 <code>fly</code> 호출하기</figcaption>
+</figure>
+<p>이 코드를 실행하면 <code>*waving arms furiously*</code> 가 출력됩니다. 즉 러스트는 <code>Human</code>
+자체에 구현된 <code>fly</code> 메서드를 호출한 것입니다.</p>
+<p><code>Pilot</code> 이나 <code>Wizard</code> 트레이트에서 온 <code>fly</code> 메서드를 호출하려면, 더 명시적인
+문법이 필요합니다. 목록 20-19가 그 방법을 보여 줍니다.</p>
+<figure class="listing" id="listing-20-19">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Pilot {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">trait Wizard {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Human;
+</span><span class="boring">
+</span><span class="boring">impl Pilot for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("This is your captain speaking.");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Wizard for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("Up!");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("*waving arms furiously*");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let person = Human;
+    Pilot::fly(&amp;person);
+    Wizard::fly(&amp;person);
+    person.fly();
+}</code></pre>
+<figcaption><a href="#listing-20-19">Listing 20-19</a>: 어느 트레이트의 <code>fly</code> 메서드를 호출할지 명시하기</figcaption>
+</figure>
+<p>메서드 이름 앞에 트레이트 이름을 붙이면, 러스트는 우리가 어떤 <code>fly</code> 구현을 원하는지
+명확히 알 수 있습니다. 물론 <code>person.fly()</code> 대신 <code>Human::fly(&amp;person)</code> 처럼 쓸 수도
+있지만, 특별히 구분할 필요가 없다면 전자가 더 짧고 읽기 쉽습니다.</p>
+<p>이 코드를 실행하면 다음과 같은 출력이 나옵니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running `target/debug/traits-example`
+This is your captain speaking.
+Up!
+*waving arms furiously*
+</code></pre>
+<p><code>fly</code> 메서드는 <code>self</code> 매개변수를 받기 때문에, 만약 두 <em>타입</em> 이 같은 <em>트레이트</em> 를
+구현하고 있다면 러스트는 <code>self</code> 의 타입을 보고 어떤 구현을 써야 할지 결정할 수
+있습니다.</p>
+<p>하지만 메서드가 아닌 연관 함수는 <code>self</code> 매개변수가 없습니다. 이 경우에는, 같은 함수
+이름을 가진 타입이나 트레이트가 여러 개 있을 때, 완전 수식 문법(fully qualified
+syntax)을 사용하지 않으면 러스트가 어느 쪽을 뜻하는지 알 수 없습니다. 예를 들어
+목록 20-20에서는 동물 보호소를 위한 예를 만듭니다. 보호소는 모든 강아지 이름을 Spot
+으로 부르고 싶어 한다고 합시다. 우리는 <code>Animal</code> 트레이트를 만들고, 여기에
+메서드가 아닌 연관 함수 <code>baby_name</code> 을 둡니다. 그리고 <code>Dog</code> 구조체에도
+<code>baby_name</code> 을 직접 구현하면서, 동시에 <code>Animal</code> 트레이트도 구현합니다.</p>
+<figure class="listing" id="listing-20-20">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">trait Animal {
+    fn baby_name() -&gt; String;
+}
+
+struct Dog;
+
+impl Dog {
+    fn baby_name() -&gt; String {
+        String::from("Spot")
+    }
+}
+
+impl Animal for Dog {
+    fn baby_name() -&gt; String {
+        String::from("puppy")
+    }
+}
+
+fn main() {
+    println!("A baby dog is called a {}", Dog::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-20">Listing 20-20</a>: 연관 함수를 가진 트레이트와, 같은 이름의 연관 함수를 직접 구현하고 동시에 그 트레이트도 구현하는 타입</figcaption>
+</figure>
+<p>여기서는 <code>Dog</code> 자체에 정의된 <code>baby_name</code> 연관 함수 안에서 모든 강아지를 Spot 이라고
+부르게 했습니다. 동시에 <code>Animal</code> 트레이트도 <code>Dog</code> 에 대해 구현했는데, 이 트레이트에서
+정의한 <code>baby_name</code> 은 “아기 개는 puppy라고 부른다”는 사실을 표현합니다.</p>
+<p><code>main</code> 에서 <code>Dog::baby_name</code> 을 호출하면, 이는 <code>Dog</code> 자체에 직접 정의된 연관 함수를
+호출합니다. 그래서 출력은 다음과 같습니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running `target/debug/traits-example`
+A baby dog is called a Spot
+</code></pre>
+<p>하지만 우리가 진짜 호출하고 싶은 것은 <code>Dog</code> 에 대해 구현된 <code>Animal</code> 트레이트 안의
+<code>baby_name</code> 이므로, 출력은 <code>A baby dog is called a puppy</code> 여야 합니다. 그런데
+목록 20-19에서 썼던 것처럼 단순히 트레이트 이름을 붙이는 방식만으로는 해결되지 않습니다.
+목록 20-21처럼 바꾸면 여전히 컴파일 오류가 납니다.</p>
+<figure class="listing" id="listing-20-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">trait Animal {
+</span><span class="boring">    fn baby_name() -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Dog;
+</span><span class="boring">
+</span><span class="boring">impl Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("Spot")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Animal for Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("puppy")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    println!("A baby dog is called a {}", Animal::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-21">Listing 20-21</a>: <code>Animal</code> 트레이트의 <code>baby_name</code> 을 호출하려 하지만, 러스트는 어떤 구현을 써야 할지 모른다</figcaption>
+</figure>
+<p><code>Animal::baby_name</code> 은 <code>self</code> 를 받지 않기 때문에, 러스트는 <code>Animal</code> 을 구현하는
+여러 타입 중 <em>어느 타입의 구현</em> 을 쓰려는 것인지 알 수 없습니다. 실제 컴파일러
+오류는 다음과 같습니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+error[E0790]: cannot call associated function on trait without specifying the corresponding `impl` type
+  --&gt; src/main.rs:20:43
+   |
+ 2 |     fn baby_name() -&gt; String;
+   |     ------------------------- `Animal::baby_name` defined here
+...
+20 |     println!("A baby dog is called a {}", Animal::baby_name());
+   |                                           ^^^^^^^^^^^^^^^^^^^ cannot call associated function of trait
+   |
+help: use the fully-qualified path to the only available implementation
+   |
+20 |     println!("A baby dog is called a {}", &lt;Dog as Animal&gt;::baby_name());
+   |                                           +++++++       +
+
+For more information about this error, try `rustc --explain E0790`.
+error: could not compile `traits-example` (bin "traits-example") due to 1 previous error
+</code></pre>
+<p>이 모호성을 풀고, 우리가 원하는 것이 “<code>Dog</code> 에 구현된 <code>Animal</code> 의 <code>baby_name</code>”
+이라는 사실을 알려 주려면, 목록 20-22처럼 완전 수식 문법을 써야 합니다.</p>
+<figure class="listing" id="listing-20-22">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Animal {
+</span><span class="boring">    fn baby_name() -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Dog;
+</span><span class="boring">
+</span><span class="boring">impl Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("Spot")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Animal for Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("puppy")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    println!("A baby dog is called a {}", &lt;Dog as Animal&gt;::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-22">Listing 20-22</a>: 완전 수식 문법으로 <code>Dog</code> 에 구현된 <code>Animal</code> 의 <code>baby_name</code> 을 호출하기</figcaption>
+</figure>
+<p>우리는 꺾쇠 괄호 안에 타입 주석을 제공함으로써, 이번 함수 호출에서는 <code>Dog</code> 타입을
+<code>Animal</code> 로 취급해 그 위에 구현된 <code>baby_name</code> 을 호출하고 싶다고 러스트에게
+말한 것입니다. 이제 이 코드는 우리가 원했던 결과를 출력합니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running `target/debug/traits-example`
+A baby dog is called a puppy
+</code></pre>
+<p>일반적인 완전 수식 문법은 다음과 같습니다.</p>
+<pre><code class="language-rust ignore">&lt;Type as Trait&gt;::function(receiver_if_method, next_arg, ...);</code></pre>
+<p>메서드가 아닌 연관 함수라면 <code>receiver_if_method</code> 자리는 없고, 다른 인수들만 있게 됩니다.
+사실 함수나 메서드 호출 어디에서든 이런 완전 수식 문법을 사용할 수 있습니다. 하지만
+러스트가 다른 정보만으로도 어느 구현을 뜻하는지 알 수 있는 경우에는, 이 문법의 일부를
+생략할 수 있습니다. 결국 이 더 장황한 문법이 필요한 경우는, 같은 이름을 가진 여러
+구현이 있어서 러스트가 우리의 의도를 구분할 추가 정보가 필요한 상황뿐입니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-supertraits-to-require-one-traits-functionality-within-another-trait"></a></p>
+<h3 id="슈퍼트레이트-사용하기"><a class="header" href="#슈퍼트레이트-사용하기">슈퍼트레이트 사용하기</a></h3>
+<p>어떤 트레이트 정의는 다른 트레이트에 의존하도록 만들고 싶을 때가 있습니다. 즉 첫 번째
+트레이트를 구현하려면, 두 번째 트레이트도 함께 구현해야 한다고 요구하고 싶은
+상황입니다. 그렇게 하면 첫 번째 트레이트 정의 안에서 두 번째 트레이트의 연관 항목을
+사용할 수 있기 때문입니다. 이때 앞서 요구되는 트레이트를 해당 트레이트의
+<em>슈퍼트레이트(supertrait)</em> 라고 부릅니다.</p>
+<p>예를 들어 어떤 값을 별표 테두리로 감싸 출력하는 <code>outline_print</code> 메서드를 가진
+<code>OutlinePrint</code> 트레이트를 만들고 싶다고 해 봅시다. 표준 라이브러리의 <code>Display</code>
+트레이트를 구현한 <code>Point</code> 구조체가 <code>(x, y)</code> 형태로 출력된다고 할 때,
+<code>Point { x: 1, y: 3 }</code> 에 대해 <code>outline_print</code> 를 호출하면 다음과 같이
+출력되면 좋겠습니다.</p>
+<pre><code class="language-text">**********
+*        *
+* (1, 3) *
+*        *
+**********
+</code></pre>
+<p><code>outline_print</code> 메서드 구현 안에서는 <code>Display</code> 의 기능을 사용하고 싶으므로,
+<code>OutlinePrint</code> 트레이트는 <code>Display</code> 를 구현한 타입에 대해서만 동작해야 한다고
+명시해야 합니다. 이를 위해 트레이트 정의에서 <code>OutlinePrint: Display</code> 라고 쓰면
+됩니다. 이것은 트레이트에 트레이트 바운드를 추가하는 것과 같은 개념입니다.
+목록 20-23이 그 구현을 보여 줍니다.</p>
+<figure class="listing" id="listing-20-23">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::fmt;
+
+trait OutlinePrint: fmt::Display {
+    fn outline_print(&amp;self) {
+        let output = self.to_string();
+        let len = output.len();
+        println!("{}", "*".repeat(len + 4));
+        println!("*{}*", " ".repeat(len + 2));
+        println!("* {output} *");
+        println!("*{}*", " ".repeat(len + 2));
+        println!("{}", "*".repeat(len + 4));
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-20-23">Listing 20-23</a>: <code>Display</code> 가 제공하는 기능을 요구하는 <code>OutlinePrint</code> 트레이트 구현하기</figcaption>
+</figure>
+<p><code>OutlinePrint</code> 가 <code>Display</code> 트레이트를 요구한다고 명시했기 때문에, <code>Display</code> 를
+구현한 모든 타입에서 자동으로 제공되는 <code>to_string</code> 함수를 그대로 사용할 수 있습니다.
+만약 트레이트 이름 뒤에 콜론과 <code>Display</code> 를 적지 않았다면, 현재 스코프에서 <code>&amp;Self</code>
+타입에 <code>to_string</code> 이 없다는 오류를 받았을 것입니다.</p>
+<p>이제 <code>Point</code> 처럼 <code>Display</code> 를 구현하지 않은 타입에 <code>OutlinePrint</code> 를 구현하려 하면
+어떤 일이 일어나는지 보겠습니다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::fmt;
+</span><span class="boring">
+</span><span class="boring">trait OutlinePrint: fmt::Display {
+</span><span class="boring">    fn outline_print(&amp;self) {
+</span><span class="boring">        let output = self.to_string();
+</span><span class="boring">        let len = output.len();
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("* {output} *");
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl OutlinePrint for Point {}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let p = Point { x: 1, y: 3 };
+</span><span class="boring">    p.outline_print();
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>이 경우에는 <code>Display</code> 가 요구되지만 구현되어 있지 않다는 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+error[E0277]: `Point` doesn't implement `std::fmt::Display`
+  --&gt; src/main.rs:20:23
+   |
+20 | impl OutlinePrint for Point {}
+   |                       ^^^^^ the trait `std::fmt::Display` is not implemented for `Point`
+   |
+note: required by a bound in `OutlinePrint`
+  --&gt; src/main.rs:3:21
+   |
+ 3 | trait OutlinePrint: fmt::Display {
+   |                     ^^^^^^^^^^^^ required by this bound in `OutlinePrint`
+
+error[E0277]: `Point` doesn't implement `std::fmt::Display`
+  --&gt; src/main.rs:24:7
+   |
+24 |     p.outline_print();
+   |       ^^^^^^^^^^^^^ the trait `std::fmt::Display` is not implemented for `Point`
+   |
+note: required by a bound in `OutlinePrint::outline_print`
+  --&gt; src/main.rs:3:21
+   |
+ 3 | trait OutlinePrint: fmt::Display {
+   |                     ^^^^^^^^^^^^ required by this bound in `OutlinePrint::outline_print`
+ 4 |     fn outline_print(&amp;self) {
+   |        ------------- required by a bound in this associated function
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `traits-example` (bin "traits-example") due to 2 previous errors
+</code></pre>
+<p>이 문제를 고치려면 <code>Point</code> 에 <code>Display</code> 를 구현해, <code>OutlinePrint</code> 가 요구하는
+제약을 만족시키면 됩니다. 다음과 같습니다.</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait OutlinePrint: fmt::Display {
+</span><span class="boring">    fn outline_print(&amp;self) {
+</span><span class="boring">        let output = self.to_string();
+</span><span class="boring">        let len = output.len();
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("* {output} *");
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Point {
+</span><span class="boring">    x: i32,
+</span><span class="boring">    y: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl OutlinePrint for Point {}
+</span><span class="boring">
+</span>use std::fmt;
+
+impl fmt::Display for Point {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let p = Point { x: 1, y: 3 };
+</span><span class="boring">    p.outline_print();
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>그 뒤에는 <code>Point</code> 에 <code>OutlinePrint</code> 를 구현하는 코드가 문제없이 컴파일되고,
+<code>Point</code> 인스턴스에 대해 <code>outline_print</code> 를 호출해 별표 테두리 안에 표시할 수 있게
+됩니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-the-newtype-pattern-to-implement-external-traits-on-external-types"></a>
+<a id="using-the-newtype-pattern-to-implement-external-traits"></a></p>
+<h3 id="외부-트레이트를-newtype-패턴으로-구현하기"><a class="header" href="#외부-트레이트를-newtype-패턴으로-구현하기">외부 트레이트를 newtype 패턴으로 구현하기</a></h3>
+<p>10장의 <a href="ch10-02-traits.html#implementing-a-trait-on-a-type">“타입에 트레이트 구현하기”</a><!-- ignore -->
+절에서 우리는 orphan rule 을 언급했습니다. 이 규칙에 따르면, 어떤 트레이트와 타입
+쌍에 대해 둘 중 하나 이상이 현재 크레이트 로컬일 때만 그 트레이트를 구현할 수
+있습니다. 이 제한은 newtype 패턴을 사용하면 우회할 수 있습니다. newtype 패턴은
+튜플 구조체 안에 한 필드만 두고, 우리가 트레이트를 구현하고 싶은 타입을 그 안에
+감싸는 방식입니다. (튜플 구조체는 5장의 [“튜플 구조체로 서로 다른 타입 만들기”]
+<a href="ch05-01-defining-structs.html#creating-different-types-with-tuple-structs">tuple-structs</a><!-- ignore --> 절에서 다뤘습니다.) 그러면 이 래퍼 타입은 우리
+크레이트 안의 로컬 타입이 되므로, 여기에 대해 원하는 트레이트를 구현할 수 있게 됩니다.
+<em>Newtype</em> 이라는 용어는 Haskell 언어에서 왔습니다. 이 패턴에는 런타임 성능 비용이
+없습니다. 래퍼 타입은 컴파일 시점에 제거되기 때문입니다.</p>
+<p>예를 들어 <code>Display</code> 를 <code>Vec&lt;T&gt;</code> 에 직접 구현하고 싶다고 해 봅시다. 하지만
+<code>Display</code> 트레이트와 <code>Vec&lt;T&gt;</code> 타입 둘 다 표준 라이브러리 안에 정의되어 있으므로,
+orphan rule 때문에 직접 구현할 수 없습니다. 대신 <code>Vec&lt;T&gt;</code> 인스턴스를 감싸는
+<code>Wrapper</code> 구조체를 만들고, <code>Display</code> 를 <code>Wrapper</code> 에 구현하면 됩니다.
+목록 20-24를 보세요.</p>
+<figure class="listing" id="listing-20-24">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::fmt;
+
+struct Wrapper(Vec&lt;String&gt;);
+
+impl fmt::Display for Wrapper {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, "[{}]", self.0.join(", "))
+    }
+}
+
+fn main() {
+    let w = Wrapper(vec![String::from("hello"), String::from("world")]);
+    println!("w = {w}");
+}</code></pre>
+<figcaption><a href="#listing-20-24">Listing 20-24</a>: <code>Vec&lt;String&gt;</code> 을 감싸는 <code>Wrapper</code> 타입을 만들어 <code>Display</code> 구현하기</figcaption>
+</figure>
+<p><code>Display</code> 구현 안에서는, <code>Wrapper</code> 가 튜플 구조체이고 <code>Vec&lt;T&gt;</code> 가 그 안의 첫 번째
+항목이므로 <code>self.0</code> 을 사용해 내부 <code>Vec&lt;T&gt;</code> 값에 접근합니다. 이렇게 하면 <code>Wrapper</code>
+에 대해 <code>Display</code> 기능을 사용할 수 있습니다.</p>
+<p>하지만 이 기법의 단점은 <code>Wrapper</code> 가 완전히 <em>새 타입</em> 이라는 점입니다. 따라서 내부에
+들어 있는 <code>Vec&lt;T&gt;</code> 의 메서드를 자동으로 함께 가지지는 않습니다. 만약 <code>Wrapper</code> 를
+정말로 <code>Vec&lt;T&gt;</code> 처럼 다루고 싶다면, <code>Vec&lt;T&gt;</code> 의 메서드들을 <code>Wrapper</code> 에 직접
+하나씩 구현해 <code>self.0</code> 에 위임해야 합니다. 또는 내부 타입의 모든 메서드를 그대로
+노출하고 싶다면, 15장의 <a href="ch15-02-deref.html#treating-smart-pointers-like-regular-references">“스마트 포인터를 일반 참조처럼 다루기”</a><!-- ignore -->
+절에서 다룬 <code>Deref</code> 트레이트를 <code>Wrapper</code> 에 구현해도 됩니다. 반대로 <code>Wrapper</code>
+타입의 동작을 일부로 제한하고 싶다면, 원하는 메서드만 골라 직접 구현해야 합니다.</p>
+<p>이 newtype 패턴은 트레이트와 관련이 없는 경우에도 유용합니다. 이제는 시선을 바꿔,
+러스트 타입 시스템과 상호작용하는 또 다른 고급 방법들을 살펴보겠습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-01-unsafe-rust.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-03-advanced-types.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-01-unsafe-rust.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-03-advanced-types.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

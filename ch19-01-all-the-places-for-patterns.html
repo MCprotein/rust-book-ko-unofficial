@@ -1,0 +1,462 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>패턴이 사용될 수 있는 모든 위치 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="패턴이-사용될-수-있는-모든-위치"><a class="header" href="#패턴이-사용될-수-있는-모든-위치">패턴이 사용될 수 있는 모든 위치</a></h2>
+<p>패턴은 러스트 곳곳에 등장하며, 여러분도 모르는 사이에 이미 많이 써 왔습니다!
+이 절에서는 패턴을 사용할 수 있는 모든 위치를 살펴봅니다.</p>
+<h3 id="match-arm"><a class="header" href="#match-arm"><code>match</code> arm</a></h3>
+<p>6장에서 설명했듯, 우리는 <code>match</code> 식의 arm 안에서 패턴을 사용합니다. 형식적으로 보면
+<code>match</code> 식은 <code>match</code> 키워드와, 비교할 값 하나, 그리고 “패턴 + 값이 맞을 때 실행할
+식”으로 이루어진 arm 하나 이상으로 구성됩니다. 형태는 다음과 같습니다.</p>
+<pre><code>match <em>VALUE</em> {
+    <em>PATTERN</em> =&gt; <em>EXPRESSION</em>,
+    <em>PATTERN</em> =&gt; <em>EXPRESSION</em>,
+    <em>PATTERN</em> =&gt; <em>EXPRESSION</em>,
+}</code></pre>
+
+<p>예를 들어 다음은 6장의 목록 6-5에서 변수 <code>x</code> 안 <code>Option&lt;i32&gt;</code> 값에 대해
+매칭하던 <code>match</code> 식입니다.</p>
+<pre><code class="language-rust ignore">match x {
+    None =&gt; None,
+    Some(i) =&gt; Some(i + 1),
+}</code></pre>
+<p>이 <code>match</code> 식에서 패턴은 각 화살표 왼쪽의 <code>None</code> 과 <code>Some(i)</code> 입니다.</p>
+<p><code>match</code> 식에는 한 가지 요구사항이 있습니다. 반드시 완전해야 한다는 점입니다.
+즉 <code>match</code> 안에서 다루는 값이 가질 수 있는 모든 가능성이 반드시 어떤 arm 에서든
+처리되어야 합니다. 이를 만족하는 한 가지 방법은 마지막 arm에 “모든 것을 받는”
+catch-all 패턴을 두는 것입니다. 예를 들어 어떤 값과도 매칭될 수 있는 변수 이름은
+실패할 수 없기 때문에 나머지 모든 경우를 덮을 수 있습니다.</p>
+<p>특히 <code>_</code> 패턴은 무엇이든 매칭되지만, 그 값을 변수에 바인딩하지는 않습니다. 따라서
+어떤 값을 무시하고 싶을 때 마지막 <code>match</code> arm에서 자주 사용합니다. 이 <code>_</code> 패턴은
+뒤의 [“패턴에서 값 무시하기”][ignoring-values-in-a-pattern]<!-- ignore -->
+절에서 더 자세히 다룹니다.</p>
+<h3 id="let-문"><a class="header" href="#let-문"><code>let</code> 문</a></h3>
+<p>이 장 전까지 우리는 패턴을 <code>match</code> 와 <code>if let</code> 에서만 명시적으로 이야기했지만,
+사실은 <code>let</code> 문에서도 계속 패턴을 써 왔습니다. 예를 들어 다음처럼 단순한 변수
+대입을 보세요.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let x = 5;
+<span class="boring">}</span></code></pre>
+<p>이런 <code>let</code> 문을 쓸 때마다 사실 패턴을 사용하고 있었던 것입니다! 형식적으로 <code>let</code>
+문은 다음과 같은 모양입니다.</p>
+<pre>
+<code>let <em>PATTERN</em> = <em>EXPRESSION</em>;</code>
+</pre>
+
+<p><code>let x = 5;</code> 같은 문장에서 PATTERN 자리에 오는 변수 이름은, 사실 매우 단순한 형태의
+패턴입니다. 러스트는 오른쪽 식을 왼쪽 패턴과 비교하고, 패턴 안에서 발견한 이름에 값을
+바인딩합니다. 따라서 <code>let x = 5;</code> 에서 <code>x</code> 는 “여기에 맞는 값을 변수 <code>x</code> 에
+묶어라”는 뜻의 패턴입니다. <code>x</code> 가 패턴 전체이므로, 사실상 “무슨 값이든 전부 <code>x</code>
+에 바인딩하라”와 같습니다.</p>
+<p>패턴 매칭이라는 측면을 좀 더 분명히 보기 위해, 목록 19-1처럼 <code>let</code> 안 패턴으로 튜플을
+구조분해해 보겠습니다.</p>
+<figure class="listing" id="listing-19-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let (x, y, z) = (1, 2, 3);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-1">Listing 19-1</a>: 패턴으로 튜플을 구조분해하여 한 번에 세 변수를 만들기</figcaption>
+</figure>
+<p>여기서 러스트는 값 <code>(1, 2, 3)</code> 을 패턴 <code>(x, y, z)</code> 와 비교하고, 양쪽 요소 개수가
+같다는 것을 확인한 뒤 <code>1</code> 을 <code>x</code>, <code>2</code> 를 <code>y</code>, <code>3</code> 을 <code>z</code> 에 바인딩합니다.
+이 튜플 패턴은, 그 안에 세 개의 개별 변수 패턴이 중첩되어 있는 것으로 생각해도 됩니다.</p>
+<p>패턴 안 요소 수가 튜플 안 요소 수와 맞지 않으면, 전체 타입이 맞지 않으므로 컴파일
+오류가 납니다. 예를 들어 목록 19-2는 요소가 세 개인 튜플을 두 변수에만 구조분해하려는
+잘못된 시도입니다.</p>
+<figure class="listing" id="listing-19-2">
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let (x, y) = (1, 2, 3);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-2">Listing 19-2</a>: 튜플 요소 개수와 맞지 않는 변수 개수를 가진 패턴을 잘못 작성하기</figcaption>
+</figure>
+<p>이 코드를 컴파일하려 하면 다음과 같은 타입 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling patterns v0.1.0 (file:///projects/patterns)
+error[E0308]: mismatched types
+ --&gt; src/main.rs:2:9
+  |
+2 |     let (x, y) = (1, 2, 3);
+  |         ^^^^^^   --------- this expression has type `({integer}, {integer}, {integer})`
+  |         |
+  |         expected a tuple with 3 elements, found one with 2 elements
+  |
+  = note: expected tuple `({integer}, {integer}, {integer})`
+             found tuple `(_, _)`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `patterns` (bin "patterns") due to 1 previous error
+</code></pre>
+<p>이 오류를 고치려면 <code>_</code> 나 <code>..</code> 를 사용해 일부 값을 무시하면 됩니다. 이것은 뒤의
+[“패턴에서 값 무시하기”][ignoring-values-in-a-pattern]<!-- ignore --> 절에서
+보게 될 것입니다. 반대로 패턴에 변수가 <em>너무 많아서</em> 문제라면, 변수 개수를 줄여
+양쪽 타입을 맞추면 됩니다.</p>
+<h3 id="조건부-if-let-식"><a class="header" href="#조건부-if-let-식">조건부 <code>if let</code> 식</a></h3>
+<p>6장에서 <code>if let</code> 을 주로 “한 경우만 매칭하는 <code>match</code> 의 짧은 형태”로 설명했습니다.
+선택적으로 <code>if let</code> 뒤에 <code>else</code> 를 붙여, 패턴이 맞지 않을 때 실행할 코드를 줄 수도
+있습니다.</p>
+<p>목록 19-3은 <code>if let</code>, <code>else if</code>, <code>else if let</code>, <code>else</code> 를 서로 섞어서 쓰는 것도
+가능하다는 점을 보여 줍니다. 이렇게 하면 <code>match</code> 보다 더 유연하게 표현할 수 있습니다.
+<code>match</code> 에서는 하나의 값만 여러 패턴과 비교할 수 있지만, <code>if let</code> 계열은 서로 관련
+없는 조건들을 함께 표현할 수 있기 때문입니다.</p>
+<p>이 목록은 여러 조건을 검사해 배경색을 어떤 색으로 정할지 결정하는 코드입니다.
+예제에서는 실제 프로그램이라면 사용자 입력 등으로 받을 법한 값을 단순하게 하드코딩해
+넣었습니다.</p>
+<figure class="listing" id="listing-19-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let favorite_color: Option&lt;&amp;str&gt; = None;
+</span><span class="boring">    let is_tuesday = false;
+</span><span class="boring">    let age: Result&lt;u8, _&gt; = "34".parse();
+</span><span class="boring">
+</span><span class="boring">    if let Some(color) = favorite_color {
+</span><span class="boring">        println!("Using your favorite color, {color}, as the background");
+</span><span class="boring">    } else if is_tuesday {
+</span><span class="boring">        println!("Tuesday is green day!");
+</span><span class="boring">    } else if let Ok(age) = age {
+</span><span class="boring">        if age &gt; 30 {
+</span><span class="boring">            println!("Using purple as the background color");
+</span><span class="boring">        } else {
+</span><span class="boring">            println!("Using orange as the background color");
+</span><span class="boring">        }
+</span><span class="boring">    } else {
+</span><span class="boring">        println!("Using blue as the background color");
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-3">Listing 19-3</a>: <code>if let</code>, <code>else if</code>, <code>else if let</code>, <code>else</code> 를 섞어 쓰기</figcaption>
+</figure>
+<p>사용자가 선호 색상을 지정했다면 그 색을 배경색으로 사용합니다. 선호 색이 없고 오늘이
+화요일이면 배경색은 초록색입니다. 그렇지 않고 사용자가 나이를 문자열로 주었으며 그 값을
+숫자로 성공적으로 파싱할 수 있다면, 그 숫자에 따라 보라색이나 주황색을 사용합니다.
+이 중 아무 조건도 맞지 않으면 배경색은 파란색입니다.</p>
+<p>이런 조건 구조를 통해 꽤 복잡한 요구도 표현할 수 있습니다. 여기 넣어 둔 하드코딩된
+값으로 이 예제를 실행하면 <code>Using purple as the background color</code> 를 출력합니다.</p>
+<p><code>if let</code> 역시 <code>match</code> arm과 마찬가지로 기존 변수를 가리는 새 변수를 도입할 수 있다는
+점도 볼 수 있습니다. <code>if let Ok(age) = age</code> 라는 줄은, <code>Ok</code> 안 값으로 새 <code>age</code>
+변수를 만들며 바깥의 <code>age</code> 변수를 가립니다. 따라서 <code>if age &gt; 30</code> 조건은 반드시
+그 블록 안에 있어야 합니다. <code>if let Ok(age) = age &amp;&amp; age &gt; 30</code> 처럼 하나로
+합칠 수는 없습니다. 비교하고 싶은 새 <code>age</code> 는 중괄호 블록이 시작되어야 비로소
+유효해지기 때문입니다.</p>
+<p><code>if let</code> 식의 단점은, <code>match</code> 식과 달리 컴파일러가 완전성을 검사해 주지 않는다는
+점입니다. 만약 마지막 <code>else</code> 블록을 생략해 어떤 경우를 빼먹더라도, 컴파일러는 그
+가능한 논리 버그를 알려 주지 않습니다.</p>
+<h3 id="while-let-조건-루프"><a class="header" href="#while-let-조건-루프"><code>while let</code> 조건 루프</a></h3>
+<p>구조가 <code>if let</code> 과 비슷한 <code>while let</code> 조건 루프는, 어떤 패턴이 계속 매칭되는 동안
+반복 실행되는 <code>while</code> 루프입니다. 목록 19-4는 스레드 사이로 보내진 메시지를 기다리는
+<code>while let</code> 루프 예제인데, 이번에는 <code>Option</code> 이 아니라 <code>Result</code> 를 검사합니다.</p>
+<figure class="listing" id="listing-19-4">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        for val in [1, 2, 3] {
+            tx.send(val).unwrap();
+        }
+    });
+
+    while let Ok(value) = rx.recv() {
+        println!("{value}");
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-4">Listing 19-4</a>: <code>rx.recv()</code> 가 계속 <code>Ok</code> 를 반환하는 동안 값을 출력하는 <code>while let</code> 루프 사용하기</figcaption>
+</figure>
+<p>이 예제는 <code>1</code>, <code>2</code>, <code>3</code> 을 출력합니다. <code>recv</code> 메서드는 채널 수신 쪽에서 첫 번째
+메시지를 꺼내고 <code>Ok(value)</code> 를 반환합니다. 16장에서 <code>recv</code> 를 처음 다룰 때는
+오류를 그냥 <code>unwrap</code> 하거나, 혹은 <code>for</code> 루프로 반복자처럼 다뤘습니다. 하지만
+목록 19-4처럼 <code>while let</code> 로 처리할 수도 있습니다. 송신자가 살아 있는 동안은
+<code>recv</code> 가 메시지가 도착할 때마다 <code>Ok</code> 를 반환하고, 송신 쪽이 끊어지면 <code>Err</code> 를
+반환하기 때문입니다.</p>
+<h3 id="for-루프"><a class="header" href="#for-루프"><code>for</code> 루프</a></h3>
+<p><code>for</code> 루프에서는 <code>for</code> 키워드 바로 뒤에 오는 값이 패턴입니다. 예를 들어
+<code>for x in y</code> 에서 <code>x</code> 가 패턴입니다. 목록 19-5는 <code>for</code> 루프 안의 패턴이 튜플을
+구조분해하는 데도 사용될 수 있다는 점을 보여 줍니다.</p>
+<figure class="listing" id="listing-19-5">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec!['a', 'b', 'c'];
+
+    for (index, value) in v.iter().enumerate() {
+        println!("{value} is at index {index}");
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-5">Listing 19-5</a>: <code>for</code> 루프 안 패턴으로 튜플 구조분해하기</figcaption>
+</figure>
+<p>이 코드는 다음을 출력합니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling patterns v0.1.0 (file:///projects/patterns)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running `target/debug/patterns`
+a is at index 0
+b is at index 1
+c is at index 2
+</code></pre>
+<p>여기서 우리는 <code>enumerate</code> 메서드로 반복자를 감싸, 각 값과 그 인덱스를 튜플 형태로
+만들었습니다. 첫 번째 값은 <code>(0, 'a')</code> 튜플입니다. 이 값이 <code>(index, value)</code> 패턴에
+매칭될 때, <code>index</code> 는 <code>0</code>, <code>value</code> 는 <code>'a'</code> 가 되어 출력의 첫 줄이 만들어집니다.</p>
+<h3 id="함수-매개변수"><a class="header" href="#함수-매개변수">함수 매개변수</a></h3>
+<p>함수 매개변수도 패턴이 될 수 있습니다. 목록 19-6의 <code>foo</code> 함수는 <code>i32</code> 타입
+매개변수 하나를 받는데, 이제는 이 코드가 꽤 익숙하게 보여야 합니다.</p>
+<figure class="listing" id="listing-19-6">
+<pre class="playground"><code class="language-rust edition2024">fn foo(x: i32) {
+    // code goes here
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-19-6">Listing 19-6</a>: 매개변수 위치에 패턴을 사용하는 함수 시그니처</figcaption>
+</figure>
+<p>여기서 <code>x</code> 부분이 바로 패턴입니다! <code>let</code> 때와 마찬가지로, 함수 인수 위치에서도 튜플을
+패턴으로 매칭할 수 있습니다. 목록 19-7은 함수에 튜플을 넘기면서 동시에 그 값을
+분해하는 예입니다.</p>
+<figure class="listing" id="listing-19-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn print_coordinates(&amp;(x, y): &amp;(i32, i32)) {
+    println!("Current location: ({x}, {y})");
+}
+
+fn main() {
+    let point = (3, 5);
+    print_coordinates(&amp;point);
+}</code></pre>
+<figcaption><a href="#listing-19-7">Listing 19-7</a>: 튜플을 구조분해하는 매개변수를 가진 함수</figcaption>
+</figure>
+<p>이 코드는 <code>Current location: (3, 5)</code> 를 출력합니다. 값 <code>&amp;(3, 5)</code> 는 패턴
+<code>&amp;(x, y)</code> 와 매칭되므로, <code>x</code> 는 <code>3</code>, <code>y</code> 는 <code>5</code> 가 됩니다.</p>
+<p>클로저도 함수와 비슷하기 때문에, 함수 매개변수 목록에서 하듯 클로저 매개변수 목록에도
+같은 방식으로 패턴을 사용할 수 있습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch19-00-patterns.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch19-02-refutability.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch19-00-patterns.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch19-02-refutability.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

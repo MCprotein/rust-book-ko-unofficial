@@ -1,0 +1,475 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>벡터로 값 목록 저장하기 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="벡터로-값-목록-저장하기"><a class="header" href="#벡터로-값-목록-저장하기">벡터로 값 목록 저장하기</a></h2>
+<p>우리가 처음 살펴볼 컬렉션 타입은 벡터라고도 부르는 <code>Vec&lt;T&gt;</code> 입니다. 벡터는 여러 값을
+하나의 자료구조 안에 저장하며, 그 값들은 메모리 안에서 서로 붙어 있습니다. 벡터는 같은
+타입의 값만 저장할 수 있습니다. 파일의 텍스트 줄들이나 장바구니 안 상품 가격처럼,
+항목들의 목록을 가지고 있을 때 유용합니다.</p>
+<h3 id="새-벡터-만들기"><a class="header" href="#새-벡터-만들기">새 벡터 만들기</a></h3>
+<p>새로운 빈 벡터를 만들려면 목록 8-1처럼 <code>Vec::new</code> 함수를 호출합니다.</p>
+<figure class="listing" id="listing-8-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v: Vec&lt;i32&gt; = Vec::new();
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-1">Listing 8-1</a>: <code>i32</code> 타입 값을 담을 새 빈 벡터 만들기</figcaption>
+</figure>
+<p>여기서는 타입 주석을 추가했다는 점에 주목하세요. 아직 이 벡터에 아무 값도 넣지 않았기
+때문에, 러스트는 우리가 어떤 종류의 요소를 저장하려는지 알 수 없습니다. 이것은 중요한
+점입니다. 벡터는 제네릭으로 구현되어 있으며, 여러분 자신의 타입에 제네릭을 적용하는
+방법은 10장에서 다룹니다. 지금은 표준 라이브러리의 <code>Vec&lt;T&gt;</code> 가 어떤 타입이든 담을 수
+있다는 것만 알면 충분합니다. 특정 타입을 저장하는 벡터를 만들 때는 꺾쇠 괄호 안에
+그 타입을 명시할 수 있습니다. 목록 8-1에서는 <code>v</code> 안의 <code>Vec&lt;T&gt;</code> 가 <code>i32</code> 타입의
+요소를 담을 것이라고 러스트에게 알려 준 것입니다.</p>
+<p>하지만 대부분은 초기값을 가진 <code>Vec&lt;T&gt;</code> 를 만들고, 러스트가 저장하려는 값의 타입을
+추론하게 할 것입니다. 그래서 이런 타입 주석은 드물게만 필요합니다. 러스트는
+<code>vec!</code> 매크로를 제공하는데, 이것은 여러분이 넘긴 값들을 담은 새 벡터를 만들어 줍니다.
+목록 8-2는 값 <code>1</code>, <code>2</code>, <code>3</code> 을 담은 새 <code>Vec&lt;i32&gt;</code> 를 만듭니다. 이 정수 타입은,
+3장의 <a href="ch03-02-data-types.html#data-types">“데이터 타입”</a><!-- ignore --> 절에서 다뤘듯이 기본 정수 타입인
+<code>i32</code> 가 됩니다.</p>
+<figure class="listing" id="listing-8-2">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3];
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-2">Listing 8-2</a>: 값을 담은 새 벡터 만들기</figcaption>
+</figure>
+<p>초기값으로 <code>i32</code> 값을 넣었기 때문에, 러스트는 <code>v</code> 의 타입이 <code>Vec&lt;i32&gt;</code> 라고 추론할
+수 있고 타입 주석도 필요 없습니다. 다음으로는 벡터를 어떻게 수정하는지 살펴봅시다.</p>
+<h3 id="벡터-갱신하기"><a class="header" href="#벡터-갱신하기">벡터 갱신하기</a></h3>
+<p>벡터를 만든 뒤 요소를 추가하려면 목록 8-3처럼 <code>push</code> 메서드를 사용할 수 있습니다.</p>
+<figure class="listing" id="listing-8-3">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = Vec::new();
+
+    v.push(5);
+    v.push(6);
+    v.push(7);
+    v.push(8);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-3">Listing 8-3</a>: <code>push</code> 메서드로 벡터에 값 추가하기</figcaption>
+</figure>
+<p>모든 변수와 마찬가지로 값을 바꾸려면, 3장에서 이야기했듯이 <code>mut</code> 키워드로 변수를
+가변으로 만들어야 합니다. 벡터 안에 넣는 숫자는 모두 <code>i32</code> 타입이고, 러스트는 이
+사실을 데이터로부터 추론하므로 <code>Vec&lt;i32&gt;</code> 주석이 따로 필요 없습니다.</p>
+<h3 id="벡터-요소-읽기"><a class="header" href="#벡터-요소-읽기">벡터 요소 읽기</a></h3>
+<p>벡터 안에 저장된 값을 참조하는 방법은 두 가지가 있습니다. 인덱싱을 사용하거나
+<code>get</code> 메서드를 사용하는 것입니다. 다음 예제에서는 각 방법이 반환하는 값의 타입을
+이해하기 쉽도록 주석처럼 드러내 두었습니다.</p>
+<p>목록 8-4는 인덱스 문법과 <code>get</code> 메서드, 두 방식으로 벡터 값에 접근하는 예를 보여 줍니다.</p>
+<figure class="listing" id="listing-8-4">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3, 4, 5];
+
+    let third: &amp;i32 = &amp;v[2];
+    println!("The third element is {third}");
+
+    let third: Option&lt;&amp;i32&gt; = v.get(2);
+    match third {
+        Some(third) =&gt; println!("The third element is {third}"),
+        None =&gt; println!("There is no third element."),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-4">Listing 8-4</a>: 인덱싱 문법과 <code>get</code> 메서드로 벡터 항목 접근하기</figcaption>
+</figure>
+<p>여기서 몇 가지 세부를 눈여겨봅시다. 인덱스 값 <code>2</code> 로 세 번째 요소를 가져오는데,
+이는 벡터 인덱스가 0부터 시작하기 때문입니다. <code>&amp;</code> 와 <code>[]</code> 를 사용하면 해당 인덱스
+위치의 요소에 대한 참조를 얻게 됩니다. 반면 <code>get</code> 메서드에 인덱스를 인수로 넘기면,
+<code>match</code> 와 함께 사용할 수 있는 <code>Option&lt;&amp;T&gt;</code> 를 얻게 됩니다.</p>
+<p>러스트가 벡터 요소를 참조하는 두 가지 방법을 제공하는 이유는, 기존 요소 범위를 벗어난
+인덱스를 사용했을 때 프로그램이 어떻게 동작하길 원하는지를 여러분이 선택할 수 있게
+하기 위해서입니다. 예를 들어 요소가 다섯 개인 벡터가 있을 때, 인덱스 100의 요소에
+각 기법으로 접근해 보면 어떤 일이 벌어지는지 목록 8-5가 보여 줍니다.</p>
+<figure class="listing" id="listing-8-5">
+<pre class="playground"><code class="language-rust should_panic panics edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3, 4, 5];
+
+    let does_not_exist = &amp;v[100];
+    let does_not_exist = v.get(100);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-5">Listing 8-5</a>: 다섯 요소를 가진 벡터에서 인덱스 100의 요소에 접근하려 시도하기</figcaption>
+</figure>
+<p>이 코드를 실행하면 첫 번째 <code>[]</code> 방식은 존재하지 않는 요소를 참조하기 때문에 프로그램을
+패닉하게 만듭니다. 이 방식은 벡터 끝을 넘는 요소 접근이 시도되면 프로그램을 즉시
+중단시키고 싶을 때 적합합니다.</p>
+<p><code>get</code> 메서드는 인덱스가 벡터 범위를 벗어나면 패닉하지 않고 <code>None</code> 을 반환합니다.
+정상적인 상황에서도 가끔 범위를 벗어난 접근이 일어날 수 있다면 이 방식을 쓰는 것이
+좋습니다. 그러면 여러분의 코드는 6장에서 다룬 것처럼 <code>Some(&amp;element)</code> 또는 <code>None</code>
+둘 다를 처리하는 로직을 갖게 됩니다. 예를 들어 인덱스가 사용자의 입력에서 온 값일
+수 있습니다. 사용자가 실수로 너무 큰 숫자를 입력해 <code>None</code> 이 반환되면, 현재 벡터에
+항목이 몇 개인지 알려 주고 유효한 값을 다시 입력할 기회를 줄 수 있습니다. 이것이
+오타 하나로 프로그램이 크래시하는 것보다 사용자 친화적입니다.</p>
+<p>프로그램이 유효한 참조를 가지고 있으면, 대여 검사기는 4장에서 다룬 소유권 및 대여
+규칙을 적용하여 그 참조와 벡터 내용에 대한 다른 참조들이 계속 유효하도록 보장합니다.
+“같은 스코프 안에서는 가변 참조와 불변 참조를 동시에 가질 수 없다”는 규칙을 떠올려
+보세요. 이 규칙은 목록 8-6에 그대로 적용됩니다. 여기서는 벡터 첫 번째 요소에 대한
+불변 참조를 잡아 둔 상태에서 벡터 끝에 새 요소를 추가하려 합니다. 이 프로그램은
+나중에 그 요소를 다시 참조하려 한다면 동작하지 않습니다.</p>
+<figure class="listing" id="listing-8-6">
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let mut v = vec![1, 2, 3, 4, 5];
+
+    let first = &amp;v[0];
+
+    v.push(6);
+
+    println!("The first element is: {first}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-6">Listing 8-6</a>: 벡터 요소에 대한 참조를 가진 상태에서 새 요소 추가하려 시도하기</figcaption>
+</figure>
+<p>이 코드를 컴파일하면 다음과 같은 오류가 납니다.</p>
+<pre><code class="language-console">$ cargo run
+   Compiling collections v0.1.0 (file:///projects/collections)
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --&gt; src/main.rs:6:5
+  |
+4 |     let first = &amp;v[0];
+  |                  - immutable borrow occurs here
+5 |
+6 |     v.push(6);
+  |     ^^^^^^^^^ mutable borrow occurs here
+7 |
+8 |     println!("The first element is: {first}");
+  |                                      ----- immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `collections` (bin "collections") due to 1 previous error
+</code></pre>
+<p>목록 8-6의 코드는 얼핏 보기에는 동작해야 할 것처럼 보일 수 있습니다. 벡터 맨 끝에
+변화가 생기는 것이 왜 첫 번째 요소에 대한 참조와 상관있을까요? 이 오류는 벡터가
+동작하는 방식에서 비롯됩니다. 벡터는 값을 메모리 안에 서로 붙여 두기 때문에, 벡터
+끝에 새 요소를 추가하는 일이 현재 저장된 위치에 모든 요소를 계속 붙여 놓을 공간이
+없다면, 새 메모리를 할당하고 기존 요소를 통째로 복사하는 작업을 필요로 할 수도
+있습니다. 그렇게 되면 첫 번째 요소를 가리키던 참조는 이미 해제된 메모리를 가리키게
+됩니다. 대여 규칙은 프로그램이 그런 상황에 빠지는 것을 막아 줍니다.</p>
+<section class="note" aria-role="note">
+<p>Note: <code>Vec&lt;T&gt;</code> 타입의 구현 세부에 대해 더 알고 싶다면 [“The Rustonomicon”]
+<a href="../nomicon/vec/vec.html">nomicon</a>을 참고하세요.</p>
+</section>
+<h3 id="벡터-값-순회하기"><a class="header" href="#벡터-값-순회하기">벡터 값 순회하기</a></h3>
+<p>벡터 안의 각 요소에 차례로 접근하려면, 하나씩 인덱스로 가져오기보다 모든 요소를
+반복(iterate)하면 됩니다. 목록 8-7은 <code>for</code> 루프를 사용해 <code>i32</code> 값을 담은 벡터의
+각 요소에 대한 불변 참조를 얻고 출력하는 방법을 보여 줍니다.</p>
+<figure class="listing" id="listing-8-7">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![100, 32, 57];
+    for i in &amp;v {
+        println!("{i}");
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-7">Listing 8-7</a>: <code>for</code> 루프로 벡터 요소를 순회하며 각각 출력하기</figcaption>
+</figure>
+<p>가변 벡터의 각 요소에 대한 가변 참조를 순회하면서, 모든 요소 값을 바꿀 수도 있습니다.
+목록 8-8의 <code>for</code> 루프는 각 요소에 <code>50</code> 을 더합니다.</p>
+<figure class="listing" id="listing-8-8">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = vec![100, 32, 57];
+    for i in &amp;mut v {
+        *i += 50;
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-8">Listing 8-8</a>: 벡터 요소에 대한 가변 참조를 순회하기</figcaption>
+</figure>
+<p>가변 참조가 가리키는 값을 바꾸려면, <code>i</code> 안의 실제 값에 도달하기 위해 먼저 <code>*</code>
+역참조 연산자를 사용해야 하고, 그 뒤에 <code>+=</code> 연산자를 쓸 수 있습니다. 역참조
+연산자에 대해서는 15장의 <a href="ch15-02-deref.html#following-the-pointer-to-the-value-with-the-dereference-operator">“역참조 연산자로 값 따라가기”</a><!-- ignore -->
+절에서 더 자세히 다룹니다.</p>
+<p>불변이든 가변이든 벡터를 순회하는 일은 대여 검사기 규칙 덕분에 안전합니다. 만약
+목록 8-7이나 8-8의 <code>for</code> 루프 본문 안에서 항목을 삽입하거나 삭제하려 했다면,
+목록 8-6에서 본 것과 비슷한 컴파일 오류를 얻게 됩니다. <code>for</code> 루프가 가지고 있는
+벡터에 대한 참조가, 벡터 전체를 동시에 수정하는 것을 막기 때문입니다.</p>
+<h3 id="enum으로-여러-타입-저장하기"><a class="header" href="#enum으로-여러-타입-저장하기">enum으로 여러 타입 저장하기</a></h3>
+<p>벡터는 같은 타입의 값만 저장할 수 있습니다. 이는 때때로 불편할 수 있습니다. 실제로는
+서로 다른 타입의 항목 목록을 저장해야 하는 경우도 분명 있기 때문입니다. 다행히 enum의
+variant들은 모두 같은 enum 타입 아래에 정의되므로, 서로 다른 타입의 요소를 표현할
+하나의 타입이 필요할 때 enum을 정의해 사용할 수 있습니다!</p>
+<p>예를 들어 어떤 스프레드시트의 한 행에서 값을 가져오고 싶은데, 그 행의 어떤 열은
+정수, 어떤 열은 부동소수점 수, 어떤 열은 문자열을 담고 있다고 해 봅시다. 이때
+다양한 값 타입을 담을 variant를 가지는 enum을 정의할 수 있고, 모든 variant는
+동일한 타입, 즉 그 enum 타입으로 취급됩니다. 그러면 그 enum을 담는 벡터를 만들 수
+있고, 결과적으로 서로 다른 타입을 하나의 벡터 안에 담을 수 있습니다. 목록 8-9가
+이를 보여 줍니다.</p>
+<figure class="listing" id="listing-8-9">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    enum SpreadsheetCell {
+        Int(i32),
+        Float(f64),
+        Text(String),
+    }
+
+    let row = vec![
+        SpreadsheetCell::Int(3),
+        SpreadsheetCell::Text(String::from("blue")),
+        SpreadsheetCell::Float(10.12),
+    ];
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-9">Listing 8-9</a>: 서로 다른 타입의 값을 하나의 벡터에 저장하기 위해 enum 정의하기</figcaption>
+</figure>
+<p>러스트는 각 요소를 저장하는 데 힙 메모리가 정확히 얼마나 필요한지 알아야 하므로,
+벡터 안에 어떤 타입들이 들어갈지 컴파일 시점에 알고 있어야 합니다. 또한 이 벡터에
+어떤 타입이 허용되는지도 명시적이어야 합니다. 만약 러스트가 벡터가 아무 타입이나
+담을 수 있게 허용했다면, 벡터 요소에 수행하는 연산과 맞지 않는 타입이 들어가 오류를
+일으킬 가능성이 생깁니다. enum과 <code>match</code> 식을 함께 사용하면, 6장에서 보았듯이
+러스트는 가능한 모든 경우가 컴파일 시점에 처리되었는지를 확인해 줍니다.</p>
+<p>런타임에 벡터에 저장될 타입의 전체 집합을 미리 알 수 없다면, enum 기법은 통하지
+않습니다. 그런 경우에는 18장에서 다룰 trait object를 사용할 수 있습니다.</p>
+<p>지금까지 벡터를 사용하는 가장 흔한 방법들을 살펴보았으니, 표준 라이브러리가 <code>Vec&lt;T&gt;</code>
+에 정의해 둔 유용한 메서드들을 <a href="../std/vec/struct.Vec.html">API 문서</a><!-- ignore -->에서 꼭
+확인해 보세요. 예를 들어 <code>push</code> 외에도 마지막 요소를 제거해 반환하는 <code>pop</code> 메서드가
+있습니다.</p>
+<h3 id="벡터가-drop-되면-요소도-함께-drop-된다"><a class="header" href="#벡터가-drop-되면-요소도-함께-drop-된다">벡터가 drop 되면 요소도 함께 drop 된다</a></h3>
+<p>다른 <code>struct</code> 와 마찬가지로, 벡터도 스코프를 벗어나면 해제됩니다. 목록 8-10은 그
+지점을 주석으로 보여 줍니다.</p>
+<figure class="listing" id="listing-8-10">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    {
+        let v = vec![1, 2, 3, 4];
+
+        // do stuff with v
+    } // &lt;- v goes out of scope and is freed here
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-10">Listing 8-10</a>: 벡터와 그 요소들이 어디서 drop 되는지 보여 주기</figcaption>
+</figure>
+<p>벡터가 drop 되면 그 안의 모든 내용도 함께 drop 됩니다. 즉 벡터가 들고 있던 정수들도
+정리됩니다. 대여 검사기는 벡터 내용에 대한 참조가 벡터 자체가 유효한 동안에만
+사용되도록 보장합니다.</p>
+<p>이제 다음 컬렉션 타입인 <code>String</code> 으로 넘어가 봅시다!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch08-00-common-collections.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch08-02-strings.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch08-00-common-collections.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch08-02-strings.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

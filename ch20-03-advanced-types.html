@@ -1,0 +1,561 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>고급 타입 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="고급-타입"><a class="header" href="#고급-타입">고급 타입</a></h2>
+<p>러스트의 타입 시스템에는 지금까지 이름만 언급하고 아직 자세히 설명하지 않은 기능이 몇
+가지 있습니다. 먼저 newtype을 일반적인 개념으로 다시 보면서 왜 타입으로서 유용한지
+이야기하겠습니다. 그다음 newtype 과 비슷해 보이지만 의미는 조금 다른 타입 별칭(type
+aliases)으로 넘어갑니다. 그리고 <code>!</code> 타입, 동적 크기 타입도 함께 다룹니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-the-newtype-pattern-for-type-safety-and-abstraction"></a></p>
+<h3 id="newtype-패턴으로-타입-안전성과-추상화-얻기"><a class="header" href="#newtype-패턴으로-타입-안전성과-추상화-얻기">newtype 패턴으로 타입 안전성과 추상화 얻기</a></h3>
+<p>이 절은 이미 앞의 <a href="ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern">“외부 트레이트를 newtype 패턴으로 구현하기”</a><!-- ignore -->
+절을 읽었다고 가정합니다. newtype 패턴은 거기서 다룬 것 외에도 다양한 작업에
+유용합니다. 예를 들어 값이 절대로 서로 혼동되지 않도록 <em>정적</em> 으로 강제하거나,
+값이 어떤 단위를 뜻하는지 명확히 표시하는 데 쓸 수 있습니다. 목록 20-16에서
+<code>Millimeters</code> 와 <code>Meters</code> 구조체가 <code>u32</code> 를 감싼 newtype 으로 단위를 표현했던
+것을 떠올려 보세요. 만약 어떤 함수 매개변수 타입이 <code>Millimeters</code> 라면, 실수로
+<code>Meters</code> 나 그냥 <code>u32</code> 값을 넘기는 코드는 컴파일되지 않을 것입니다.</p>
+<p>또한 newtype 패턴은 어떤 타입 구현의 일부 세부를 감추는 추상화 용도로도 쓸 수
+있습니다. 새 타입은 private 한 내부 타입과는 다른 public API를 노출할 수 있기
+때문입니다.</p>
+<p>newtype 은 내부 구현을 숨기는 데도 유용합니다. 예를 들어 사람의 ID와 이름을 연결하는
+<code>HashMap&lt;i32, String&gt;</code> 을 감싸는 <code>People</code> 타입을 제공할 수 있습니다. <code>People</code>
+를 사용하는 코드는, 이름 문자열을 추가하는 메서드 같은 우리가 제공하는 public API로만
+상호작용하면 됩니다. 내부적으로 이름에 <code>i32</code> ID를 할당해 저장한다는 사실까지는
+알 필요가 없습니다. 이것은 18장의 [“구현 세부를 숨기는 캡슐화”]
+<a href="ch18-01-what-is-oo.html#encapsulation-that-hides-implementation-details">encapsulation-that-hides-implementation-details</a><!-- ignore --> 절에서 이야기한,
+구현 세부를 감추는 캡슐화를 가볍게 구현하는 방법입니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-type-synonyms-with-type-aliases"></a></p>
+<h3 id="타입-별칭과-타입-동의어"><a class="header" href="#타입-별칭과-타입-동의어">타입 별칭과 타입 동의어</a></h3>
+<p>러스트는 기존 타입에 다른 이름을 붙이는 <em>타입 별칭(type alias)</em> 기능도 제공합니다.
+이를 위해 <code>type</code> 키워드를 사용합니다. 예를 들어 <code>i32</code> 에 대한 별칭으로
+<code>Kilometers</code> 를 이렇게 만들 수 있습니다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    type Kilometers = i32;
+<span class="boring">
+</span><span class="boring">    let x: i32 = 5;
+</span><span class="boring">    let y: Kilometers = 5;
+</span><span class="boring">
+</span><span class="boring">    println!("x + y = {}", x + y);
+</span><span class="boring">}</span></code></pre>
+<p>이제 <code>Kilometers</code> 는 <code>i32</code> 의 <em>동의어(synonym)</em> 가 됩니다. 즉, 목록 20-16에서 만든
+<code>Millimeters</code> 와 <code>Meters</code> 처럼 완전히 별개의 새 타입은 아닙니다. <code>Kilometers</code>
+타입 값을 가진 변수는 <code>i32</code> 값과 완전히 같은 타입으로 취급됩니다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    type Kilometers = i32;
+
+    let x: i32 = 5;
+    let y: Kilometers = 5;
+
+    println!("x + y = {}", x + y);
+<span class="boring">}</span></code></pre>
+<p><code>Kilometers</code> 와 <code>i32</code> 가 사실 같은 타입이기 때문에, 두 값을 더할 수도 있고
+<code>i32</code> 를 받는 함수에 <code>Kilometers</code> 값을 넘길 수도 있습니다. 하지만 이 방식은 앞에서
+newtype 패턴이 제공하던 타입 검사상의 이점을 주지 않습니다. 다시 말해, <code>Kilometers</code>
+와 <code>i32</code> 를 코드 어딘가에서 실수로 섞더라도 컴파일러는 오류를 내 주지 않습니다.</p>
+<p>타입 동의어의 주된 용도는 <em>반복을 줄이는 것</em> 입니다. 예를 들어 다음처럼 굉장히 긴
+타입이 있다고 합시다.</p>
+<pre><code class="language-rust ignore">Box&lt;dyn Fn() + Send + 'static&gt;</code></pre>
+<p>이 긴 타입을 함수 시그니처와 타입 주석 곳곳에 반복해서 적는 것은 지루하고 실수하기도
+쉽습니다. 프로젝트 전체가 그런 코드로 가득 차 있다면 더욱 그렇겠죠. 목록 20-25를
+생각해 봅시다.</p>
+<figure class="listing" id="listing-20-25">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let f: Box&lt;dyn Fn() + Send + 'static&gt; = Box::new(|| println!("hi"));
+
+    fn takes_long_type(f: Box&lt;dyn Fn() + Send + 'static&gt;) {
+        // --snip--
+    }
+
+    fn returns_long_type() -&gt; Box&lt;dyn Fn() + Send + 'static&gt; {
+        // --snip--
+<span class="boring">        Box::new(|| ())
+</span>    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-25">Listing 20-25</a>: 긴 타입을 여러 곳에서 사용하기</figcaption>
+</figure>
+<p>타입 별칭을 쓰면 이런 코드는 훨씬 다루기 쉬워집니다. 목록 20-26에서는 이 긴 타입에
+<code>Thunk</code> 라는 별칭을 붙이고, 그 타입을 쓰던 모든 자리를 더 짧은 <code>Thunk</code> 로
+바꿉니다.</p>
+<figure class="listing" id="listing-20-26">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    type Thunk = Box&lt;dyn Fn() + Send + 'static&gt;;
+
+    let f: Thunk = Box::new(|| println!("hi"));
+
+    fn takes_long_type(f: Thunk) {
+        // --snip--
+    }
+
+    fn returns_long_type() -&gt; Thunk {
+        // --snip--
+<span class="boring">        Box::new(|| ())
+</span>    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-26">Listing 20-26</a>: 반복을 줄이기 위해 <code>Thunk</code> 라는 타입 별칭 도입하기</figcaption>
+</figure>
+<p>이제 코드가 훨씬 읽기 쉽고 쓰기도 편해집니다. 또한 타입 별칭에 의미 있는 이름을
+붙이면 의도 전달에도 도움이 됩니다. (<em>Thunk</em> 는 “나중에 평가될 코드”를 뜻하는 말이라,
+나중에 실행할 클로저를 담아 두는 타입 이름으로 꽤 잘 어울립니다.)</p>
+<p>타입 별칭은 <code>Result&lt;T, E&gt;</code> 와 함께 반복을 줄이는 데에도 자주 쓰입니다. 표준 라이브러리
+의 <code>std::io</code> 모듈을 생각해 봅시다. I/O 연산은 자주 실패할 수 있으므로
+<code>Result&lt;T, E&gt;</code> 를 많이 반환합니다. 이 라이브러리에는 가능한 모든 I/O 에러를 표현하는
+<code>std::io::Error</code> 구조체도 있습니다. 그래서 <code>std::io</code> 안의 많은 함수는
+다음 같은 형태의 <code>Result&lt;T, E&gt;</code> 를 반환하게 됩니다.</p>
+<pre><code class="language-rust noplayground">use std::fmt;
+use std::io::Error;
+
+pub trait Write {
+    fn write(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;usize, Error&gt;;
+    fn flush(&amp;mut self) -&gt; Result&lt;(), Error&gt;;
+
+    fn write_all(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;(), Error&gt;;
+    fn write_fmt(&amp;mut self, fmt: fmt::Arguments) -&gt; Result&lt;(), Error&gt;;
+}</code></pre>
+<p>여기서 <code>Result&lt;..., Error&gt;</code> 가 아주 자주 반복됩니다. 그래서 <code>std::io</code> 는
+다음과 같은 타입 별칭을 정의해 두었습니다.</p>
+<pre><code class="language-rust noplayground"><span class="boring">use std::fmt;
+</span><span class="boring">
+</span>type Result&lt;T&gt; = std::result::Result&lt;T, std::io::Error&gt;;
+<span class="boring">
+</span><span class="boring">pub trait Write {
+</span><span class="boring">    fn write(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;usize&gt;;
+</span><span class="boring">    fn flush(&amp;mut self) -&gt; Result&lt;()&gt;;
+</span><span class="boring">
+</span><span class="boring">    fn write_all(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;()&gt;;
+</span><span class="boring">    fn write_fmt(&amp;mut self, fmt: fmt::Arguments) -&gt; Result&lt;()&gt;;
+</span><span class="boring">}</span></code></pre>
+<p>이 선언이 <code>std::io</code> 모듈 안에 있기 때문에, 우리는 완전한 경로를 포함한
+<code>std::io::Result&lt;T&gt;</code> 별칭을 사용할 수 있습니다. 이 말은 곧, <code>E</code> 가
+<code>std::io::Error</code> 로 채워진 <code>Result&lt;T, E&gt;</code> 라는 뜻입니다. 그러면 <code>Write</code>
+트레이트 함수 시그니처도 다음처럼 훨씬 짧아집니다.</p>
+<pre><code class="language-rust noplayground"><span class="boring">use std::fmt;
+</span><span class="boring">
+</span><span class="boring">type Result&lt;T&gt; = std::result::Result&lt;T, std::io::Error&gt;;
+</span><span class="boring">
+</span>pub trait Write {
+    fn write(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;usize&gt;;
+    fn flush(&amp;mut self) -&gt; Result&lt;()&gt;;
+
+    fn write_all(&amp;mut self, buf: &amp;[u8]) -&gt; Result&lt;()&gt;;
+    fn write_fmt(&amp;mut self, fmt: fmt::Arguments) -&gt; Result&lt;()&gt;;
+}</code></pre>
+<p>타입 별칭은 두 가지 면에서 유용합니다. 첫째, 코드를 쓰기 쉽게 해 줍니다. 둘째,
+<code>std::io</code> 전반에서 일관된 인터페이스를 제공하게 합니다. 그리고 이것은 어디까지나
+별칭일 뿐이므로, 사실상 또 다른 <code>Result&lt;T, E&gt;</code> 입니다. 따라서
+<code>Result&lt;T, E&gt;</code> 에 적용 가능한 메서드와 <code>?</code> 같은 문법을 모두 그대로 사용할 수 있습니다.</p>
+<h3 id="절대-반환되지-않는-never-타입"><a class="header" href="#절대-반환되지-않는-never-타입">절대 반환되지 않는 never 타입</a></h3>
+<p>러스트에는 타입 이론에서 <em>empty type</em> 이라고 부르는, 값이 하나도 없는 특별한 타입
+<code>!</code> 가 있습니다. 하지만 우리는 이것을 <em>never 타입</em> 이라고 부르는 편을 선호합니다.
+어떤 함수가 <em>절대 반환하지 않을</em> 때 그 반환 타입 자리에 등장하기 때문입니다. 예를
+들면 다음과 같습니다.</p>
+<pre><code class="language-rust noplayground">fn bar() -&gt; ! {
+    // --snip--
+<span class="boring">    panic!();
+</span>}</code></pre>
+<p>이 코드는 “함수 <code>bar</code> 는 절대 반환하지 않는다”라고 읽습니다. 이런 함수는
+<em>diverging functions</em> 라고 부릅니다. <code>!</code> 타입 값은 만들 수 없으므로, <code>bar</code> 는
+실제로 어떤 값도 반환할 수 없습니다.</p>
+<p>그렇다면 만들 수도 없는 타입이 무슨 쓸모가 있을까요? 2장의 숫자 맞히기 게임 코드 일부를
+다시 떠올려 보겠습니다. 목록 20-27에 다시 실었습니다.</p>
+<figure class="listing" id="listing-20-27">
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::Rng;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    loop {
+</span><span class="boring">        println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">        // --snip--
+</span><span class="boring">
+</span><span class="boring">        io::stdin()
+</span><span class="boring">            .read_line(&amp;mut guess)
+</span><span class="boring">            .expect("Failed to read line");
+</span><span class="boring">
+</span>        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+<span class="boring">
+</span><span class="boring">        println!("You guessed: {guess}");
+</span><span class="boring">
+</span><span class="boring">        // --snip--
+</span><span class="boring">
+</span><span class="boring">        match guess.cmp(&amp;secret_number) {
+</span><span class="boring">            Ordering::Less =&gt; println!("Too small!"),
+</span><span class="boring">            Ordering::Greater =&gt; println!("Too big!"),
+</span><span class="boring">            Ordering::Equal =&gt; {
+</span><span class="boring">                println!("You win!");
+</span><span class="boring">                break;
+</span><span class="boring">            }
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-20-27">Listing 20-27</a>: <code>continue</code> 로 끝나는 arm을 가진 <code>match</code></figcaption>
+</figure>
+<p>당시에는 여기서 일부 세부를 그냥 지나갔습니다. 6장의 [“<code>match</code> 제어 흐름 구문”]
+<a href="ch06-02-match.html#the-match-control-flow-construct">the-match-control-flow-construct</a><!-- ignore --> 절에서, <code>match</code> 의 각 arm은
+모두 같은 타입을 반환해야 한다고 설명했습니다. 예를 들어 다음 코드는 동작하지
+않습니다.</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let guess = "3";
+</span>    let guess = match guess.trim().parse() {
+        Ok(_) =&gt; 5,
+        Err(_) =&gt; "hello",
+    };
+<span class="boring">}</span></code></pre>
+<p>이 코드에서 <code>guess</code> 의 타입은 정수 <em>이면서</em> 문자열일 수는 없고, 러스트는 하나의
+변수가 하나의 타입만 갖기를 요구합니다. 그렇다면 <code>continue</code> 는 무엇을 반환하기에
+목록 20-27의 <code>match</code> 안에서 한 arm은 <code>u32</code>, 다른 arm은 <code>continue</code> 로 끝나도
+허용되었을까요?</p>
+<p>눈치챘겠지만, <code>continue</code> 의 타입은 <code>!</code> 입니다. 즉, 러스트가 <code>guess</code> 의 타입을
+계산할 때 한 arm은 <code>u32</code> 값을 만들고 다른 arm은 <code>!</code> 값을 가진다고 봅니다.
+<code>!</code> 는 실제 값을 가질 수 없으므로, 러스트는 <code>guess</code> 의 타입을 <code>u32</code> 로 결정합니다.</p>
+<p>이 동작을 형식적으로 말하면, <code>!</code> 타입 식은 어떤 타입으로도 강제될 수 있습니다.
+목록 20-27에서 <code>continue</code> 로 arm을 끝낼 수 있었던 이유는, <code>continue</code> 가 값을
+반환하는 것이 아니라 제어 흐름을 루프 맨 위로 돌려보내기 때문입니다. 따라서 <code>Err</code>
+경우에는 <code>guess</code> 에 값을 대입하지 않습니다.</p>
+<p>Never 타입은 <code>panic!</code> 매크로와도 함께 유용합니다. <code>Option&lt;T&gt;</code> 에 대해 호출했던
+<code>unwrap</code> 함수 정의를 떠올려 보세요.</p>
+<pre><code class="language-rust ignore"><span class="boring">enum Option&lt;T&gt; {
+</span><span class="boring">    Some(T),
+</span><span class="boring">    None,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">use crate::Option::*;
+</span><span class="boring">
+</span>impl&lt;T&gt; Option&lt;T&gt; {
+    pub fn unwrap(self) -&gt; T {
+        match self {
+            Some(val) =&gt; val,
+            None =&gt; panic!("called `Option::unwrap()` on a `None` value"),
+        }
+    }
+}</code></pre>
+<p>여기서도 목록 20-27의 <code>match</code> 와 같은 일이 일어납니다. <code>val</code> 은 타입 <code>T</code> 를 가지고,
+<code>panic!</code> 은 타입 <code>!</code> 를 가지므로, 전체 <code>match</code> 식 결과 타입은 <code>T</code> 가 됩니다.
+이 코드가 동작하는 이유는 <code>panic!</code> 이 값을 만들어 내는 것이 아니라 프로그램을 끝내기
+때문입니다. <code>None</code> 경우에는 <code>unwrap</code> 이 어떤 값도 반환하지 않으므로, 이 코드는
+유효합니다.</p>
+<p>Never 타입을 가지는 마지막 식의 예는 루프입니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">fn main() {
+</span>    print!("forever ");
+
+    loop {
+        print!("and ever ");
+    }
+<span class="boring">}</span></code></pre>
+<p>여기서 루프는 끝나지 않으므로, 이 식의 값은 <code>!</code> 입니다. 물론 루프 안에 <code>break</code>
+가 있다면 이 말은 성립하지 않습니다. 루프가 결국 종료될 수 있기 때문입니다.</p>
+<h3 id="동적-크기-타입과-sized-트레이트"><a class="header" href="#동적-크기-타입과-sized-트레이트">동적 크기 타입과 <code>Sized</code> 트레이트</a></h3>
+<p>러스트는 각 타입에 대해, 예를 들어 “이 타입 값을 저장하려면 얼마나 많은 공간이
+필요한가” 같은 몇 가지 세부를 알아야 합니다. 이 때문에 러스트 타입 시스템에는 처음엔
+조금 헷갈리는 구석이 하나 생깁니다. 바로 <em>동적 크기 타입(dynamically sized types)</em>,
+줄여서 DST 혹은 unsized type 입니다. 이런 타입은 값의 크기를 런타임에 가서야
+알 수 있게 해 줍니다.</p>
+<p>책 전반에서 계속 사용해 온 <code>str</code> 을 예로 들어 살펴보겠습니다. 맞습니다. <code>&amp;str</code> 이
+아니라 맨몸의 <code>str</code> 자체가 DST 입니다. 사용자 입력 문자열처럼, 문자열 길이는
+런타임 전에는 알 수 없는 경우가 많습니다. 따라서 <code>str</code> 타입 변수 자체를 직접 만들
+수도 없고, <code>str</code> 타입 인수를 직접 받는 함수도 쓸 수 없습니다. 다음 코드는
+동작하지 않습니다.</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let s1: str = "Hello there!";
+    let s2: str = "How's it going?";
+<span class="boring">}</span></code></pre>
+<p>러스트는 어떤 타입의 값이든 메모리를 얼마나 할당해야 하는지 알아야 하고, 같은 타입의
+값은 같은 양의 메모리를 차지해야 합니다. 만약 이런 코드를 허용한다면, 두 <code>str</code>
+값은 같은 타입이면서도 서로 다른 크기를 가져야 합니다. 예를 들어 <code>s1</code> 은 12바이트,
+<code>s2</code> 는 15바이트가 필요할 수 있죠. 그래서 동적 크기 타입을 직접 담는 변수를 만드는
+것은 불가능합니다.</p>
+<p>그렇다면 어떻게 해야 할까요? 이 경우 정답은 이미 알고 있습니다. <code>s1</code>, <code>s2</code> 의 타입을
+<code>str</code> 이 아니라 문자열 슬라이스 <code>&amp;str</code> 로 만드는 것입니다. 4장의 [“문자열 슬라이스”]
+<a href="ch04-03-slices.html#string-slices">string-slices</a><!-- ignore --> 절에서 설명했듯, 슬라이스는 시작 위치와 길이만을
+저장합니다. 따라서 <code>&amp;T</code> 가 단일 값(메모리 주소 하나)이라면, 문자열 슬라이스는
+<code>str</code> 의 주소와 길이라는 <em>두 값</em> 을 담습니다. 그래서 러스트는 문자열이 아무리 길어도
+문자열 슬라이스 자체의 크기는 컴파일 시점에 항상 알 수 있습니다. 즉, 문자열 슬라이스의
+크기는 언제나 <code>usize</code> 두 개분입니다. 일반적으로 동적 크기 타입은 이런 식으로 러스트에서
+사용됩니다. 동적 정보를 설명하는 추가 메타데이터가 함께 붙는 것이지요. 동적 크기
+타입에 대한 황금률은, 언제나 그것을 어떤 포인터 뒤에 두어야 한다는 것입니다.</p>
+<p><code>str</code> 은 다양한 포인터 타입과 함께 사용할 수 있습니다. 예를 들어 <code>Box&lt;str&gt;</code> 이나
+<code>Rc&lt;str&gt;</code> 같은 식입니다. 사실 여러분은 이미 이런 패턴을 다른 동적 크기 타입과 함께
+본 적이 있습니다. 바로 트레이트입니다. 모든 트레이트 역시 동적 크기 타입이며, 우리는
+트레이트 이름 자체를 사용해 그것을 참조할 수 있습니다. 18장의 <a href="ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior">“트레이트 객체를
+사용하여 공통 동작을 추상화하기”</a><!-- ignore -->
+절에서 이야기했듯, 트레이트를 트레이트 객체로 사용하려면 <code>&amp;dyn Trait</code>,
+<code>Box&lt;dyn Trait&gt;</code> (혹은 <code>Rc&lt;dyn Trait&gt;</code>) 같은 포인터 뒤에 두어야 합니다.</p>
+<p>이런 DST 를 다루기 위해 러스트는 타입 크기를 컴파일 시점에 알 수 있는지 판단하는
+<code>Sized</code> 트레이트를 제공합니다. 이 트레이트는 컴파일 시점에 크기를 알 수 있는 모든
+타입에 자동으로 구현됩니다. 또한 러스트는 모든 제네릭 함수에 암묵적으로 <code>Sized</code>
+바운드를 추가합니다. 즉, 다음과 같은 제네릭 함수 정의는</p>
+<pre><code class="language-rust ignore">fn generic&lt;T&gt;(t: T) {
+    // --snip--
+}</code></pre>
+<p>실제로는 다음과 같이 취급됩니다.</p>
+<pre><code class="language-rust ignore">fn generic&lt;T: Sized&gt;(t: T) {
+    // --snip--
+}</code></pre>
+<p>기본적으로 제네릭 함수는 컴파일 시점에 크기를 알 수 있는 타입에 대해서만 동작합니다.
+하지만 다음과 같은 특별한 문법을 사용하면 이 제약을 완화할 수 있습니다.</p>
+<pre><code class="language-rust ignore">fn generic&lt;T: ?Sized&gt;(t: &amp;T) {
+    // --snip--
+}</code></pre>
+<p><code>?Sized</code> 트레이트 바운드는 “<code>T</code> 는 <code>Sized</code> 일 수도 있고 아닐 수도 있다”는 뜻입니다.
+이 문법은 “제네릭 타입은 기본적으로 컴파일 시점에 크기를 알아야 한다”는 러스트의
+기본 제약을 덮어씁니다. 이런 의미의 <code>?Trait</code> 문법은 <code>Sized</code> 에 대해서만 존재하며,
+다른 트레이트에는 사용할 수 없습니다.</p>
+<p>또한 매개변수 <code>t</code> 의 타입을 <code>T</code> 에서 <code>&amp;T</code> 로 바꿨다는 점에도 주목하세요. 타입이
+<code>Sized</code> 가 아닐 수도 있으므로, 어떤 포인터 뒤에서 사용해야 하기 때문입니다. 여기서는
+참조를 선택했습니다.</p>
+<p>다음으로는 함수와 클로저에 대해 더 깊이 들어가 보겠습니다!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-02-advanced-traits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-04-advanced-functions-and-closures.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-02-advanced-traits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-04-advanced-functions-and-closures.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

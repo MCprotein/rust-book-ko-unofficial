@@ -1,0 +1,766 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>트레이트로 공통 동작 정의하기 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="traits-defining-shared-behavior"></a></p>
+<h2 id="트레이트로-공통-동작-정의하기"><a class="header" href="#트레이트로-공통-동작-정의하기">트레이트로 공통 동작 정의하기</a></h2>
+<p><em>트레이트(trait)</em> 는 특정 타입이 가지는 기능을 정의하며, 그 기능을 다른 타입과 공유할
+수 있게 해 줍니다. 트레이트를 사용하면 공통 동작을 추상적인 방식으로 정의할 수
+있습니다. 또한 <em>트레이트 바운드(trait bounds)</em> 를 사용하면, 제네릭 타입이 “아무
+타입이나” 가 아니라 어떤 특정 동작을 가진 타입만 받아들이도록 제한할 수 있습니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 트레이트는 다른 언어에서 흔히 <em>인터페이스(interface)</em> 라고 부르는 기능과
+비슷하지만, 몇 가지 차이가 있습니다.</p>
+</section>
+<h3 id="트레이트-정의하기"><a class="header" href="#트레이트-정의하기">트레이트 정의하기</a></h3>
+<p>타입의 동작은 그 타입에 대해 호출할 수 있는 메서드들로 이루어집니다. 서로 다른 여러
+타입에서 같은 메서드를 호출할 수 있다면, 그 타입들은 같은 동작을 공유한다고 할 수
+있습니다. 트레이트 정의는 메서드 시그니처들을 한데 모아, 어떤 목적을 달성하기 위해
+필요한 동작 집합을 정의하는 방법입니다.</p>
+<p>예를 들어 서로 다른 종류와 길이의 텍스트를 담는 여러 구조체가 있다고 합시다. 하나는
+특정 장소에서 작성된 뉴스 기사를 담는 <code>NewsArticle</code> 구조체이고, 다른 하나는 최대
+280자까지의 글과 함께 새 글인지, 재게시인지, 답글인지 같은 메타데이터를 담는
+<code>SocialPost</code> 구조체입니다.</p>
+<p>우리는 이런 데이터들을 요약해서 보여 줄 수 있는 <code>aggregator</code> 라는 미디어 집계
+라이브러리 크레이트를 만들고 싶습니다. 그렇게 하려면 각 타입에서 요약을 얻을 수
+있어야 하고, 인스턴스에서 <code>summarize</code> 메서드를 호출해 그 요약을 받아오고 싶습니다.
+목록 10-12는 이런 동작을 표현하는 public <code>Summary</code> 트레이트 정의를 보여 줍니다.</p>
+<figure class="listing" id="listing-10-12">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+}</code></pre>
+<figcaption><a href="#listing-10-12">Listing 10-12</a>: <code>summarize</code> 메서드가 제공하는 동작으로 이루어진 <code>Summary</code> 트레이트</figcaption>
+</figure>
+<p>여기서는 <code>trait</code> 키워드와 트레이트 이름 <code>Summary</code> 를 사용해 트레이트를 선언합니다.
+이 트레이트를 사용하는 다른 크레이트도 접근할 수 있도록 <code>pub</code> 으로 선언했다는 점도
+주의하세요. 중괄호 안에는 이 트레이트를 구현하는 타입들이 가져야 할 동작을 설명하는
+메서드 시그니처를 적습니다. 이 경우에는 <code>fn summarize(&amp;self) -&gt; String</code> 하나입니다.</p>
+<p>메서드 시그니처 뒤에는 중괄호로 본문을 쓰는 대신 세미콜론만 붙입니다. 이 트레이트를
+구현하는 각 타입은 이 메서드 본문에 대해 자기만의 구체적인 동작을 제공해야 합니다.
+컴파일러는 <code>Summary</code> 트레이트를 구현한 어떤 타입이든 정확히 이 시그니처를 가진
+<code>summarize</code> 메서드를 정의했는지 확인합니다.</p>
+<p>하나의 트레이트는 여러 메서드를 가질 수도 있습니다. 시그니처를 한 줄에 하나씩 적고,
+각 줄은 세미콜론으로 끝내면 됩니다.</p>
+<h3 id="타입-위에-트레이트-구현하기"><a class="header" href="#타입-위에-트레이트-구현하기">타입 위에 트레이트 구현하기</a></h3>
+<p>이제 <code>Summary</code> 트레이트 메서드의 원하는 시그니처를 정의했으니, 이를 미디어 집계기
+안의 각 타입에 구현할 수 있습니다. 목록 10-13은 <code>NewsArticle</code> 구조체에 대해
+<code>Summary</code> 트레이트를 구현한 예를 보여 줍니다. 여기서는 제목, 작성자, 장소를 이용해
+<code>summarize</code> 의 반환값을 만듭니다. <code>SocialPost</code> 구조체의 경우에는, 게시물 본문이 이미
+280자로 제한된다고 가정하고 사용자 이름과 본문 전체를 이어 붙여 요약을 만듭니다.</p>
+<figure class="listing" id="listing-10-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Summary {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span>pub struct NewsArticle {
+    pub headline: String,
+    pub location: String,
+    pub author: String,
+    pub content: String,
+}
+
+impl Summary for NewsArticle {
+    fn summarize(&amp;self) -&gt; String {
+        format!("{}, by {} ({})", self.headline, self.author, self.location)
+    }
+}
+
+pub struct SocialPost {
+    pub username: String,
+    pub content: String,
+    pub reply: bool,
+    pub repost: bool,
+}
+
+impl Summary for SocialPost {
+    fn summarize(&amp;self) -&gt; String {
+        format!("{}: {}", self.username, self.content)
+    }
+}</code></pre>
+<figcaption><a href="#listing-10-13">Listing 10-13</a>: <code>NewsArticle</code> 과 <code>SocialPost</code> 타입에 <code>Summary</code> 트레이트 구현하기</figcaption>
+</figure>
+<p>타입 위에 트레이트를 구현하는 방식은 일반 메서드 구현과 비슷합니다. 차이점은 <code>impl</code>
+뒤에 구현하려는 트레이트 이름을 쓰고, 그 뒤에 <code>for</code> 키워드, 그리고 트레이트를 구현할
+타입 이름을 쓴다는 점입니다. <code>impl</code> 블록 안에는 트레이트 정의가 요구한 메서드
+시그니처들을 적습니다. 단, 시그니처마다 세미콜론을 붙이는 대신 중괄호와 실제 메서드
+본문을 넣어 그 타입에 맞는 구체 동작을 정의합니다.</p>
+<p>이제 라이브러리는 <code>NewsArticle</code> 과 <code>SocialPost</code> 에 <code>Summary</code> 를 구현했으므로,
+크레이트 사용자는 이 타입 인스턴스에서 일반 메서드처럼 트레이트 메서드를 호출할 수
+있습니다. 차이가 있다면 사용자 쪽 코드도 타입과 함께 그 트레이트를 스코프로 가져와야
+한다는 점입니다. 다음은 바이너리 크레이트가 우리 <code>aggregator</code> 라이브러리 크레이트를
+사용하는 예입니다.</p>
+<pre><code class="language-rust ignore">use aggregator::{SocialPost, Summary};
+
+fn main() {
+    let post = SocialPost {
+        username: String::from("horse_ebooks"),
+        content: String::from(
+            "of course, as you probably already know, people",
+        ),
+        reply: false,
+        repost: false,
+    };
+
+    println!("1 new post: {}", post.summarize());
+}</code></pre>
+<p>이 코드는 <code>1 new post: horse_ebooks: of course, as you probably already know, people</code>
+를 출력합니다.</p>
+<p><code>aggregator</code> 크레이트에 의존하는 다른 크레이트도 <code>Summary</code> 트레이트를 스코프로 가져와
+자신만의 타입에 <code>Summary</code> 를 구현할 수 있습니다. 한 가지 제한이 있는데, 어떤 타입에
+트레이트를 구현하려면 그 트레이트나 타입, 혹은 둘 다가 현재 크레이트 로컬이어야
+합니다. 예를 들어 <code>SocialPost</code> 타입은 우리 <code>aggregator</code> 크레이트 안에 정의되어
+있으므로, 표준 라이브러리 트레이트인 <code>Display</code> 를 <code>SocialPost</code> 에 구현할 수
+있습니다. 반대로 <code>Summary</code> 트레이트는 우리 크레이트 안에 정의되었으므로, <code>Vec&lt;T&gt;</code>
+같은 표준 라이브러리 타입에 대해서도 <code>Summary</code> 를 구현할 수 있습니다.</p>
+<p>하지만 외부 트레이트를 외부 타입에 구현할 수는 없습니다. 예를 들어 <code>Display</code> 와
+<code>Vec&lt;T&gt;</code> 는 둘 다 표준 라이브러리 안에 정의되어 있으므로, 우리 <code>aggregator</code>
+크레이트 안에서 <code>Vec&lt;T&gt;</code> 에 <code>Display</code> 를 구현하는 것은 불가능합니다. 이 제약은
+<em>일관성(coherence)</em> 이라고 하는 속성의 일부이며, 더 구체적으로는 <em>고아 규칙(orphan
+rule)</em> 이라고 부릅니다. 부모 타입이 현재 크레이트에 없기 때문에 붙은 이름입니다.
+이 규칙 덕분에 다른 사람의 코드가 여러분의 코드를 망가뜨리거나, 그 반대가 되는 일을
+막을 수 있습니다. 이 규칙이 없다면 두 크레이트가 같은 타입에 같은 트레이트를 구현할
+수 있고, 그때 러스트는 어떤 구현을 사용해야 할지 알 수 없게 됩니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="default-implementations"></a></p>
+<h3 id="기본-구현-사용하기"><a class="header" href="#기본-구현-사용하기">기본 구현 사용하기</a></h3>
+<p>때로는 트레이트의 모든 메서드에 대해 각 타입이 반드시 구현을 제공하게 하는 대신,
+일부 또는 전부에 기본 동작을 제공하는 편이 유용합니다. 그러면 특정 타입에 트레이트를
+구현할 때, 각 메서드의 기본 동작을 그대로 쓰거나 필요에 따라 덮어쓸 수 있습니다.</p>
+<p>목록 10-14에서는, 목록 10-12처럼 <code>summarize</code> 메서드 시그니처만 두는 대신,
+<code>Summary</code> 트레이트의 <code>summarize</code> 메서드에 기본 문자열 구현을 제공합니다.</p>
+<figure class="listing" id="listing-10-14">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub trait Summary {
+    fn summarize(&amp;self) -&gt; String {
+        String::from("(Read more...)")
+    }
+}
+<span class="boring">
+</span><span class="boring">pub struct NewsArticle {
+</span><span class="boring">    pub headline: String,
+</span><span class="boring">    pub location: String,
+</span><span class="boring">    pub author: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for NewsArticle {}
+</span><span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for SocialPost {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}: {}", self.username, self.content)
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-14">Listing 10-14</a>: <code>summarize</code> 메서드의 기본 구현을 가진 <code>Summary</code> 트레이트 정의</figcaption>
+</figure>
+<p><code>NewsArticle</code> 인스턴스에 대해 이 기본 구현을 사용하려면, <code>impl Summary for NewsArticle {}</code> 처럼 빈 <code>impl</code> 블록만 적으면 됩니다.</p>
+<p><code>NewsArticle</code> 위에 <code>summarize</code> 메서드를 직접 정의하지는 않았지만, 기본 구현을
+제공했고 <code>NewsArticle</code> 이 <code>Summary</code> 트레이트를 구현한다고 명시했으므로, 우리는
+여전히 <code>NewsArticle</code> 인스턴스에 대해 <code>summarize</code> 를 호출할 수 있습니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use aggregator::{self, NewsArticle, Summary};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    let article = NewsArticle {
+        headline: String::from("Penguins win the Stanley Cup Championship!"),
+        location: String::from("Pittsburgh, PA, USA"),
+        author: String::from("Iceburgh"),
+        content: String::from(
+            "The Pittsburgh Penguins once again are the best \
+             hockey team in the NHL.",
+        ),
+    };
+
+    println!("New article available! {}", article.summarize());
+<span class="boring">}</span></code></pre>
+<p>이 코드는 <code>New article available! (Read more...)</code> 를 출력합니다.</p>
+<p>기본 구현을 만들더라도, 목록 10-13에서 <code>SocialPost</code> 에 대해 했던 구현을 바꿀 필요는
+없습니다. 기본 구현을 덮어쓰는 문법은, 애초에 기본 구현이 없는 트레이트 메서드를
+구현하는 문법과 동일하기 때문입니다.</p>
+<p>기본 구현은 같은 트레이트 안의 다른 메서드를 호출할 수도 있습니다. 그 다른 메서드가
+기본 구현을 갖지 않아도 됩니다. 이런 방식으로 트레이트는 꽤 많은 유용한 기능을
+제공하면서, 실제 구현자에게는 극히 일부만 정의하게 만들 수 있습니다. 예를 들어
+<code>Summary</code> 트레이트에 구현이 필수인 <code>summarize_author</code> 메서드를 두고, 그 메서드를
+호출하는 기본 구현을 가진 <code>summarize</code> 메서드를 다음처럼 정의할 수 있습니다.</p>
+<pre><code class="language-rust noplayground">pub trait Summary {
+    fn summarize_author(&amp;self) -&gt; String;
+
+    fn summarize(&amp;self) -&gt; String {
+        format!("(Read more from {}...)", self.summarize_author())
+    }
+}
+<span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for SocialPost {
+</span><span class="boring">    fn summarize_author(&amp;self) -&gt; String {
+</span><span class="boring">        format!("@{}", self.username)
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>이 버전의 <code>Summary</code> 를 사용하려면, 타입 위에 트레이트를 구현할 때
+<code>summarize_author</code> 만 정의하면 됩니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">pub trait Summary {
+</span><span class="boring">    fn summarize_author(&amp;self) -&gt; String;
+</span><span class="boring">
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("(Read more from {}...)", self.summarize_author())
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Summary for SocialPost {
+    fn summarize_author(&amp;self) -&gt; String {
+        format!("@{}", self.username)
+    }
+}</code></pre>
+<p>이제 <code>summarize_author</code> 를 정의해 두었으므로, <code>SocialPost</code> 인스턴스에 대해
+<code>summarize</code> 를 호출할 수 있습니다. <code>Summary</code> 트레이트의 기본 구현이 우리가 제공한
+<code>summarize_author</code> 를 호출하기 때문입니다. 즉, <code>summarize_author</code> 만 구현하면
+<code>Summary</code> 트레이트가 <code>summarize</code> 동작까지 제공해 주는 셈이고, 추가 코드를 더 쓸
+필요가 없습니다. 실제로 쓰면 이런 모습입니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">use aggregator::{self, SocialPost, Summary};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    let post = SocialPost {
+        username: String::from("horse_ebooks"),
+        content: String::from(
+            "of course, as you probably already know, people",
+        ),
+        reply: false,
+        repost: false,
+    };
+
+    println!("1 new post: {}", post.summarize());
+<span class="boring">}</span></code></pre>
+<p>이 코드는 <code>1 new post: (Read more from @horse_ebooks...)</code> 를 출력합니다.</p>
+<p>한 가지 주의할 점은, 같은 메서드를 덮어쓴 구현 안에서 그 메서드의 기본 구현을 직접
+호출하는 것은 불가능하다는 것입니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="traits-as-parameters"></a></p>
+<h3 id="트레이트를-매개변수로-사용하기"><a class="header" href="#트레이트를-매개변수로-사용하기">트레이트를 매개변수로 사용하기</a></h3>
+<p>이제 트레이트를 정의하고 구현하는 법을 알게 되었으니, 트레이트를 사용해 여러 타입을
+받는 함수를 어떻게 정의하는지 살펴봅시다. 목록 10-13에서 <code>NewsArticle</code> 과
+<code>SocialPost</code> 위에 구현한 <code>Summary</code> 트레이트를 이용해, <code>item</code> 매개변수에 대해
+<code>summarize</code> 메서드를 호출하는 <code>notify</code> 함수를 정의해 보겠습니다. 이를 위해
+<code>impl Trait</code> 문법을 사용합니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">pub trait Summary {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct NewsArticle {
+</span><span class="boring">    pub headline: String,
+</span><span class="boring">    pub location: String,
+</span><span class="boring">    pub author: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for NewsArticle {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}, by {} ({})", self.headline, self.author, self.location)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for SocialPost {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}: {}", self.username, self.content)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>pub fn notify(item: &amp;impl Summary) {
+    println!("Breaking news! {}", item.summarize());
+}</code></pre>
+<p><code>item</code> 매개변수에 구체 타입을 적는 대신, <code>impl</code> 키워드와 트레이트 이름을 지정했습니다.
+이 매개변수는 해당 트레이트를 구현하는 어떤 타입이든 받을 수 있습니다. <code>notify</code> 본문
+안에서는 <code>Summary</code> 트레이트에서 온 메서드들, 예를 들어 <code>summarize</code> 를 <code>item</code> 에 대해
+호출할 수 있습니다. 따라서 <code>notify</code> 에 <code>NewsArticle</code> 이나 <code>SocialPost</code> 인스턴스를
+넘길 수 있습니다. 하지만 <code>String</code> 이나 <code>i32</code> 같은 타입은 <code>Summary</code> 를 구현하지
+않았으므로, 그런 타입으로 호출하려 하면 컴파일되지 않습니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="fixing-the-largest-function-with-trait-bounds"></a></p>
+<h4 id="트레이트-바운드-문법"><a class="header" href="#트레이트-바운드-문법">트레이트 바운드 문법</a></h4>
+<p><code>impl Trait</code> 문법은 단순한 경우에는 아주 편리하지만, 사실은 <em>트레이트 바운드</em> 라는
+더 긴 형태의 문법에 대한 설탕 문법입니다. 그 모습은 다음과 같습니다.</p>
+<pre><code class="language-rust ignore">pub fn notify&lt;T: Summary&gt;(item: &amp;T) {
+    println!("Breaking news! {}", item.summarize());
+}</code></pre>
+<p>이 긴 형태는 앞 절의 예제와 완전히 동등하지만 더 장황합니다. 트레이트 바운드는 제네릭
+타입 매개변수 선언 뒤에 콜론을 붙이고 꺾쇠 괄호 안에서 지정합니다.</p>
+<p><code>impl Trait</code> 문법은 단순한 경우에 더 간결하게 코드를 쓰게 해 주고, 반면 전체 트레이트
+바운드 문법은 더 복잡한 표현이 필요한 경우에 유용합니다. 예를 들어 <code>Summary</code> 를
+구현하는 두 매개변수를 받는 함수를 정의할 수 있습니다. <code>impl Trait</code> 문법으로는
+이렇게 씁니다.</p>
+<pre><code class="language-rust ignore">pub fn notify(item1: &amp;impl Summary, item2: &amp;impl Summary) {</code></pre>
+<p>이 방식은 <code>item1</code> 과 <code>item2</code> 가 서로 다른 타입이어도 둘 다 <code>Summary</code> 만 구현하고
+있으면 허용하고 싶을 때 적절합니다. 하지만 두 매개변수가 같은 타입이길 강제하고
+싶다면, 다음처럼 트레이트 바운드를 사용해야 합니다.</p>
+<pre><code class="language-rust ignore">pub fn notify&lt;T: Summary&gt;(item1: &amp;T, item2: &amp;T) {</code></pre>
+<p><code>item1</code> 과 <code>item2</code> 의 타입으로 지정된 제네릭 타입 <code>T</code> 가 하나뿐이라는 사실이,
+두 인수에 들어오는 실제 타입이 반드시 같아야 한다는 제약을 만들어 냅니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="specifying-multiple-trait-bounds-with-the--syntax"></a></p>
+<h4 id="-문법으로-여러-트레이트-바운드-지정하기"><a class="header" href="#-문법으로-여러-트레이트-바운드-지정하기"><code>+</code> 문법으로 여러 트레이트 바운드 지정하기</a></h4>
+<p>하나 이상의 트레이트 바운드도 지정할 수 있습니다. 예를 들어 <code>notify</code> 가 <code>item</code> 에
+대해 <code>summarize</code> 를 호출하는 동시에 출력 형식화도 하고 싶다고 해 봅시다. 그러면
+<code>item</code> 이 <code>Display</code> 와 <code>Summary</code> 를 둘 다 구현해야 한다고 <code>notify</code> 정의에 적어
+주면 됩니다. 이때 <code>+</code> 문법을 사용합니다.</p>
+<pre><code class="language-rust ignore">pub fn notify(item: &amp;(impl Summary + Display)) {</code></pre>
+<p>이 <code>+</code> 문법은 제네릭 타입에 대한 트레이트 바운드와 함께 쓸 때도 유효합니다.</p>
+<pre><code class="language-rust ignore">pub fn notify&lt;T: Summary + Display&gt;(item: &amp;T) {</code></pre>
+<p>이 두 바운드가 지정되면, <code>notify</code> 본문 안에서는 <code>summarize</code> 를 호출할 수 있고,
+<code>{}</code> 형식화를 사용해 <code>item</code> 을 출력할 수도 있습니다.</p>
+<h4 id="where-절로-트레이트-바운드-더-명확하게-쓰기"><a class="header" href="#where-절로-트레이트-바운드-더-명확하게-쓰기"><code>where</code> 절로 트레이트 바운드 더 명확하게 쓰기</a></h4>
+<p>트레이트 바운드가 많아지면 단점도 생깁니다. 각 제네릭마다 자기 바운드가 있고, 여러
+제네릭 타입 매개변수를 가진 함수는 함수 이름과 매개변수 목록 사이에 바운드 정보가
+잔뜩 들어가서 시그니처를 읽기 어려워질 수 있습니다. 이를 위해 러스트는 함수
+시그니처 뒤의 <code>where</code> 절 안에 트레이트 바운드를 적는 대체 문법을 제공합니다.
+즉, 다음과 같이 쓰는 대신</p>
+<pre><code class="language-rust ignore">fn some_function&lt;T: Display + Clone, U: Clone + Debug&gt;(t: &amp;T, u: &amp;U) -&gt; i32 {</code></pre>
+<p>다음처럼 <code>where</code> 절을 쓸 수 있습니다.</p>
+<pre><code class="language-rust ignore">fn some_function&lt;T, U&gt;(t: &amp;T, u: &amp;U) -&gt; i32
+where
+    T: Display + Clone,
+    U: Clone + Debug,
+{
+<span class="boring">    unimplemented!()
+</span><span class="boring">}</span></code></pre>
+<p>이 함수 시그니처는 훨씬 덜 복잡해 보입니다. 함수 이름, 매개변수 목록, 반환 타입이
+가깝게 모여 있어서, 트레이트 바운드가 많은 함수가 아닌 일반 함수처럼 읽히기 때문입니다.</p>
+<h3 id="트레이트를-구현하는-타입-반환하기"><a class="header" href="#트레이트를-구현하는-타입-반환하기">트레이트를 구현하는 타입 반환하기</a></h3>
+<p>반환 위치에서도 <code>impl Trait</code> 문법을 사용하여, 어떤 트레이트를 구현하는 타입 값을
+돌려줄 수 있습니다.</p>
+<pre><code class="language-rust ignore"><span class="boring">pub trait Summary {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct NewsArticle {
+</span><span class="boring">    pub headline: String,
+</span><span class="boring">    pub location: String,
+</span><span class="boring">    pub author: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for NewsArticle {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}, by {} ({})", self.headline, self.author, self.location)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for SocialPost {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}: {}", self.username, self.content)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn returns_summarizable() -&gt; impl Summary {
+    SocialPost {
+        username: String::from("horse_ebooks"),
+        content: String::from(
+            "of course, as you probably already know, people",
+        ),
+        reply: false,
+        repost: false,
+    }
+}</code></pre>
+<p>반환 타입으로 <code>impl Summary</code> 를 사용함으로써, <code>returns_summarizable</code> 함수가
+<code>Summary</code> 트레이트를 구현하는 <em>어떤</em> 타입을 반환한다는 사실을 구체 타입 이름 없이
+표현할 수 있습니다. 이 경우 <code>returns_summarizable</code> 은 <code>SocialPost</code> 를 반환하지만,
+이 함수를 호출하는 코드가 그 사실을 알 필요는 없습니다.</p>
+<p>반환 타입을 “어떤 트레이트를 구현하는 타입”으로만 지정할 수 있다는 점은 특히 클로저와
+반복자 맥락에서 유용합니다. 이것들은 13장에서 다루는데, 클로저와 반복자는 컴파일러만
+알 수 있거나 이름이 너무 길어서 일일이 적기 어려운 타입을 만들어 내기 때문입니다.
+<code>impl Trait</code> 문법은 함수가 <code>Iterator</code> 같은 트레이트를 구현하는 타입을 반환한다고
+짧고 간결하게 적게 해 줍니다.</p>
+<p>다만 <code>impl Trait</code> 는 오직 하나의 구체 타입만 반환할 때만 사용할 수 있습니다.
+예를 들어 반환 타입을 <code>impl Summary</code> 로 지정해 놓고, 상황에 따라 <code>NewsArticle</code>
+이나 <code>SocialPost</code> 를 반환하는 코드는 동작하지 않습니다.</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">pub trait Summary {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct NewsArticle {
+</span><span class="boring">    pub headline: String,
+</span><span class="boring">    pub location: String,
+</span><span class="boring">    pub author: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for NewsArticle {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}, by {} ({})", self.headline, self.author, self.location)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct SocialPost {
+</span><span class="boring">    pub username: String,
+</span><span class="boring">    pub content: String,
+</span><span class="boring">    pub reply: bool,
+</span><span class="boring">    pub repost: bool,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Summary for SocialPost {
+</span><span class="boring">    fn summarize(&amp;self) -&gt; String {
+</span><span class="boring">        format!("{}: {}", self.username, self.content)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn returns_summarizable(switch: bool) -&gt; impl Summary {
+    if switch {
+        NewsArticle {
+            headline: String::from(
+                "Penguins win the Stanley Cup Championship!",
+            ),
+            location: String::from("Pittsburgh, PA, USA"),
+            author: String::from("Iceburgh"),
+            content: String::from(
+                "The Pittsburgh Penguins once again are the best \
+                 hockey team in the NHL.",
+            ),
+        }
+    } else {
+        SocialPost {
+            username: String::from("horse_ebooks"),
+            content: String::from(
+                "of course, as you probably already know, people",
+            ),
+            reply: false,
+            repost: false,
+        }
+    }
+}</code></pre>
+<p><code>NewsArticle</code> 또는 <code>SocialPost</code> 둘 중 하나를 반환하는 것은, 컴파일러 안에서
+<code>impl Trait</code> 문법이 구현되는 방식의 제약 때문에 허용되지 않습니다. 이런 동작을 하는
+함수는 18장의 <a href="ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior">“공통 동작을 추상화하기 위해 트레이트 객체 사용하기”</a><!-- ignore -->
+절에서 작성하는 법을 다룹니다.</p>
+<h3 id="트레이트-바운드로-조건부-메서드-구현하기"><a class="header" href="#트레이트-바운드로-조건부-메서드-구현하기">트레이트 바운드로 조건부 메서드 구현하기</a></h3>
+<p>제네릭 타입 매개변수를 사용하는 <code>impl</code> 블록에 트레이트 바운드를 걸면, 특정 트레이트를
+구현하는 타입에 대해서만 메서드를 구현할 수 있습니다. 예를 들어 목록 10-15의
+<code>Pair&lt;T&gt;</code> 타입은 항상 새 <code>Pair&lt;T&gt;</code> 인스턴스를 반환하는 <code>new</code> 함수를 구현합니다
+(5장의 <a href="ch05-03-method-syntax.html#method-syntax">“메서드 문법”</a><!-- ignore --> 절에서 보았듯, <code>Self</code> 는 <code>impl</code>
+블록의 타입, 여기서는 <code>Pair&lt;T&gt;</code> 의 별칭입니다). 하지만 다음 <code>impl</code> 블록에서
+<code>Pair&lt;T&gt;</code> 는 내부 타입 <code>T</code> 가 비교를 가능하게 하는 <code>PartialOrd</code> 와 출력을
+가능하게 하는 <code>Display</code> 를 모두 구현한 경우에만 <code>cmp_display</code> 메서드를 구현합니다.</p>
+<figure class="listing" id="listing-10-15">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::fmt::Display;
+
+struct Pair&lt;T&gt; {
+    x: T,
+    y: T,
+}
+
+impl&lt;T&gt; Pair&lt;T&gt; {
+    fn new(x: T, y: T) -&gt; Self {
+        Self { x, y }
+    }
+}
+
+impl&lt;T: Display + PartialOrd&gt; Pair&lt;T&gt; {
+    fn cmp_display(&amp;self) {
+        if self.x &gt;= self.y {
+            println!("The largest member is x = {}", self.x);
+        } else {
+            println!("The largest member is y = {}", self.y);
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-10-15">Listing 10-15</a>: 트레이트 바운드에 따라 제네릭 타입에 조건부로 메서드 구현하기</figcaption>
+</figure>
+<p>또한 어떤 다른 트레이트를 구현하는 모든 타입에 대해, 특정 트레이트를 조건부로
+구현할 수도 있습니다. 트레이트 바운드를 만족하는 모든 타입에 대한 이런 구현을
+<em>블랭킷 구현(blanket implementation)</em> 이라고 하며, 러스트 표준 라이브러리에서
+광범위하게 사용됩니다. 예를 들어 표준 라이브러리는 <code>Display</code> 를 구현하는 모든 타입에
+대해 <code>ToString</code> 트레이트를 구현합니다. 표준 라이브러리 안의 <code>impl</code> 블록은 대략
+다음과 비슷합니다.</p>
+<pre><code class="language-rust ignore">impl&lt;T: Display&gt; ToString for T {
+    // --snip--
+}</code></pre>
+<p>표준 라이브러리에 이런 블랭킷 구현이 있기 때문에, <code>Display</code> 를 구현하는 모든 타입은
+<code>ToString</code> 트레이트에 정의된 <code>to_string</code> 메서드를 사용할 수 있습니다. 예를 들어
+정수는 <code>Display</code> 를 구현하므로, 다음처럼 정수를 대응하는 <code>String</code> 값으로 바꿀 수
+있습니다.</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s = 3.to_string();
+<span class="boring">}</span></code></pre>
+<p>블랭킷 구현은 해당 트레이트 문서의 “Implementors” 섹션에서 확인할 수 있습니다.</p>
+<p>트레이트와 트레이트 바운드를 사용하면, 제네릭 타입 매개변수를 활용해 중복을 줄이면서도
+그 제네릭 타입이 특정 동작을 가져야 한다고 컴파일러에게 명시할 수 있습니다. 그러면
+컴파일러는 이 트레이트 바운드 정보를 사용해, 실제로 우리 코드와 함께 쓰이는 모든
+구체 타입이 올바른 동작을 제공하는지 검사할 수 있습니다. 동적 타입 언어에서는, 어떤
+메서드를 구현하지 않은 타입에 대해 그 메서드를 호출하면 런타임에서야 오류를 보게
+됩니다. 반면 러스트는 그런 오류를 컴파일 시점으로 끌어올려, 코드가 실행되기도 전에
+반드시 고치게 만듭니다. 게다가 런타임에 동작 여부를 검사하는 코드를 우리가 직접
+작성할 필요도 없습니다. 컴파일 시점에 이미 검사가 끝났기 때문입니다. 이런 방식은
+제네릭의 유연성을 유지하면서도 성능을 떨어뜨리지 않습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch10-01-syntax.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch10-03-lifetime-syntax.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch10-01-syntax.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch10-03-lifetime-syntax.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

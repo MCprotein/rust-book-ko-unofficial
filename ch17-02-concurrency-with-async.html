@@ -1,0 +1,725 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>async로 동시성 적용하기 - 러스트 프로그래밍 언어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/korean-reading-6cc6a8a9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-293c17d6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-63d097b0.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">러스트 프로그래밍 언어</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/MCprotein/rust-book-ko-unofficial" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="concurrency-with-async"></a></p>
+<h2 id="async로-동시성-적용하기"><a class="header" href="#async로-동시성-적용하기">async로 동시성 적용하기</a></h2>
+<p>이 절에서는 16장에서 스레드로 풀어 보았던 몇몇 동시성 문제를 async 로 다시
+다뤄봅니다. 이미 거기서 핵심 아이디어 대부분을 설명했기 때문에, 여기서는 스레드와
+퓨처 사이의 차이에 더 집중하겠습니다.</p>
+<p>많은 경우, async 로 동시성을 다루는 API는 스레드를 사용할 때의 API와 매우 비슷합니다.
+하지만 어떤 경우에는 꽤 다르기도 합니다. 심지어 스레드와 async 사이 API가 <em>겉보기에는</em>
+비슷해 보이더라도, 실제 동작 방식은 다를 수 있고, 성능 특성은 거의 항상 다릅니다.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="counting"></a></p>
+<h3 id="spawn_task-로-새-작업-만들기"><a class="header" href="#spawn_task-로-새-작업-만들기"><code>spawn_task</code> 로 새 작업 만들기</a></h3>
+<p>16장의 <a href="ch16-01-threads.html#creating-a-new-thread-with-spawn">“<code>spawn</code> 으로 새 스레드 만들기”</a><!-- ignore --> 절에서
+처음 했던 작업은, 두 개의 별도 스레드에서 숫자를 세는 것이었습니다. 이번에는 같은
+일을 async 로 해 봅시다. <code>trpl</code> 크레이트는 <code>thread::spawn</code> 과 아주 비슷한
+<code>spawn_task</code> 함수를 제공하고, <code>thread::sleep</code> 의 async 버전인 <code>sleep</code> 함수도
+제공합니다. 이 둘을 사용해 목록 17-6처럼 카운팅 예제를 구현할 수 있습니다.</p>
+<figure class="listing" id="listing-17-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>use std::time::Duration;
+
+fn main() {
+    trpl::block_on(async {
+        trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        });
+
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+    });
+}</code></pre>
+<figcaption><a href="#listing-17-6">Listing 17-6</a>: 메인 작업이 다른 내용을 출력하는 동안 새 작업을 만들어 또 다른 내용을 출력하기</figcaption>
+</figure>
+<p>우리는 먼저 최상위 함수가 async 가 될 수 있도록, <code>main</code> 을 <code>trpl::block_on</code>
+으로 감쌉니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 이 장의 나머지 예제도 거의 모두 <code>main</code> 에서 같은 <code>trpl::block_on</code>
+래핑 코드를 사용합니다. 앞으로는 <code>main</code> 을 자주 생략해 설명하겠지만, 실제 코드에는
+여러분이 직접 포함해야 한다는 점을 기억하세요!</p>
+</section>
+<p>그다음 그 블록 안에 두 개의 루프를 씁니다. 각 루프 안에는 다음 메시지를 보내기 전에
+0.5초(500밀리초)를 기다리는 <code>trpl::sleep</code> 호출이 있습니다. 한 루프는
+<code>trpl::spawn_task</code> 의 본문 안에 두고, 다른 하나는 최상위 <code>for</code> 루프 안에 둡니다.
+또한 <code>sleep</code> 호출 뒤에는 <code>await</code> 를 붙입니다.</p>
+<p>이 코드는 스레드 기반 구현과 비슷하게 동작합니다. 여러분이 직접 실행했을 때는 출력
+순서가 다를 수도 있다는 점까지도 포함해서요.</p>
+<pre><code class="language-text">hi number 1 from the second task!
+hi number 1 from the first task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+</code></pre>
+<p>이 버전은 메인 async 블록 안의 <code>for</code> 루프가 끝나는 순간 종료됩니다. <code>spawn_task</code>
+로 만든 작업은 <code>main</code> 함수가 끝날 때 함께 종료되기 때문입니다. 생성한 작업이
+완전히 끝날 때까지 실행되게 하려면, 그 작업이 끝날 때까지 기다리는 join handle이
+필요합니다. 스레드에서는 <code>join</code> 메서드로 스레드 종료를 기다렸습니다. 목록 17-7에서는
+<code>await</code> 로 같은 일을 합니다. 작업 핸들 자체도 하나의 퓨처이기 때문입니다. 또한
+그 <code>Output</code> 타입은 <code>Result</code> 이므로, <code>await</code> 한 뒤 <code>unwrap</code> 도 호출합니다.</p>
+<figure class="listing" id="listing-17-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let handle = trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        });
+
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+
+        handle.await.unwrap();
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-7">Listing 17-7</a>: join handle 에 <code>await</code> 해 작업이 끝까지 실행되게 하기</figcaption>
+</figure>
+<p>이 업데이트된 버전은 두 루프가 <em>모두</em> 끝날 때까지 실행됩니다.</p>
+<pre><code class="language-text">hi number 1 from the second task!
+hi number 1 from the first task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+hi number 6 from the first task!
+hi number 7 from the first task!
+hi number 8 from the first task!
+hi number 9 from the first task!
+</code></pre>
+<p>지금까지 보면 async 와 스레드는 문법만 다를 뿐 비슷한 결과를 내는 것처럼 보일 수도
+있습니다. 스레드의 <code>join</code> 대신 <code>await</code> 를 사용하고, <code>sleep</code> 호출에도 <code>await</code> 를
+붙였을 뿐이죠.</p>
+<p>하지만 더 큰 차이는 이것을 위해 운영체제 스레드를 하나 더 만들 필요조차 없었다는
+점입니다. 사실 여기서는 별도 태스크를 만들 필요조차 없습니다. async 블록은 익명
+퓨처로 컴파일되므로, 각 루프를 각자의 async 블록 안에 넣고 <code>trpl::join</code> 함수를
+사용해 둘 다 끝까지 실행하게 할 수 있습니다.</p>
+<p>16장의 <a href="ch16-01-threads.html#waiting-for-all-threads-to-finish">“모든 스레드가 끝날 때까지 기다리기”</a><!-- ignore --> 절에서
+<code>std::thread::spawn</code> 이 반환한 <code>JoinHandle</code> 타입에 대해 <code>join</code> 을 사용하는 방법을
+보았습니다. <code>trpl::join</code> 함수는 비슷하지만 퓨처를 위한 것입니다. 퓨처 두 개를 주면,
+둘 다 완료된 뒤 각 퓨처의 출력값을 튜플로 담은 하나의 새 퓨처를 만들어 냅니다.
+그래서 목록 17-8에서는 <code>fut1</code>, <code>fut2</code> 각각을 <code>await</code> 하는 대신, <code>trpl::join</code>
+이 만든 새 퓨처 하나를 <code>await</code> 합니다. 그리고 출력은 그저 unit 값 둘을 담은
+튜플일 뿐이므로 무시합니다.</p>
+<figure class="listing" id="listing-17-8">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let fut1 = async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let fut2 = async {
+            for i in 1..5 {
+                println!("hi number {i} from the second task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        trpl::join(fut1, fut2).await;
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-8">Listing 17-8</a>: <code>trpl::join</code> 으로 두 익명 퓨처를 함께 <code>await</code> 하기</figcaption>
+</figure>
+<p>이 코드를 실행하면 두 퓨처가 모두 끝까지 실행됩니다.</p>
+<pre><code class="language-text">hi number 1 from the first task!
+hi number 1 from the second task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+hi number 6 from the first task!
+hi number 7 from the first task!
+hi number 8 from the first task!
+hi number 9 from the first task!
+</code></pre>
+<p>이제는 항상 <em>같은 순서</em> 를 보게 됩니다. 이는 스레드나 목록 17-7의 <code>trpl::spawn_task</code>
+와는 상당히 다릅니다. 그 이유는 <code>trpl::join</code> 함수가 <em>공정(fair)</em> 하기 때문입니다.
+즉, 각 퓨처를 번갈아가며 동일하게 자주 확인하고, 둘 중 하나가 준비되었다고 해서
+다른 하나를 굶기지 않습니다. 반면 스레드에서는 운영체제가 어느 스레드를 언제 얼마나
+오래 실행시킬지를 결정합니다. async 러스트에서는 어떤 태스크를 언제 확인할지 런타임이
+결정합니다. (물론 실제로는 런타임이 내부적으로 운영체제 스레드를 쓰기도 하므로 세부는
+더 복잡하지만, 개념적으로는 그렇습니다.) 모든 런타임이 어떤 연산에 대해서도 공정성을
+보장해야 하는 것은 아니며, 공정성을 원하는지 여부를 선택할 수 있게 여러 API를 제공하는
+경우도 많습니다.</p>
+<p>이제 다음과 같은 변형들을 직접 시도해 보며 어떤 결과가 나오는지 살펴보세요.</p>
+<ul>
+<li>두 루프 중 하나, 혹은 둘 모두에서 async 블록을 제거하기</li>
+<li>각 async 블록을 정의하자마자 곧바로 <code>await</code> 하기</li>
+<li>첫 번째 루프만 async 블록으로 감싸고, 두 번째 루프 본문이 끝난 뒤에 그 퓨처를
+<code>await</code> 하기</li>
+</ul>
+<p>추가 도전 과제로, 코드를 실행해 보기 <em>전</em> 에 각 경우의 출력이 어떻게 될지 먼저
+예상해 보세요!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="message-passing"></a>
+<a id="counting-up-on-two-tasks-using-message-passing"></a></p>
+<h3 id="메시지-전달로-두-태스크-사이-데이터-보내기"><a class="header" href="#메시지-전달로-두-태스크-사이-데이터-보내기">메시지 전달로 두 태스크 사이 데이터 보내기</a></h3>
+<p>퓨처들 사이 데이터 공유 역시 익숙한 방식으로 할 수 있습니다. 이번에도 메시지 전달을
+사용하되, 이번에는 타입과 함수의 async 버전을 사용합니다. 16장의 <a href="ch16-02-message-passing.html">“메시지 전달로
+스레드 사이에 데이터 보내기”</a><!-- ignore --> 절과는 약간
+다른 길을 택해, 스레드 기반 동시성과 퓨처 기반 동시성의 핵심 차이를 더 잘 드러내
+보겠습니다. 목록 17-9에서는 별도 태스크를 만들지 않고, <em>하나의</em> async 블록부터
+시작합니다.</p>
+<figure class="listing" id="listing-17-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+
+        let received = rx.recv().await.unwrap();
+        println!("received '{received}'");
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-9">Listing 17-9</a>: async 채널을 만들고 양쪽 절반을 <code>tx</code>, <code>rx</code> 에 대입하기</figcaption>
+</figure>
+<p>여기서 우리는 16장에서 사용했던 다중 생산자, 단일 소비자 채널 API의 async 버전인
+<code>trpl::channel</code> 을 사용합니다. 이 API는 스레드 기반 버전과 아주 비슷하지만,
+수신자 <code>rx</code> 는 불변이 아니라 가변이고, <code>recv</code> 메서드는 값을 바로 주는 대신 우리가
+<code>await</code> 해야 하는 퓨처를 만든다는 점이 다릅니다. 이제 송신자에서 수신자로 메시지를
+보낼 수 있습니다. 별도 스레드나 태스크를 만들 필요가 없다는 점에도 주목하세요.
+<code>rx.recv</code> 호출만 <code>await</code> 하면 됩니다.</p>
+<p><code>std::mpsc::channel</code> 의 동기식 <code>Receiver::recv</code> 메서드는 메시지를 받을 때까지 현재
+스레드를 블록합니다. 반면 <code>trpl::Receiver::recv</code> 메서드는 async 이기 때문에
+블록하지 않습니다. 메시지가 도착하거나 채널의 송신 쪽이 닫힐 때까지 런타임에 제어권을
+돌려주는 것입니다. 반대로 <code>send</code> 호출은 <code>await</code> 하지 않습니다. 이 채널은
+unbounded 채널이라 <code>send</code> 가 블록할 필요가 없기 때문입니다.</p>
+<section class="note" aria-role="note">
+<p>Note: 이 async 코드 전체가 <code>trpl::block_on</code> 안의 async 블록에서 실행되기 때문에,
+그 안에서는 블록을 피할 수 있습니다. 하지만 그 바깥 코드는 <code>block_on</code> 함수가
+끝날 때까지 블록됩니다. 이것이 바로 <code>trpl::block_on</code> 의 역할입니다. async 코드를
+어디서부터 어디까지 블록할지, 즉 sync 코드와 async 코드의 경계를 어디에 둘지를
+여러분이 정하게 해 줍니다.</p>
+</section>
+<p>이 예제에서 두 가지 점에 주목하세요. 첫째, 메시지는 즉시 도착합니다. 둘째, 비록
+퓨처를 사용하고는 있지만 아직은 아무 동시성도 없습니다. 이 목록 안의 모든 것은
+퓨처가 없었어도 그랬을 것처럼 그냥 순서대로 실행됩니다.</p>
+<p>이제 첫 번째 문제부터 해결하기 위해, 메시지를 여러 개 보내고 그 사이사이에 잠깐
+쉬는 코드를 목록 17-10처럼 써 봅시다.</p>
+<figure class="listing" id="listing-17-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let vals = vec![
+            String::from("hi"),
+            String::from("from"),
+            String::from("the"),
+            String::from("future"),
+        ];
+
+        for val in vals {
+            tx.send(val).unwrap();
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+
+        while let Some(value) = rx.recv().await {
+            println!("received '{value}'");
+        }
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-10">Listing 17-10</a>: async 채널로 여러 메시지를 보내고, 메시지 사이마다 <code>await</code> 와 함께 잠시 쉬기</figcaption>
+</figure>
+<p>메시지를 보내는 것만이 아니라, 그것들을 받아야도 합니다. 지금은 몇 개 메시지가 올지
+알고 있으므로 <code>rx.recv().await</code> 를 네 번 수동으로 호출해도 됩니다. 하지만 현실에서는
+메시지 수가 <em>몇 개인지 모르는</em> 경우가 대부분이므로, 더 이상 메시지가 오지 않는다는
+사실이 확인될 때까지 계속 기다릴 필요가 있습니다.</p>
+<p>목록 16-10에서는 동기 채널에서 받은 모든 항목을 처리하기 위해 <code>for</code> 루프를 사용했습니다.
+하지만 러스트에는 아직 <em>비동기적으로 생성되는</em> 항목 시퀀스를 <code>for</code> 로 순회하는
+방법이 없으므로, 대신 <code>while let</code> 조건 루프를 사용합니다. 이는 6장의
+<a href="ch06-03-if-let.html">“<code>if let</code>과 <code>let...else</code> 로 더 간결하게 제어 흐름 쓰기”</a><!-- ignore -->
+절에서 본 <code>if let</code> 의 루프 버전입니다. 루프는 지정한 패턴이 계속 맞는 한 반복을
+이어 갑니다.</p>
+<p><code>rx.recv</code> 호출은 퓨처를 만들고, 우리는 그것을 <code>await</code> 합니다. 런타임은 이 퓨처가
+준비될 때까지 실행을 잠시 멈춥니다. 메시지가 도착하면 퓨처는 도착한 횟수만큼
+<code>Some(message)</code> 로 해결됩니다. 채널이 닫히면, 메시지가 <em>아예 오지 않았더라도</em>
+퓨처는 <code>None</code> 으로 해결되어 더 이상 기다릴 값이 없다는 뜻이 됩니다.</p>
+<p><code>while let</code> 루프는 이 모든 것을 한데 묶습니다. <code>rx.recv().await</code> 의 결과가
+<code>Some(message)</code> 이면 메시지에 접근할 수 있고, 그것을 루프 본문 안에서 사용할 수
+있습니다. 이는 <code>if let</code> 과 같은 방식입니다. 결과가 <code>None</code> 이면 루프는 끝납니다.
+루프 본문이 한 번 끝날 때마다 다시 <code>await</code> 지점에 도달하므로, 런타임은 다른 메시지가
+도착할 때까지 이 루프를 다시 멈춥니다.</p>
+<p>이제 코드는 모든 메시지를 성공적으로 보내고 받습니다. 하지만 아직 문제가 둘 남아
+있습니다. 첫째, 메시지가 0.5초 간격으로 오지 않습니다. 프로그램 시작 후 2초
+(2000밀리초) 가 지나서야 한꺼번에 도착합니다. 둘째, 이 프로그램은 <em>끝나지 않습니다</em>.
+새 메시지를 영원히 기다리며 멈춰 있기 때문입니다. 사용자가 <kbd>ctrl</kbd>-<kbd>C</kbd>
+로 강제로 종료해야 합니다.</p>
+<h4 id="하나의-async-블록-안-코드는-선형적으로-실행된다"><a class="header" href="#하나의-async-블록-안-코드는-선형적으로-실행된다">하나의 async 블록 안 코드는 선형적으로 실행된다</a></h4>
+<p>먼저, 왜 메시지가 기대한 것처럼 중간중간 지연되며 오지 않고 전체 지연이 끝난 뒤 한꺼번에
+도착하는지 살펴봅시다. 어떤 async 블록 안에서든, 코드에 <code>await</code> 키워드가 등장하는
+순서가 실제 프로그램 실행 시 그 코드가 처리되는 순서입니다.</p>
+<p>목록 17-10에는 async 블록이 단 하나뿐이므로, 그 안의 모든 코드는 선형적으로 실행됩니다.
+즉, 여전히 동시성은 없습니다. <code>tx.send</code> 호출이 모두 실행되고, 그 사이에
+<code>trpl::sleep</code> 과 그에 대응하는 <code>await</code> 지점도 모두 실행됩니다. 그 <em>뒤에야</em>
+<code>while let</code> 루프가 <code>recv</code> 호출의 <code>await</code> 지점들에 도달할 수 있습니다.</p>
+<p>우리가 원하는, 즉 각 메시지 사이에 실제로 지연이 일어나면서 두 쪽이 동시에 진행되는
+동작을 얻으려면, <code>tx</code> 와 <code>rx</code> 로직을 각각 자기만의 async 블록 안에 두어야 합니다.
+목록 17-11이 그 예입니다. 그리고 목록 17-8에서 했던 것처럼, 둘을 <code>trpl::join</code>
+으로 함께 실행하게 합니다. 다시 말해 <code>fut1</code> 과 <code>fut2</code> 를 개별적으로 <code>await</code>
+하지 않고, <code>trpl::join</code> 이 만들어 주는 하나의 퓨처를 <code>await</code> 하는 것입니다.
+그렇지 않으면 다시 순차 실행으로 돌아가, 바로 지금 피하려는 상황이 되어 버립니다.</p>
+<figure class="listing" id="listing-17-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span><span class="boring">        let (tx, mut rx) = trpl::channel();
+</span><span class="boring">
+</span>        let tx_fut = async {
+            let vals = vec![
+                String::from("hi"),
+                String::from("from"),
+                String::from("the"),
+                String::from("future"),
+            ];
+
+            for val in vals {
+                tx.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let rx_fut = async {
+            while let Some(value) = rx.recv().await {
+                println!("received '{value}'");
+            }
+        };
+
+        trpl::join(tx_fut, rx_fut).await;
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-11">Listing 17-11</a>: <code>send</code> 와 <code>recv</code> 를 각자 async 블록으로 분리하고, 그 퓨처들을 <code>await</code> 하기</figcaption>
+</figure>
+<p>이렇게 업데이트한 목록 17-11에서는, 이제 메시지가 2초 뒤 한꺼번에 몰려오지 않고
+500밀리초 간격으로 출력됩니다.</p>
+<h4 id="async-블록-안으로-소유권-이동하기"><a class="header" href="#async-블록-안으로-소유권-이동하기">async 블록 안으로 소유권 이동하기</a></h4>
+<p>그래도 프로그램은 여전히 끝나지 않습니다. 이유는 <code>while let</code> 루프와 <code>trpl::join</code>
+사이의 상호작용 때문입니다.</p>
+<ul>
+<li><code>trpl::join</code> 이 반환한 퓨처는, 전달된 <em>두</em> 퓨처가 모두 끝나야만 완료됩니다.</li>
+<li><code>tx_fut</code> 퓨처는 <code>vals</code> 의 마지막 메시지를 보낸 뒤 마지막 <code>sleep</code> 이 끝나면
+완료됩니다.</li>
+<li><code>rx_fut</code> 퓨처는 <code>while let</code> 루프가 끝나야 완료됩니다.</li>
+<li><code>while let</code> 루프는 <code>rx.recv().await</code> 가 <code>None</code> 을 반환해야만 끝납니다.</li>
+<li><code>rx.recv().await</code> 가 <code>None</code> 을 반환하려면 채널의 반대편, 즉 송신 쪽이 닫혀야
+합니다.</li>
+<li>채널은 우리가 <code>rx.close</code> 를 호출하거나, 송신 쪽 <code>tx</code> 가 drop 될 때만 닫힙니다.</li>
+<li>하지만 우리는 <code>rx.close</code> 를 어디서도 호출하지 않으며, <code>tx</code> 는
+<code>trpl::block_on</code> 에 넘긴 가장 바깥 async 블록이 끝날 때까지 drop 되지 않습니다.</li>
+<li>그런데 그 블록은 <code>trpl::join</code> 이 끝날 때까지 기다리고 있으므로, 다시 처음으로
+돌아가게 됩니다.</li>
+</ul>
+<p>지금 상태에서는 메시지를 보내는 async 블록이 <code>tx</code> 를 <em>빌려만</em> 쓰고 있습니다.
+메시지를 보내는 데 소유권 자체는 필요하지 않기 때문입니다. 하지만 만약 <code>tx</code> 를
+그 async 블록 <em>안으로 이동</em> 시킬 수 있다면, 그 블록이 끝날 때 <code>tx</code> 도 함께 drop
+될 것입니다. 13장의 <a href="ch13-01-closures.html#capturing-references-or-moving-ownership">“참조를 캡처하거나 소유권을 이동하기”</a><!-- ignore -->
+절에서 클로저에 <code>move</code> 키워드를 쓰는 법을 배웠고, 16장의 <a href="ch16-01-threads.html#using-move-closures-with-threads">“스레드와 함께 <code>move</code>
+클로저 사용하기”</a><!-- ignore --> 절에서 스레드와 함께 쓸 때 왜
+자주 필요한지도 보았습니다. 같은 기본 원리가 async 블록에도 적용되므로, <code>move</code>
+키워드는 클로저와 똑같이 async 블록에서도 사용할 수 있습니다.</p>
+<p>목록 17-12에서는 메시지를 보내는 블록을 단순 <code>async</code> 에서 <code>async move</code> 로
+바꿉니다.</p>
+<figure class="listing" id="listing-17-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let tx_fut = async move {
+            // --snip--
+<span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("hi"),
+</span><span class="boring">                String::from("from"),
+</span><span class="boring">                String::from("the"),
+</span><span class="boring">                String::from("future"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_millis(500)).await;
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        let rx_fut = async {
+</span><span class="boring">            while let Some(value) = rx.recv().await {
+</span><span class="boring">                println!("received '{value}'");
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        trpl::join(tx_fut, rx_fut).await;
+</span><span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-12">Listing 17-12</a>: 완료 시 정상 종료되도록 목록 17-11을 수정한 버전</figcaption>
+</figure>
+<p>이 버전의 코드를 실행하면 마지막 메시지를 모두 보내고 받은 뒤 깔끔하게 종료됩니다.
+다음으로는 여러 퓨처에서 데이터를 보내려면 무엇이 달라져야 하는지 보겠습니다.</p>
+<h4 id="join-매크로로-여러-퓨처-묶기"><a class="header" href="#join-매크로로-여러-퓨처-묶기"><code>join!</code> 매크로로 여러 퓨처 묶기</a></h4>
+<p>이 async 채널도 다중 생산자 채널이므로, 여러 퓨처에서 메시지를 보내고 싶다면
+<code>tx</code> 에 대해 <code>clone</code> 을 호출하면 됩니다. 목록 17-13을 보세요.</p>
+<figure class="listing" id="listing-17-13">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let tx1 = tx.clone();
+        let tx1_fut = async move {
+            let vals = vec![
+                String::from("hi"),
+                String::from("from"),
+                String::from("the"),
+                String::from("future"),
+            ];
+
+            for val in vals {
+                tx1.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let rx_fut = async {
+            while let Some(value) = rx.recv().await {
+                println!("received '{value}'");
+            }
+        };
+
+        let tx_fut = async move {
+            let vals = vec![
+                String::from("more"),
+                String::from("messages"),
+                String::from("for"),
+                String::from("you"),
+            ];
+
+            for val in vals {
+                tx.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(1500)).await;
+            }
+        };
+
+        trpl::join!(tx1_fut, tx_fut, rx_fut);
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-13">Listing 17-13</a>: 여러 생산자가 async 블록에서 메시지를 보내기</figcaption>
+</figure>
+<p>우리는 첫 번째 spawned task를 만들기 전에 먼저 <code>tx</code> 를 clone 해 <code>tx1</code> 을 얻습니다.
+그리고 앞에서 했던 것처럼 <code>tx1</code> 을 그 블록 안으로 이동시킵니다. 그런 뒤 조금 더
+느린 간격으로 메시지를 보내는 <em>새</em> async 블록 안으로 원래의 <code>tx</code> 도 이동시킵니다.
+이 새 블록은 수신 블록 뒤에 두었지만, 앞에 두어도 상관없습니다. 중요한 것은 생성
+순서가 아니라, 퓨처들을 어떻게 <code>await</code> 하느냐입니다.</p>
+<p>메시지를 보내는 두 async 블록 모두 <code>async move</code> 여야 합니다. 그래야 그 블록들이
+끝날 때 <code>tx</code> 와 <code>tx1</code> 이 함께 drop 됩니다. 그렇지 않으면 방금 해결했던 무한 대기
+문제가 다시 생깁니다.</p>
+<p>마지막으로, 추가된 퓨처를 처리하기 위해 <code>trpl::join</code> 대신 <code>trpl::join!</code> 매크로로
+바꿉니다. <code>join!</code> 매크로는, <em>컴파일 시점에 개수가 정해져 있는</em> 여러 퓨처를 함께
+기다립니다. 나중에 이 장에서 개수를 미리 모르는 퓨처 집합을 기다리는 방법도
+다루겠습니다.</p>
+<p>이제 두 송신 퓨처가 보내는 메시지가 모두 출력되고, 각각의 지연 시간이 조금 다르기
+때문에 메시지 수신도 그 다른 간격을 반영하게 됩니다.</p>
+<pre><code class="language-text">received 'hi'
+received 'more'
+received 'from'
+received 'the'
+received 'messages'
+received 'future'
+received 'for'
+received 'you'
+</code></pre>
+<p>지금까지 우리는 메시지 전달을 이용해 퓨처 사이로 데이터를 보내는 법, 하나의 async
+블록 안 코드가 순차적으로 실행된다는 사실, async 블록 안으로 소유권을 이동시키는 법,
+그리고 여러 퓨처를 함께 묶는 법을 살펴보았습니다. 다음으로는 런타임에게 “이제 다른
+작업을 해도 된다”고 알려 줘야 하는 이유와 방법을 이야기해 보겠습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch17-01-futures-and-syntax.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch17-03-more-futures.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch17-01-futures-and-syntax.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch17-03-more-futures.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
